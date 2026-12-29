@@ -1,5 +1,9 @@
 # tiktok — local harness for the token securization chain
 
+[![Watch the tiktok video on YouTube](https://img.youtube.com/vi/Al3kNUiCm1M/hqdefault.jpg)](https://youtu.be/Al3kNUiCm1M)
+
+[Watch the video on YouTube](https://youtu.be/Al3kNUiCm1M).
+
 One command runs the whole chain on this machine and asserts every step:
 
 ```
