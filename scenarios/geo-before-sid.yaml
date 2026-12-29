@@ -1,0 +1,93 @@
+# Executable version of ui/GEO_WALKTHROUGH.md. Local simulation; no deployment.
+# cdn-video #310 base 87950595 / candidate 80ed2a14; prepared by prepare_geo.py.
+version: 1
+name: 'PR #310 — geo must reject before SID validation'
+variables:
+  assets: '${root}/.local/geo-review'
+  path: /out/v1/6play/6play-6ter/cmaf_q2hyb21h/hls-short-hd.m3u8
+  germany_only: &germany_only
+    geo_filter_enabled: 'true'
+    whitelist_countries: DE
+    whitelist_subnets: ''
+    whitelist_asn: ''
+    blacklist_countries: ''
+    redirection_enabled: 'false'
+steps:
+  - start:
+      cf_function: '${assets}/base.js'
+      vcl: '${root}/.local/m6web-generated.vcl'
+  - request:
+      path: '${path}'
+      overrides:
+        cloudfront: *germany_only
+  - assert:
+      equals:
+        outcome.cloudfront.status: 200
+        sid.present: true
+  - inspect:
+      edge: cloudfront
+      hop: cloudfront
+      part: viewer-req
+      caption: 'BEFORE · France + valid SID + Germany-only rule → incorrectly allowed'
+      duration: 4
+  - inspect:
+      edge: cloudfront
+      hop: middle
+      part: cache
+      caption: 'BEFORE · The blocked-country viewer reaches the middle distribution'
+      duration: 4
+  - restart:
+      cf_function: '${assets}/fixed.js'
+      vcl: '${assets}/fixed.vcl'
+  - request:
+      path: '${path}'
+      overrides:
+        cloudfront: *germany_only
+        fastly:
+          geo_config:
+            geo_filter_enabled: 'true'
+            whitelist_countries: DE
+  - assert:
+      equals:
+        outcome.cloudfront.status: 403
+        outcome.fastly.status: 403
+      absent_hops:
+        cloudfront: [middle, origin]
+        fastly: [middle, origin]
+      absent_steps:
+        fastly: [jwt-recv]
+  - inspect:
+      edge: cloudfront
+      hop: cloudfront
+      part: viewer-req
+      caption: 'AFTER · CloudFront rejects France: 403 before SID validation; no middle request'
+      not_contains:
+        env.store_reads: {key: token_config, found: true}
+      duration: 5
+  - inspect:
+      edge: fastly
+      hop: fastly
+      part: recv
+      title: recv-geoblock
+      caption: 'AFTER · Fastly runs geo first too · if falco country== unknown → denied'
+      duration: 5
+  - request:
+      path: '${path}'
+      overrides:
+        cloudfront:
+          <<: *germany_only
+          whitelist_countries: FR
+        fastly:
+          geo_config:
+            geo_filter_enabled: 'true'
+            whitelist_countries: DE
+  - assert:
+      equals:
+        outcome.cloudfront.status: 200
+        outcome.fastly.status: 403
+  - inspect:
+      edge: cloudfront
+      hop: player
+      part: response
+      caption: 'CONTROL · Allow France → CloudFront 200'
+      duration: 5

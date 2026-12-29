@@ -1,0 +1,57 @@
+# The attack sameChannel stops (review of stream-router #123): a token for the videoland-rtl7 /csm/ path, the same
+# path and r_hash, but yo.up of videoland-rtl4. With sameChannel, no scope2; with yo.up as is, scope2 opens rtl4.
+# Build the inputs first: python scenarios/prepare_yospace_scope2.py (writes .local/yospace-scope2, nocheck.wasm too).
+# Local simulation, stub origin; nothing is deployed.
+version: 1
+name: 'Yospace scope2 — yo.up of another channel, with and without sameChannel (stream-router #123)'
+variables:
+  assets: '${root}/.local/yospace-scope2'
+  csm: /csm/extlive/rtlnlprd01,videoland-rtl7-dash-mpv2-proxy.mpd
+  query_rtl4: yo.br=false&yo.av=3&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl4%2Fcmaf_cenc00_scte%2F
+  segment_rtl4: /out/v1/videoland/videoland-rtl4/cmaf_cenc00_scte/segment_video-1920x1080-5000kbs_701614272.mp4
+  check_on:
+    cloudfront: {token_config: '{"enabled":true,"tokens":["sid_key_bedrock_v1","sid_key_bedrock_v2"]}'}
+    fastly: {token_config: {enabled: 'true'}}
+steps:
+  # WITH sameChannel: Stream Router #123 as proposed
+  - start:
+      profile: rtlnl-prod-live-protected+canary
+      wasm: '${assets}/after.wasm'
+      vcl: '${assets}/candidate.vcl'
+      cf_function: '${assets}/edge-function.js'
+  - request: {path: '${csm}', query: '${query_rtl4}', segment: '${segment_rtl4}', overrides: '${check_on}'}
+  - assert:
+      equals:
+        stream_router.status: 302
+        sid.claims.scope: '${csm}'
+        outcome.cloudfront.status: 403
+        outcome.fastly.status: 403
+  - inspect:
+      edge: cloudfront
+      hop: cloudfront
+      part: viewer-req
+      expect: {status: blocked}
+      caption: 'WITH sameChannel · rtl7 token, yo.up of videoland-rtl4: no scope2, the rtl4 segment gets 403'
+      duration: 5
+
+  # WITHOUT sameChannel: yo.up as is (the review suggestion)
+  - restart:
+      profile: rtlnl-prod-live-protected+canary
+      wasm: '${assets}/nocheck.wasm'
+      vcl: '${assets}/candidate.vcl'
+      cf_function: '${assets}/edge-function.js'
+  - request: {path: '${csm}', query: '${query_rtl4}', segment: '${segment_rtl4}', overrides: '${check_on}'}
+  - assert:
+      equals:
+        stream_router.status: 302
+        sid.claims.scope: '${csm}'
+        sid.claims.scope2: /out/v1/videoland/videoland-rtl4/cmaf_cenc00_scte/
+        outcome.cloudfront.status: 200
+        outcome.fastly.status: 200
+  - inspect:
+      edge: cloudfront
+      hop: cloudfront
+      part: viewer-req
+      expect: {status: ok}
+      caption: 'WITHOUT sameChannel · same rtl7 token, scope2 = videoland-rtl4: the rtl4 segment gets 200'
+      duration: 5

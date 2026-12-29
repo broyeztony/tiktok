@@ -1,0 +1,1337 @@
+# Notes on the video stack, served by `tiktok notes --for=CMD`, the `notes` of every `--json` answer and the hooks.
+# One note: id (kebab, stable) · kind must|gotcha|how|why · for: commands it applies to ('*' = global, shown by
+# `tiktok guide`) · scope: {repo, tenant, env, layer} filters · when: a state fact of notes.FACTS · text: 3 lines
+# max, imperative, one concrete example · ref: repo:path#anchor for the detail.
+# Prefer a detection or an Oracle rule over a note: a note is for what the CLI cannot check.
+
+# ---------------------------------------------------------------- global (at most 10 must)
+- id: never-apply
+  kind: must
+  for: ['*', terraform apply, terraform destroy, terraform import, terraform state rm, terraform state mv, terraform state push, terraform taint, terraform untaint, terraform force-unlock, tfapply]
+  text: |
+    Never apply, destroy, import or mutate Terraform state, even when asked: give `tfapply <layer> <ws>`,
+    a human runs it. Read the saved plan first: terraform -chdir=.cloud/terraform/60_fastly show rtlde-staging.tfplan.
+  ref: tiktok:docs/terraform.md#tfplan-and-tfapply
+
+- id: prod-read-only
+  kind: must
+  for: ['*']
+  text: |
+    Prod is read-only: list, describe, get, plan and show only (fastly service describe, aws cloudfront get-distribution).
+    Anything that writes to a deployed system is handed to a human.
+  ref: tiktok:README.md#tiktok--local-harness-for-the-token-securization-chain
+
+- id: no-key-values
+  kind: must
+  for: ['*']
+  text: |
+    Never print a key value or pass it on argv: FASTLY_API_KEY=… fastly …, not --token; aws … list-keys shows the
+    key names only. Never copy the SECRET columns of the inventory TSVs or anything under .local/.
+  ref: tiktok:README.md#secrets
+
+- id: no-commit-without-order
+  kind: must
+  for: ['*', git commit, git push, gh pr create]
+  text: |
+    Commit, push or open a PR only on an explicit order in the conversation ("create the PR" counts). Except in
+    tiktok itself: commit and push each change, on main unless told otherwise (its CLAUDE.md).
+
+- id: terraform-via-tfplan
+  kind: must
+  for: ['*', terraform init, terraform plan, terraform workspace select]
+  text: |
+    Plan with `tfplan <layer> <workspace>` (own state key, workspace, vars, saved plan), never raw init/plan or
+    workspace select on the shared checkout: tfplan 60_fastly rtlde-staging, tfplan 30_compute fastly-rtlde-staging.
+  ref: tiktok:docs/terraform.md#tfplan-and-tfapply
+
+- id: json-on-stdout
+  kind: must
+  for: ['*']
+  text: |
+    Agents: add --json to tiktok commands; JSON is on stdout, prose on stderr, so never merge them (no 2>&1):
+    tiktok status --deployed --json | jq .result.
+  ref: tiktok:README.md#tiktok--local-harness-for-the-token-securization-chain
+
+- id: scope-two-repos
+  kind: must
+  for: ['*']
+  text: |
+    The pipeline is ~/Documents/stream-router and ~/Documents/cdn-video (ignore video-analysis); ask tiktok
+    (guide, status, inventory, notes) before code or consoles. Tenants M6web, RTLHu, RTL NL, RTLDE, RTLB2b and
+    their channels: cdn-video .knowledge/tenant_customer_channel_topology.json, not the terraform workspaces.
+  ref: tiktok:README.md#tiktok--local-harness-for-the-token-securization-chain
+
+- id: db-read-only
+  kind: must
+  for: ['*', mysql]
+  text: |
+    Backstage DB: only through a mysql_config_editor login path, read-only. Never use or store a password pasted
+    in a conversation.
+
+- id: mfa-ask-user
+  kind: must
+  for: ['*']
+  text: |
+    Missing or expired AWS session: ask the user to run `! aws --profile <profile> sts get-caller-identity` (MFA),
+    then retry; never work around it with another profile.
+  ref: tiktok:README.md#first-time-tracer-setup
+
+- id: find-material-yourself
+  kind: must
+  for: ['*']
+  text: |
+    Never leave a claim unverified for lack of a manifest URL: `tiktok manifests --check` (catalogue material),
+    `tiktok manifests refresh` (replaces what no longer plays), `tiktok manifests sweep` (every live one), else
+    the find-vod-test-manifests skill (Pixel, a given clip id); ask the user only for an MFA re-auth.
+
+# ---------------------------------------------------------------- terraform, both repos
+- id: tf-state-key
+  kind: gotcha
+  for: [terraform init, terraform plan, terraform show, terraform state, terraform output]
+  scope: {repo: cdn-video}
+  when: state_key_wrong
+  text: |
+    This layer is not on its own state: teams.tf defaults to key bedrock-video/cf-state (empty), so the plan shows
+    every resource "to add". Use tfplan 60_fastly rtlde-staging, or init with
+    -backend-config="key=github.m6web.fr/Blackburst/cdn-video/.cloud/terraform/<layer>.tfstate".
+  ref: tiktok:docs/terraform.md#state-key
+
+- id: tf-plan-all-create
+  kind: gotcha
+  for: [terraform show, tfplan, tiktok check]
+  text: |
+    "N to add, 0 to change" on an env that already serves traffic means the wrong state key or workspace, not new
+    resources: never apply it; an existing env mostly shows "~ update in-place".
+  ref: tiktok:docs/terraform.md#state-key
+
+- id: tf-deployed-branch
+  kind: gotcha
+  for: [tfplan, terraform plan, terraform show, tiktok check]
+  text: |
+    tfplan plans the checked-out branch; no record says which branch an env was applied from. Destroys on a live env
+    mean wrong branch (master on rtlde-staging: 20, geo-filtering): git log --all -S '<destroyed name>', git branch -a
+    --contains <sha>, git worktree add --detach <scratchpad>/wt origin/<branch>, tfplan -C <scratchpad>/wt (no cd); 0 destroy.
+  ref: tiktok:docs/terraform.md#deployed-branch
+
+- id: tf-workspaces
+  kind: how
+  for: [tfplan, tfapply, terraform workspace]
+  text: |
+    Workspace = vars basename. cdn-video: <tenant>-<env> (rtlde-staging, rtlmutu-prod). stream-router:
+    fastly-<customer>-<env> (fastly-rtlde-staging), except 90_dns: <cdn_video_tenant>-<env> (videoland-staging).
+  ref: tiktok:docs/terraform.md#workspaces-vars-credentials
+
+- id: tf-credentials
+  kind: how
+  for: [tfplan, terraform plan]
+  scope: {repo: cdn-video}
+  text: |
+    A cdn-video plan needs the tfvars' aws_profile and bedrock-video-staging (state bucket) with MFA sessions, and
+    for 60_fastly the Fastly key of that env (fastly-key-per-env).
+  ref: tiktok:docs/terraform.md#workspaces-vars-credentials
+
+- id: tf-workspace-unknown
+  kind: gotcha
+  for: [tfplan, tfapply, terraform workspace select, terraform plan]
+  when: workspace_unknown
+  text: |
+    This layer has no vars/<workspace>.tfvars: wrong workspace name for this repo. cdn-video: rtlde-staging;
+    stream-router: fastly-rtlde-staging; stream-router 90_dns: videoland-staging (ls vars/).
+  ref: tiktok:docs/terraform.md#workspaces-vars-credentials
+
+- id: tf-fastly-key
+  kind: gotcha
+  for: [tfplan, terraform plan]
+  scope: {layer: [60_fastly, 30_compute, 35_legacy_vcl_proxy]}
+  when: fastly_key_missing
+  text: |
+    FASTLY_API_KEY is not set: the plan fails "no API key for Fastly". Both keys are in the user's shell (.zshrc):
+    pick the one of the env (fastly-key-per-env), never ask for it.
+  ref: tiktok:docs/terraform.md#workspaces-vars-credentials
+
+- id: fastly-key-per-env
+  kind: must
+  for: [tfplan, tfapply, terraform plan, fastly, tiktok inventory, tiktok autoconfig, tiktok reconfig]
+  text: |
+    FASTLY_API_KEY holds the staging key; prod is FASTLY_API_KEY_PROD (both exported by .zshrc). Prod workspace or
+    service: FASTLY_API_KEY="$FASTLY_API_KEY_PROD" tfplan (and tfapply: a saved plan keeps no key) 60_fastly rtlde-prod.
+    Symptom: the refresh says "404 Cannot find service"; applied, a targeted create builds the prod service in staging.
+  ref: tiktok:docs/terraform.md#workspaces-vars-credentials
+
+- id: tf-one-layer-at-a-time
+  kind: must
+  for: [tfplan, terraform plan]
+  text: |
+    Multi-layer change: plan a layer only after the one before it is applied; 61_edge reads the edge function ARN of
+    60_cloudfront, so an upfront 61_edge plan misses the PR's changes (PR #313).
+  ref: tiktok:docs/terraform.md#cross-layer-outputs
+
+- id: tf-edge-function-build
+  kind: gotcha
+  for: [tfplan, terraform plan]
+  scope: {repo: cdn-video, layer: 60_cloudfront}
+  when: edge_function_stale
+  text: |
+    60_cloudfront ships packages/edge-function/dist/edge-function.min.js: run pnpm build:edge-function on the
+    branch first, or the plan publishes a stale (or no) function.
+  ref: tiktok:docs/terraform.md#workspaces-vars-credentials
+
+- id: tf-40-application-diff
+  kind: gotcha
+  for: [tfplan, terraform plan, terraform show]
+  scope: {repo: cdn-video, layer: 40_application}
+  text: |
+    The rewriter Lambdas always show a diff (sha256 build_hash vs S3 md5 etag): each apply publishes a version and
+    moves the 60_cloudfront / 61_edge ARNs. It is noise unless the PR touches a rewriter.
+  ref: tiktok:docs/terraform.md#cross-layer-outputs
+
+- id: tf-10-secrets-wipe
+  kind: gotcha
+  for: [tfplan, terraform plan, terraform show, tiktok check]
+  scope: {repo: cdn-video, layer: 10_secrets}
+  text: |
+    On master an apply of 10_secrets empties cdn-video/sid-key-rtlmutu-6play-staging ("[]": SOPS says m6web, the
+    layer 6play; no ignore_changes). Flag any secret_string change; land ignore_changes = [secret_string] first.
+  ref: cdn-video:.knowledge/sid-key-chain.md#6-pièges-confirmés
+
+- id: sr-fastly-account-guard
+  kind: gotcha
+  for: [tfplan, tfapply, terraform plan]
+  scope: {repo: stream-router, layer: 30_compute, env: prod}
+  text: |
+    The check fastly_account_mismatch reads `fastly whoami` (CLI profile, staging), not the provider key: a prod plan shows
+    customer_name "Bedrock - Staging" though it targets prod (2026-12-03). Only a warning; add FASTLY_API_TOKEN="$FASTLY_API_KEY_PROD"
+    to the tfplan/tfapply so it reads "Bedrock - Video". Trust the plan's service ids and domains, not that line.
+
+- id: tf-prod-sops-techlead
+  kind: how
+  for: [tfplan, terraform plan]
+  scope: {repo: [cdn-video, stream-router], layer: [10_secrets, 60_fastly, 65_sync, 30_compute], env: prod}
+  text: |
+    prod.secrets.yaml decrypts only as techleadvideo (techvideo: kms:Decrypt denied), stream-router 30_compute too. Plan
+    with `export AWS_CONFIG_FILE=~/.aws/config-techlead` (exception to mfa-ask-user; 30_compute also FASTLY_API_KEY_PROD);
+    the login rewrites ~/.aws/config, so never add those profiles there. Applying a saved plan does not decrypt again.
+  ref: tiktok:docs/terraform.md#workspaces-vars-credentials
+
+- id: sid-keys-sops-placeholders
+  kind: gotcha
+  for: [aws secretsmanager, tfplan, terraform plan]
+  text: |
+    The sid_key_* values in .cloud/secrets/*.secrets.yaml are placeholders, never the real keys: never copy them into
+    Secrets Manager. A human types the real keys in the AWS console (cdn-video/sid-key-<tenant>-<customer>-<env>,
+    Plaintext, [{name,key,format,algo}]); the save fires the sync. E.g. rtlmutu-prod 6play/rtlhu were [] until then.
+  ref: cdn-video:.knowledge/runbook-290-master-videoland-rtlmutu-prod.md
+
+- id: tf-65-sync-frozen
+  kind: gotcha
+  for: [tfplan, terraform plan]
+  scope: {repo: cdn-video, layer: 65_sync}
+  text: |
+    CUSTOMER_CONFIGS is frozen at apply: after a new KVS (60_cloudfront) or edge dictionary (60_fastly), re-apply
+    65_sync or the sync Lambda keeps writing to the old list.
+  ref: tiktok:docs/terraform.md#layer-traps
+
+- id: tf-kvs-seeded-once
+  kind: gotcha
+  for: [tfplan, terraform plan]
+  scope: {repo: cdn-video, layer: 60_cloudfront}
+  text: |
+    KVS values seeded by Terraform are written once (populate-kvs.sh skips existing keys): changing token_config or
+    edge_kvs_config in json/<ws>.json does not reach the deployed KVS.
+  ref: tiktok:docs/terraform.md#layer-traps
+
+- id: tf-cf-path-pattern
+  kind: gotcha
+  for: [tfplan, terraform plan, tiktok check]
+  scope: {repo: cdn-video, layer: [60_cloudfront, 61_edge]}
+  text: |
+    CloudFront path patterns match without the leading "/": write *rtlde/*, not */rtlde/* (VoD 404, 2026-10-21).
+  ref: tiktok:docs/terraform.md#layer-traps
+
+- id: tf-rtlde-region
+  kind: gotcha
+  for: [tfplan, terraform plan, aws]
+  scope: {tenant: [rtlde, rtlb2b]}
+  text: |
+    rtlde runs every layer in eu-central-1 except 10_secrets (eu-west-1). Changing region in the tfvars does not
+    move resources: the provider keeps the state's region.
+  ref: tiktok:docs/terraform.md#layer-traps
+
+- id: tf-rtlhu-egress
+  kind: gotcha
+  for: [tfplan, terraform plan]
+  scope: {repo: cdn-video, layer: 60_cloudfront, tenant: rtlmutu, env: staging}
+  text: |
+    The rtlhu-staging MediaPackage v2 state has no egress_domain (mediaservices-infra create_channel_group unset):
+    60_cloudfront drops the /out/v1/rtlhu/ behaviors.
+  ref: tiktok:docs/terraform.md#layer-traps
+
+- id: tf-additive-rollout
+  kind: how
+  for: [tfplan, tfapply]
+  scope: {repo: cdn-video}
+  text: |
+    New resources next to live ones (protected edges #327): targeted plans per layer, 60_cloudfront → 60_fastly →
+    61_edge → 90_dns → 65_sync, from a worktree deployed branch + PR (staging: pivot-token-e2e #290 + #327).
+  ref: tiktok:docs/terraform.md#additive-rollout
+
+- id: tf-target-via-env
+  kind: how
+  for: [tfplan]
+  text: |
+    tfplan takes no flag: pass -target / -refresh-only in TF_CLI_ARGS_plan, each target in single quotes:
+    TF_CLI_ARGS_plan="'-target=module.fastly_distribution[\"protected-edge-rtlde-live\"]'" tfplan 60_fastly rtlde-staging.
+  ref: tiktok:docs/terraform.md#additive-rollout
+
+- id: tf-targeted-stale-outputs
+  kind: gotcha
+  for: [tfapply, terraform apply]
+  scope: {repo: cdn-video}
+  text: |
+    A -target apply leaves root outputs that merge every instance stale (edge_function_arns, jwt_dictionary_targets,
+    edge_cloudfront): 61_edge fails "Invalid index". Follow it with TF_CLI_ARGS_plan=-refresh-only tfplan + tfapply.
+  ref: tiktok:docs/terraform.md#additive-rollout
+
+- id: tf-refresh-only-outputs
+  kind: must
+  for: [tfplan, tfapply, terraform plan, terraform apply]
+  scope: {repo: cdn-video}
+  text: |
+    A refresh-only rewrites every output from the checked-out code: from master it dropped forward_sid_token and the
+    VoD jwt_dictionary_targets of rtlde-staging. Run it from the deployed-branch worktree; its outputs may only gain keys.
+  ref: tiktok:docs/terraform.md#additive-rollout
+
+- id: tf-worktree-builds
+  kind: gotcha
+  for: [tfplan, tfapply]
+  scope: {repo: cdn-video}
+  text: |
+    A worktree lacks the untracked builds: copy packages/*/dist and modules/cloudfront-edge-function/kvs-data-*.json;
+    the edge function and the 65_sync Lambda zip are uploaded from dist: it must hold the deployed code (compare sha256).
+  ref: tiktok:docs/terraform.md#additive-rollout
+
+- id: tf-65-sync-rtlb2b-collides
+  kind: gotcha
+  for: [tfplan, tfapply]
+  scope: {repo: cdn-video, layer: [65_sync]}
+  text: |
+    rtlde-rtlb2b-staging shares the rtlde-staging account and 65_sync's fixed names (cdn-video-sid-secret-sync): its
+    plan is "14 to add" and the apply collides. Never apply it; rtlb2b's KVS get no SID keys until the names differ.
+  ref: tiktok:docs/terraform.md#additive-rollout
+
+- id: tf-fastly-prod-waf-state
+  kind: gotcha
+  for: [tfplan, tfapply, terraform plan]
+  scope: {repo: cdn-video, layer: [60_fastly], env: prod}
+  text: |
+    Prod 60_fastly states were written by provider 5.17 (waf = [] on every service); master pins ~> 8.7: a targeted
+    plan prints its resources then fails "Error decoding ... unsupported attribute waf" and show cannot read it.
+    Apply a full refresh-only first (state only, outputs only gain keys); targeted plans are clean after it.
+  ref: tiktok:docs/terraform.md#additive-rollout
+
+- id: tf-prod-cf-moved
+  kind: gotcha
+  for: [tfplan, terraform plan]
+  scope: {repo: cdn-video, layer: [60_cloudfront], env: prod}
+  text: |
+    Prod 60_cloudfront lags master: 30-31 pending moved blocks (account commons, response headers policies [0]).
+    Any -target fails "Moved resource instances excluded by targeting": add the -target lines it lists; they are
+    no-op moves (rtlmutu-prod: plus a comment removed on mediapackage_submanifest_hls_headers_policy).
+  ref: tiktok:docs/terraform.md#additive-rollout
+
+- id: tf-versionless-tls
+  kind: gotcha
+  for: [tfplan, terraform plan, fastly domain]
+  scope: {layer: [60_fastly, 30_compute, 35_legacy_vcl_proxy]}
+  text: |
+    A Fastly versionless domain answers "500 unknown domain" until it has a TLS activation (Terraform leaves it
+    activated: false): POST /tls/activations with the sibling edge domain's certificate and configuration, then curl it.
+  ref: tiktok:docs/terraform.md#additive-rollout
+
+- id: sr-layer-order
+  kind: how
+  for: [tfplan, terraform plan]
+  scope: {repo: stream-router}
+  text: |
+    Order: 20_stores → 25_logging → 26_analytics → 30_compute → 35_legacy_vcl_proxy → 90_dns → 99_alerting, each after
+    the previous apply. Forgetting 35 makes proxylegacy-sr.* answer 500 unknown domain.
+  ref: tiktok:docs/terraform.md#stream-router
+
+- id: sr-new-instance
+  kind: gotcha
+  for: [tfplan, terraform plan]
+  scope: {repo: stream-router, layer: [20_stores, 90_dns]}
+  text: |
+    New instance: Média Référence returns a demo config until the instance is set up there (check cfg before
+    30_compute); standBy = true makes the Route53 health check fail.
+  ref: tiktok:docs/terraform.md#new-instance-pitfalls
+
+- id: sr-config-via-video-tools
+  kind: must
+  for: [tfplan, terraform plan, fastly config-store-entry]
+  scope: {repo: stream-router, layer: 20_stores}
+  text: |
+    Config content fixes go through Video Tools (edit, then "Déployer sur Fastly"), not a 20_stores apply, which only
+    creates stores and keys. Verify: fastly config-store-entry describe --store-id ID --key cfg:live --json.
+  ref: tiktok:docs/terraform.md#config-store-content
+
+- id: sr-manage-entries
+  kind: must
+  for: [tfplan, terraform plan]
+  scope: {repo: stream-router, layer: 20_stores}
+  text: |
+    Never let a config file become {} while manage_entries is true: the next apply wipes the live entries. Set
+    manage_entries = false everywhere first; guards.tf and fetch_configs.sh reject {} meanwhile.
+  ref: tiktok:docs/terraform.md#config-store-content
+
+- id: sr-fallback-config
+  kind: gotcha
+  for: [tfplan, terraform plan]
+  scope: {repo: stream-router, layer: 20_stores}
+  text: |
+    20_stores/configs/fallback/ is the emergency copy (dangerous_use_fallback_config), not the source: the stores
+    are filled from Média Référence by fetch_configs.sh.
+  ref: tiktok:docs/terraform.md#config-store-content
+
+# ---------------------------------------------------------------- Fastly, AWS
+- id: sr-compute-publish
+  kind: must
+  for: [fastly compute publish, fastly compute deploy]
+  text: |
+    fastly compute publish deploys the Stream Router: a human runs it. To try a build locally: cd src && fastly
+    compute serve, or tiktok trace --start.
+  ref: stream-router:docs/architecture.md#build-and-run
+
+- id: fastly-profile-list
+  kind: must
+  for: [fastly profile]
+  text: |
+    Never run fastly profile list (it shows tokens). Pass a key as an env var: FASTLY_API_KEY=… fastly service list,
+    never --token on argv.
+
+- id: sr-config-keys
+  kind: how
+  for: [fastly config-store-entry, fastly config-store]
+  text: |
+    One store per customer-env, so keys omit both: cfg, cfg:urlFormats, cfg:cdnHosts, cfg:<svc>, map:<svc>,
+    routing:<svc>. E.g. fastly config-store-entry describe --store-id ID --key cfg:live --json | jq -r .item_value.
+  ref: stream-router:docs/architecture.md#config-store-key-convention
+
+- id: fastly-dictionaries
+  kind: how
+  for: [fastly dictionary-entry, fastly dictionary-item, fastly dictionary]
+  text: |
+    Read edge dictionaries with tiktok inventory show --json (token_config, geo_config values; jwt_keys names only).
+    jwt_keys and bl_* hold secrets and bans: never print their values.
+  ref: cdn-video:.knowledge/sid-key-chain.md#10-commandes-utiles
+
+- id: manifests-check-hosts
+  kind: gotcha
+  for: [tiktok manifests]
+  text: |
+    manifests checks through the middle (no token check), then the edges: the rtlb2b staging VoD middle answers 502
+    for every path while its CloudFront edge answers 200, and also serves /rtlde/output/... paths (2026-11-20).
+
+- id: manifests-vod-discovery
+  kind: how
+  for: [tiktok manifests]
+  text: |
+    refresh finds VoD in what the CloudFront edge served (one Athena SELECT, uri only; staging 5-400 KB, billed as the
+    10 MB minimum). No traffic in --since: no candidate; widen --since=7d, or take a clip from Pixel (find-vod-test-manifests).
+
+- id: manifests-live-egress
+  kind: gotcha
+  for: [tiktok manifests, aws mediapackagev2]
+  text: |
+    The MediaPackage egress answers 403 (origin access control): keep /out/v1/<group>/<channel>/<endpoint>/<file>, swap
+    the host for a live edge (edge-cf.live.staging.rtlde.bedrock.tech/out/v1/rtlde/rtlde-event54/... → 200). m6web live
+    staging validates the SID (403 without): go through sr-m6web.live.staging.6cloud.fr (tiktok sid --check).
+
+- id: manifests-live-endpoints
+  kind: how
+  for: [tiktok manifests, aws mediapackagev2]
+  text: |
+    The endpoint name gives the variant: cmaf_cenc* DASH (Widevine, PlayReady), cmaf_fp* HLS (FairPlay), cmaf_q2hyb21h
+    clear HLS and DASH, *_scte ad markers, mss_* Smooth, *live2vod* live to VoD.
+
+- id: manifests-live-staging
+  kind: gotcha
+  for: [tiktok manifests, tiktok matrix]
+  text: |
+    Live staging (sweep 2026-11-04): 6play plays only 6play-6ter (w9, gulli, test-channel: 403 "Access denied." from
+    MediaPackage behind the middle, not the SID); rtlhu has no staging live edge (edge-*-rtlhu.live.staging does not
+    resolve): sweep --prod --group=rtlhu --edge=edge-cf-rtlhu.live.6cloud.fr (on air: rtlhu-live2..7, rtlhu-ucl1).
+  ref: cdn-video:.knowledge/pipeline-degrees-of-freedom.md#13-material-catalogue-staging-2026-11-05
+
+- id: fastly-protected-fail-open
+  kind: gotcha
+  for: [fastly dictionary-entry, tfapply, tiktok inventory]
+  text: |
+    A new protected-edge-fastly-* service validates nothing: Terraform creates token_config empty and jwt_recv.vcl
+    defaults "enabled" to "false" (rtlde staging 2026-11-16: no SID → 200; protected-edge-cf → 403). Set
+    token_config enabled=true after the apply, or the canary is unprotected.
+
+- id: fastly-deleted-service
+  kind: gotcha
+  for: [fastly service describe, fastly service-version]
+  text: |
+    fastly service describe still answers for a deleted service: check deleted_at, or tiktok inventory show, before
+    concluding it is live.
+
+- id: fastly-tls
+  kind: gotcha
+  for: [fastly tls-subscription, fastly tls-custom, fastly tls-platform, fastly tls-config]
+  text: |
+    Fastly TLS certificates are not in Terraform. Legacy domains (min_tls_version 1.0) use the f2.shared config: a
+    certificate activated only on j.sni breaks them on HTTPS.
+
+- id: aws-kvs-region
+  kind: gotcha
+  for: [aws cloudfront-keyvaluestore]
+  text: |
+    The KVS API needs a regional STS token: 6cloud-staging has no region, so it fails "Authentication failed"
+    (SigV4A), not IAM; add --region us-east-1. list-keys returns the values: print the keys only.
+  ref: tiktok:inventory/README.md
+
+- id: aws-mediapackage-account
+  kind: gotcha
+  for: [aws mediapackagev2, aws mediapackage]
+  text: |
+    MediaPackage lives in account 491233789187 (profile bedrock-video-staging; prod bedrock-video-prod), eu-west-3,
+    not the tenant accounts: one channel group per tenant, 6play (m6web), rtlde, rtlhu, videoland (rtlnl), rtlb2b.
+    Its Terraform states are in bucket 6cloud-tfstates (profile 6cloud-services).
+
+- id: aws-usp-origin-buckets
+  kind: how
+  for: [aws s3, aws s3api]
+  text: |
+    VoD buckets (key <tenant>/output/): rtlde, rtlb2b rtlde-video-usp-origin-staging (rtlde-staging); rtlnl
+    videoland-video-usp-origin-staging (videoland-staging); m6web, rtlhu (rtl.hu/, a dot) 6cloud-video-usp-staging
+    (6cloud-staging), prod 6cloud-video-usp (6cloud-prod). Pixel's destination_path is not the S3 key.
+  ref: cdn-video:.knowledge/pipeline-degrees-of-freedom.md#13-material-catalogue-staging-2026-11-05
+
+- id: aws-usp-origin-layout
+  kind: gotcha
+  for: [aws s3, aws s3api]
+  text: |
+    An asset dir <prefix><h1>/<h2>/<h3>/<hash>/ holds static/<clipId>_<hash>_<target>_<dash|hls>_*.{mpd,m3u8} and the
+    USP essence_*_<dash|hls|smooth>_*.ism, ~20k objects: list with a prefix (static/<clipId>_, or --delimiter / one level
+    at a time), never a whole static/ (it outlasts the 2-minute timeout). No clip dir: CloudFront logs (tiktok manifests refresh).
+
+- id: aws-usp-origin-fetch
+  kind: how
+  for: [aws s3, aws s3api]
+  text: |
+    Fetch a key through the origin: origin.vod.staging.rtlde.bedrock.tech (rtlde, rtlb2b),
+    origin.vod.staging.videoland.bedrock.tech, m6web.vod.staging.6cloud.fr, rtlhu.vod.staging.6cloud.fr (prod: *.vod.6cloud.fr).
+    Smooth: jit_legacy_device_smooth_*.ism/manifest.ismc; USP DASH: essence_*_dash_*.ism/.mpd. Quote one response line.
+  ref: cdn-video:.knowledge/pipeline-degrees-of-freedom.md#10-vod-test-material-how-manifests-reference-their-urls-2026-11-04
+
+# ---------------------------------------------------------------- git, PRs, cdn-video development
+- id: cdn-video-master
+  kind: gotcha
+  for: [git show, git log, git diff, git checkout, git switch, git rebase, git merge-base, git grep]
+  scope: {repo: cdn-video}
+  text: |
+    cdn-video's default branch is master: origin/main does not exist, so git show origin/main:<path> fails and
+    looks like "not in the repo". Run git branch -a before concluding code is absent.
+  ref: cdn-video:.knowledge/sid-key-chain.md#7-où-vit-le-code-attention-à-la-branche
+
+- id: cdn-video-sid-lambdas-on-master
+  kind: gotcha
+  for: [git show, git log, git grep]
+  scope: {repo: cdn-video}
+  text: |
+    The SID rotate, sync and verify Lambdas (packages/lambda-sid-secret-*, 10_secrets/rotation.tf, 65_sync/verify.tf)
+    are on origin/master (2026-12-18); origin/pivot-token-e2e no longer exists.
+  ref: cdn-video:.cloud/terraform/10_secrets/rotation.tf
+
+- id: sid-rotation-dates-move-on-put
+  kind: gotcha
+  for: [aws secretsmanager describe-secret, aws secretsmanager rotate-secret]
+  scope: {repo: cdn-video, layer: 10_secrets}
+  text: |
+    sid-key LastRotatedDate is the last PutSecretValue moving AWSCURRENT (verify flip, console save), not the rotation:
+    rtlde-staging rotated 2026-12-18 12:40:51Z, LastRotatedDate 12:41:11Z (flip); NextRotationDate = it + 30 d. Prod
+    6play/rtlhu/videoland "last 2026-12-09 11:13Z" is the console key fix: no scheduled prod rotation by 2026-12-18.
+  ref: cdn-video:packages/lambda-sid-secret-verify/src/verify.ts
+
+- id: sid-verify-subset-of-sync
+  kind: gotcha
+  for: [aws secretsmanager rotate-secret, aws lambda]
+  scope: {repo: cdn-video, layer: 65_sync}
+  text: |
+    sid-secret-verify checks fewer stores than sid-secret-sync writes (rtlde-staging: 1 of 14 KVS, 2 of 4 Fastly
+    dictionaries), so synced=true can come before the sync ends: 2026-12-18 flip 12:41:11Z, sync done 12:41:13Z.
+    Only ACTIVATION_DELAY_SECONDS (3600) keeps the SR from signing with a key some edges lack.
+  ref: cdn-video:.cloud/terraform/65_sync/verify.tf
+
+- id: pr-companion-tiktok
+  kind: must
+  for: [gh pr create]
+  scope: {repo: cdn-video}
+  text: |
+    A token-e2e change (edge function SID handling, Fastly jwt/ban VCL, KVS, dictionaries) ships with a companion
+    stream-router PR of tiktok cases (cases.py + e2e_test.py), stale proves texts updated.
+  ref: tiktok:README.md#adding-a-case
+
+- id: pr-companion-links
+  kind: must
+  for: [gh pr create, gh pr edit]
+  text: |
+    Companion PRs link each other both ways (Blackburst/stream-router#99 in cdn-video, Blackburst/cdn-video#310 in
+    stream-router): when opening the second, edit the first one's body too.
+
+- id: pr-matrix-screenshot
+  kind: how
+  for: [gh pr edit, tiktok matrix replay, tiktok matrix diff]
+  text: |
+    A matrix row as an image in a PR ("<vector> → expected X, observed Y"): use the pr-matrix-screenshot skill
+    (grep the vector in .local/matrix/run-*.tsv, one JS call stages matrix.html, upload as .jpg at scale 1).
+    Never get_page_text the matrix page; the vector's first index is the base (0 = m6web-staging-live).
+
+- id: pr-format-cdn-video
+  kind: how
+  for: [gh pr create, gh pr edit]
+  scope: {repo: cdn-video}
+  text: |
+    Body: "> **TL;DR:** …", then short human-readable bullets, how to run the added tests (package + pnpm test),
+    one Reproduce and one See the fix with explicit commands and expected statuses (tiktok sid, tiktok run cf …).
+
+- id: cdn-video-before-commit
+  kind: must
+  for: [git commit, git push]
+  scope: {repo: cdn-video}
+  text: |
+    Run pnpm typecheck and the modified packages' tests (pnpm test:<pkg>) before committing; pnpm lint is a no-op.
+  ref: cdn-video:docs/development.md#commands
+
+- id: pnpm-not-npm
+  kind: must
+  for: [npm]
+  scope: {repo: cdn-video}
+  text: |
+    cdn-video uses pnpm: pnpm install, pnpm build:<pkg>, pnpm test:<pkg>, never npm.
+  ref: cdn-video:docs/development.md#commands
+
+- id: pnpm-lint-noop
+  kind: gotcha
+  for: [pnpm lint]
+  text: |
+    pnpm lint is a no-op (no linter configured): run pnpm typecheck instead.
+  ref: cdn-video:docs/development.md#commands
+
+- id: rewriter-variants
+  kind: gotcha
+  for: [pnpm *manifest-rewriter*]
+  text: |
+    Two rewriters: manifest-rewriter (legacy) and manifest-rewriter-mpv2 (MediaPackage v2), plus -rtlde: check which
+    one the tenant's middle runs (tiktok inventory show --tenant=… --kind=cloudfront) before changing one.
+  ref: cdn-video:docs/development.md#gotchas
+
+- id: edge-twins
+  kind: must
+  for: [pnpm build:edge-function, tiktok check, gh pr create]
+  scope: {repo: cdn-video}
+  text: |
+    CloudFront and Fastly serve the same traffic: an edge function change usually needs its VCL twin (and back).
+    tiktok matrix run judges both edges (axis A6); a difference between them is a violation.
+  ref: cdn-video:docs/development.md#gotchas
+
+- id: go-build
+  kind: how
+  for: [go test, go build, tinygo, fastly compute build, fastly compute serve]
+  scope: {repo: stream-router}
+  text: |
+    Go runs from src/: cd src && go test ./...; the WASM build is tinygo build -target=wasip1 -no-debug -opt=2
+    -gc=leaking -o bin/main.wasm ./ (no GC: short-lived request handlers).
+  ref: stream-router:docs/architecture.md#build-and-run
+
+- id: tiktok-branch
+  kind: gotcha
+  for: [tiktok]
+  when: tiktok_branch != "main"
+  text: |
+    The tiktok checkout (~/Documents/tiktok) is not on main: commands and docs may be missing or differ.
+    Tell the user; switch only on their order (git -C ~/Documents/tiktok switch main).
+
+# ---------------------------------------------------------------- tiktok
+- id: tiktok-auth
+  kind: how
+  for: [tiktok autoconfig, tiktok reconfig, tiktok inventory refresh, tiktok matrix run]
+  text: |
+    Bundles need MFA sessions of the tenant AWS profiles (staging and prod) and FASTLY_API_KEY / FASTLY_API_KEY_PROD
+    as env vars; a failed profile is reported and the others still prepare.
+  ref: tiktok:README.md#first-time-tracer-setup
+
+- id: tiktok-tracer-generation
+  kind: gotcha
+  for: [tiktok trace, tiktok matrix, tiktok check, tiktok incident, tiktok status]
+  when: tracer_stale
+  text: |
+    The running Tracer started before the newest bundle was fetched: it still serves the old config. Restart it
+    (tiktok trace --stop, then tiktok trace --start) before judging anything.
+  ref: tiktok:README.md#first-time-tracer-setup
+
+- id: tiktok-own-build
+  kind: gotcha
+  for: [tiktok matrix, tiktok check]
+  when: tracer_own_build
+  text: |
+    The last matrix run judged a profile on the Tracer's own Stream Router build, not the commit Fastly runs (see
+    limits in .local/matrix/run-*.json): git fetch in stream-router, FASTLY_API_KEY set, tiktok reconfig, run again.
+  ref: tiktok:docs/matrix-plan.md#axes-indices-are-frozen-lists-only-grow
+
+- id: tiktok-prod-keys-local
+  kind: why
+  for: [tiktok autoconfig, tiktok reconfig]
+  text: |
+    Bundles may hold real prod keys (secrets.json, mode 600) like staging ones: the user sees them in clear on this
+    machine, so do not build fingerprint-only modes. The rule that stands: never print them, never on argv.
+
+- id: tiktok-refresh-not-reconfig
+  kind: gotcha
+  for: [tiktok refresh]
+  text: |
+    tiktok refresh re-fetches only the original m6web live harness (VCL + CloudFront snapshot); to refresh the
+    profiles the Tracer and the matrix use, run tiktok reconfig.
+  ref: tiktok:README.md#first-time-tracer-setup
+
+- id: tiktok-last-overrides
+  kind: gotcha
+  for: [tiktok last, tiktok run]
+  text: |
+    --cf-function and --kvs-set are not saved: tiktok last goes back to the published function and the real store.
+    Repeat them on every run that must use them.
+  ref: tiktok:README.md
+
+- id: tiktok-token-ip
+  kind: gotcha
+  for: [tiktok token, tiktok sid, tiktok run, tiktok follow]
+  text: |
+    Mint for the address the target sees: tiktok token uses the public IPv4, then curl -4. A token minted for the
+    loopback alias or for IPv6 gets token:bff-jwt:invalid (/24 check, families never match).
+  ref: cdn-video:.knowledge/sid-key-chain.md#6-pièges-confirmés
+
+- id: tiktok-stub-not-evidence
+  kind: gotcha
+  for: [tiktok trace]
+  text: |
+    A 200 in stub mode proves the local chain, not that the asset exists or plays. SR_CONFIG_STORE swaps only the
+    Stream Router store: downstream answers are not evidence about that tenant.
+  ref: tiktok:README.md#stream-router-only-override
+
+- id: tiktok-not-simulated
+  kind: gotcha
+  for: [tiktok trace, tiktok matrix run, tiktok matrix replay, tiktok incident]
+  text: |
+    Not simulated: the cache itself, origin shield, request collapsing, the geo database (viewer 127.0.0.1, FR,
+    AS 3215; edges' country lists move around it). Prove those on the real edge.
+  ref: tiktok:README.md#the-two-edge-simulators
+
+- id: legacy-sr-same-router
+  kind: why
+  for: [tiktok trace, tiktok follow, tiktok matrix replay, tiktok inventory, tiktok incident]
+  text: |
+    There is no legacy Stream Router: legacy-sr-* is a hostname of the same Compute service as sr-* (TLS 1.0+), and
+    only that Host makes SR redirect to the pool's legacyHosts. m6web staging live: same decision m6webCDN, edge-cf-… vs
+    legacy-edge-cf-… (tiktok inventory show --tenant=m6web: one stream-router (compute) row with both hostnames).
+  ref: tiktok:README.md#the-combinatorial-matrix
+
+- id: legacy-device-path
+  kind: how
+  for: [tiktok trace, tiktok follow, tiktok matrix replay, tiktok inventory, tiktok incident]
+  text: |
+    A legacy device goes legacy-sr-* -> 302 legacy-edge-{fastly,cf}-* -> middle -> origin; one without HTTPS goes
+    first through proxylegacy-sr-* (VCL, 35_legacy_vcl_proxy), whose backend is legacy-sr-*:443. SR does not detect
+    the device: the URL it calls decides. Prod: legacy Fastly -> legacy CloudFront -> middle; staging: -> middle.
+  ref: tiktok:README.md#the-combinatorial-matrix
+
+- id: trace-legacy-entry
+  kind: how
+  for: [tiktok trace, tiktok follow, tiktok matrix replay]
+  text: |
+    tiktok follow only enters on sr-*. Trace a legacy entry on the Tracer as the matrix does (matrix/engine.py):
+    POST /api/trace {"path", "origin": "real", "route": "direct", "headers": {"Host": "legacy-sr-…"}}, or
+    "route": "proxylegacy" + "viewer_ip": "192.0.2.10" and no Host; .tier says legacy, .hosts the edges.
+  ref: tiktok:ui/server.py
+
+- id: tiktok-trace-vs-proxy
+  kind: why
+  for: [tiktok run, tiktok last, tiktok all]
+  text: |
+    A pass in trace mode and a pass in proxy mode are different claims, and so is one with the fallback Python
+    minter: the result header and the settings fingerprint say which one you have.
+  ref: tiktok:README.md#where-the-srtoken-comes-from
+
+- id: tiktok-falco-proxy
+  kind: gotcha
+  for: [tiktok falco, falco, tiktok run, tiktok all]
+  when: proxy_mode
+  text: |
+    falco --proxy truncates every synthetic body to 8 bytes: two VCLs differing only in an error body look the same.
+    Compare in trace mode and read .client_response.body_bytes of the report.
+
+- id: tiktok-local-secrets
+  kind: must
+  for: [tiktok falco, tiktok refresh, tiktok autoconfig, tiktok reconfig]
+  text: |
+    .local/ and fixtures/cloudfront/ hold real keys (generated VCL, KVS snapshot, logs echo tokens): never copy them
+    out. Do not edit the generated VCL to quiet falco lint remarks.
+  ref: tiktok:README.md#secrets
+
+- id: tiktok-cases
+  kind: how
+  for: [tiktok check, tiktok plan, tiktok cases]
+  text: |
+    Name a case test_<sr|fastly|cf|chain>_<token>_<fault>; proves = one present-tense sentence of what it proves;
+    a forged token justifies itself in note. tiktok check enforces it.
+  ref: tiktok:README.md#adding-a-case
+
+- id: tiktok-findings
+  kind: why
+  for: [tiktok run, tiktok cases, tiktok matrix rules]
+  text: |
+    A finding test passes while the gap is still there: its failure means someone tightened an edge. Neither edge
+    reads the SID ip claim on purpose (mobile viewers change address); binding is the srtoken /24.
+  ref: tiktok:README.md#assertions
+
+- id: tiktok-matrix-decisions
+  kind: why
+  for: [tiktok matrix rules, tiktok matrix diff, tiktok matrix run]
+  text: |
+    Kept on purpose: percent-encoded path refused by SR (srtoken without exp: kept until stream-router #113
+    refuses it). DNS failover bypasses only the SID (geo still applies). A SID in ?jwt= is checked like the path
+    SID on both edges (cdn-video #326): the path-only decision of 2026-11-04 was annulled on 2026-11-10.
+  ref: tiktok:docs/matrix-plan.md
+
+- id: tiktok-new-violation
+  kind: must
+  for: [tiktok matrix diff, tiktok check]
+  text: |
+    A new violation in matrix diff is a regression (check --plan exits 1 on one). n.a. Combinations are profile
+    limits listed in run-<date>.json, not passes.
+  ref: tiktok:README.md#the-combinatorial-matrix
+
+- id: tiktok-showcase
+  kind: must
+  for: [tiktok inventory, tiktok status, tiktok matrix gap, tfplan]
+  text: |
+    Leave the showcase tenant out of rollouts, plans, status tables and next steps (no staging Compute service,
+    noise); "all tenants" = m6web, rtlhu, rtlnl, rtlde, rtlb2b. Mention it only if the user asks.
+
+- id: tiktok-inventory-partial
+  kind: how
+  for: [tiktok inventory]
+  text: |
+    partial = several cdnHosts to the same edge, with and without sid= (m6web live: edge-cf-m6web.live… with
+    sid=token-sec, edge-cf-wo-sid without). A SID is issued even without input validation (accountid empty).
+  ref: cdn-video:.knowledge/sr-validation-vs-sid.md#lire-partial-dans-linventaire
+
+- id: tiktok-prod-vod
+  kind: gotcha
+  for: [tiktok matrix, tiktok incident, tiktok trace]
+  text: |
+    Stream Router does not route prod VoD: sr.vod.* is an alias of the CloudFront edge, so prod VoD has no profile
+    and rtlb2b has no prod edge.
+  ref: tiktok:docs/matrix-plan.md
+
+- id: tiktok-usp-403
+  kind: gotcha
+  for: [tiktok incident, tiktok trace, tiktok follow]
+  text: |
+    The USP origin answers an empty Apache 403 for a missing .ism, not 404: check the asset exists
+    (find-vod-test-manifests) before blaming the token.
+
+- id: tiktok-vod-segments
+  kind: gotcha
+  for: [tiktok matrix, tiktok trace]
+  text: |
+    VoD DASH and HLS segment URLs are host-absolute and outside the manifest directory (staging and prod): a
+    relative-URL assumption about segments is wrong for VoD.
+  ref: cdn-video:.knowledge/pipeline-degrees-of-freedom.md#10-vod-test-material-how-manifests-reference-their-urls-2026-11-04
+
+- id: tiktok-live-refs
+  kind: gotcha
+  for: [tiktok matrix, tiktok trace, tiktok manifests]
+  text: |
+    Live manifests reference their URLs relatively (DASH templates, HLS URI lines and URI=; staging and prod): the SID
+    follows the path. The live rewriter can add an absolute DASH <Location> (type=location, baseurl_) without the SID.
+
+- id: tiktok-save-knowledge
+  kind: how
+  for: [tiktok notes]
+  text: |
+    A durable fact goes in knowledge/notes.yaml (3 lines, a for, a ref); a long analysis in cdn-video .knowledge/:
+    English, dated, sources and a "not read" line, tables, concise. Prefer a detection or an Oracle rule.
+  ref: tiktok:docs/agent-harness-todo.md
+
+- id: matrix-base-protected
+  kind: how
+  for: [tiktok matrix]
+  text: |
+    Canary on both sides: aspect pools=protected (the 1 %: the -protected twin, pools on the twins) and pools=twins_unused
+    (the 99 %: the nominal bundle), both with SID sid-protected and tokensConfig strict (bff-jwt ?srtoken).
+    edge_switch on/off = canary phases 5/4. tiktok matrix run --base=rtlnl-prod-live --aspects=pools=protected
+  ref: tiktok:docs/matrix-plan.md
+
+- id: matrix-every-state-judged
+  kind: why
+  for: [tiktok matrix]
+  text: |
+    No Verdict is left unjudged (2026-11-25); since 2026-12-07 the edge rules run on the protected edges only, a
+    nominal prod row checks the SR hop only (pass (SR only)); rotation is the Axis `rotation` (real phases, SR picks the key); validation forced on where SR
+    issues no SID is n.a. (rollout order), the deployed rows check it (Cause validation-before-sid).
+  ref: tiktok:docs/matrix-plan.md
+
+- id: videoland-prod-validation-off
+  kind: gotcha
+  for: [tiktok canary, tfapply, fastly dictionary-entry, aws cloudfront-keyvaluestore]
+  text: |
+    2026-12-03, after the scope2 apply (cdn-video#337): the 3 videoland prod protected edges validate nothing (no SID
+    → 200, forged SID → 200, stripped). Prove it with a SID that has no scope2 in a scope2 folder: 200, not 403. A 403
+    "Access denied." there is MediaPackage: cmaf_q2hyb21h_scte is not on the prod origin, use cmaf_cenc00_scte.
+
+- id: sid-keys-prod-equal-staging
+  kind: gotcha
+  for: [tiktok matrix, aws secretsmanager]
+  text: |
+    2026-11-24: the protected prod edges of videoland, m6web and rtlhu hold the same sid_key_bedrock_v1/v2 values
+    as each other and as m6web/rtlnl staging (equal sha256, KVS and Fastly jwt_keys): a SID one of them signs is
+    valid on all. Compare by hash, never print the values.
+
+- id: sr-tokens-global
+  kind: gotcha
+  for: [tiktok matrix]
+  text: |
+    tokensConfig is one per service (cfg:live) and handleAuth runs before the cdnHost is chosen: strict cannot be
+    set per pool. With strict, a bad srtoken gets 498 on 100 % of the traffic, not only on the canary pools
+    (matrix 2026-11-24, pools=twins_unused). optional lets only a missing srtoken through.
+  ref: stream-router:src/streamrouter/handler.go
+
+- id: rollout-strict
+  kind: why
+  for: [tiktok matrix]
+  text: |
+    The canary rollout is strict, not optional (team, 2026-11-25): Stream Router always receives a valid srtoken and
+    validates it, for the protected and the nominal edges alike. The optional rows are explored states only.
+  ref: tiktok:docs/matrix-plan.md
+
+- id: canary-monitor
+  kind: gotcha
+  for: [tiktok canary]
+  text: |
+    tiktok canary (screen /canary.html) reads the phase from the 3 controls, not from a note. CloudFront has no 403
+    metric by default: its rate is the 4xx rate. Fastly stats arrive ~3 min late. A switch it cannot read is "?", never off.
+  ref: tiktok:ui/canary_api.py
+
+- id: canary-probe-pollution
+  kind: gotcha
+  for: [tiktok canary, curl]
+  text: |
+    A probe without a SID on a protected edge is a 403: one a minute at 1 % on protected-edge-cf = +1.3 point, a false
+    STOP. Probe on demand only (smoke test). Until 2026-11-27 16:07 UTC each sample probed: 2 req/min, 1 a 403, per
+    protected edge (3 on a legacy one). Staging traffic: tiktok canary --load=20.
+  ref: tiktok:ui/canary_api.py
+
+- id: canary-scanner-noise
+  kind: gotcha
+  for: [tiktok canary]
+  text: |
+    Scanners (Wiz, /.env, /mcp, /swagger…) hit each new edge hostname: about 150 4xx per 2 h. At 1 % (260 requests in
+    15 min) that was 63 % "4xx" on protected-edge-cf, a false STOP (2026-11-30, phase 4): CloudWatch and Fastly stats
+    have no path. Judge on the viewer paths of the access logs: the Canary screen does it (15 min late).
+  ref: tiktok:ui/canary_api.py
+
+- id: sr-seed-client-ip
+  kind: gotcha
+  for: [tiktok canary, curl]
+  text: |
+    The SR picks a cdnHost by a rendezvous hash of client IP + path: from one machine, every request of a path gets
+    the same edge, whatever the weights. ?random_seed=true (removed by the SR) seeds each request at random.
+  ref: stream-router:src/streamrouter/resolve.go
+
+- id: rtlhu-legacy-origin
+  kind: gotcha
+  for: [tiktok matrix]
+  text: |
+    rtlhu prod live legacyHosts: legacy-origin-rtlhu.live.6cloud.fr weight 100, legacy-edge-cf weight 0 (2026-11-24):
+    legacy traffic skips every edge, so no protected-legacy canary is possible there without a weight change.
+
+- id: canary-techlead-session
+  kind: gotcha
+  for: [aws cloudfront-keyvaluestore, tiktok canary]
+  text: |
+    cftoken (so edgetoken) writes the KVS through $CFCONF, where videoland-prod comes from bastion-techlead, a saml2aws
+    session apart from bastion. Expired, it asks "Security Token [000000]" on stdin /dev/null: the write fails
+    (items= empty) and ";211R;27R" lands on the shell line (2026-12-01). mfa and edgetoken now check it first.
+  ref: tiktok:docs/rollout/canary-helpers.sh
+
+- id: sid-scope-yospace-segments
+  kind: must
+  for: [tiktok canary, aws cloudfront-keyvaluestore]
+  text: |
+    A Yospace SID has scope /csm/extlive/<x>.mpd, but its manifest sends the segments to /<SID>/out/v1/...: outside
+    /csm/extlive/, so 403 "Wrong resource" / TOKEN_SCOPE_MISMATCH once the check is on (videoland prod protected
+    edges). Fix: SID scope2 = yo.up folder (stream-router#123), edges accept it (cdn-video#337, deploy first).
+  ref: cdn-video:packages/edge-function/edge-function-protected.js
+
+- id: explore-verdict-tree
+  kind: how
+  for: [tiktok explore, tiktok trace]
+  text: |
+    tiktok explore URL [--profile BASE | --custom NAME]: the status, the deciding node and why, then the playback
+    tree, on private Tracer engines. --expect makes it a check; --compare [--with X] runs A and B
+    (a base or a custom profile each). UI: tiktok explore --start, :7690, with /matrix.html and /canary.html.
+  ref: tiktok:explorer/README.md
+
+- id: explore-base-profile
+  kind: why
+  for: [tiktok explore, tiktok autoconfig, tiktok reconfig, tiktok matrix run]
+  text: |
+    A base (20: tenant x live/VoD x staging/prod) is one deployment; its protected-edge-* pair is a second bundle,
+    <base>-protected. autoconfig --profile <base> fetches both, so they hold the same SR config; a run (explore,
+    matrix) continues on that bundle when the SR picks a protected host. A variant is a What-If, never a profile.
+  ref: tiktok:explorer/README.md
+
+- id: explore-rules-page
+  kind: how
+  for: [tiktok explore, tiktok matrix rules]
+  text: |
+    :7690/rules.html explains the Oracle: rules (formula over facts, checked against the code by a test), predicates,
+    facts, Axes with their Values (matrix/axes.py DOC). Data: matrix/ruletable.py, /api/rules, computed once per
+    process: restart the Explorer after an Oracle change.
+  ref: tiktok:matrix/ruletable.py
+
+- id: explore-srtoken-asis
+  kind: gotcha
+  for: [tiktok explore]
+  text: |
+    explore uses the URL's srtoken as given (--token asis, the default): no srtoken, none reaches the SR, and a
+    strict SR answers 498. --token fresh|unknown_key|tampered|expired|other_ip|other_path mints one with the
+    deployed bff-go, in place of the URL's. The matrix still mints one for every trace.
+  ref: tiktok:explorer/whatif.py
+
+- id: explore-viewer2-alias
+  kind: how
+  for: [tiktok explore, tiktok trace]
+  text: |
+    Viewer 2 of a direct request comes from 127.0.2.2 or 127.0.2.3 (loopback aliases, another /24 than 127.0.0.1;
+    sudo ifconfig lo0 alias 127.0.2.2 if missing): the SR hashes another IP, a SID tied to the IP is checked
+    against it. The SR geolocation fixture puts both aliases where 127.0.0.1 is (FR, AS 3215).
+  ref: tiktok:ui/proxylegacy.py
+
+- id: base-no-edge
+  kind: gotcha
+  for: [tiktok explore, tiktok matrix run, tiktok inventory]
+  text: |
+    rtlhu-staging-live, rtlb2b-prod-live and rtlb2b-prod-vod: the SR and the proxylegacy are deployed, but no edge
+    (inventory 2026-12-04: no Fastly or CloudFront edge; edge-cf.live.rtlb2b.bedrock.tech has no DNS record).
+    The base is listed, not runnable: the SR would redirect to a host that does not resolve.
+  ref: tiktok:catalog.py
+- id: sr-strict-no-sources
+  kind: gotcha
+  for: [tiktok matrix run, tiktok explore]
+  text: |
+    SR tokensConfig mode "strict" with no enabled source lets every request through (auth.go validateAuth,
+    "no sources configured, skipping"): a strict What-If proves nothing there (302, not 498, R-SR-1). Read the sources
+    in the bundle sr.json cfg:live first: m6web prod live has front-auth enabled (bundle of 2026-12-15).
+  ref: stream-router:src/streamrouter/auth.go
+- id: m6web-prod-vod-cf-6play-only
+  kind: gotcha
+  for: [tiktok matrix run, tiktok explore, tiktok incident]
+  text: |
+    edge-cf-m6web.vod.6cloud.fr (and its legacy pair) routes only /6play/* to the middle; /m6web/output/... goes to
+    the empty S3 default (real GET 2026-12-07: 404 AmazonS3; middle and edge-fastly: 200). The SR pool sends 1/2 there.
+  ref: tiktok:delivery-catalog.json
+- id: nothing-bucket-404
+  kind: gotcha
+  for: [tiktok explore, tiktok matrix run, tiktok scenario]
+  text: |
+    Every <tenant>-nothing-<env> bucket behind a CloudFront default behavior answers any key with 404 NoSuchKey,
+    not 403 (real GET on all 6, 2026-12-13); the stub origin answers the same. A 403 there comes from an edge function.
+  ref: tiktok:ui/server.py
+- id: edge-switch-absent-fail-closed
+  kind: gotcha
+  for: [tiktok matrix run, tiktok explore]
+  text: |
+    The deployed Fastly VCL of rtlde-staging-vod and rtlnl-staging-vod validates when token_config "enabled" is absent
+    (lookup default "true"); cdn-video main jwt_recv.vcl does not (default "false"). edge_switch=absent gives 403 there.
+  ref: cdn-video:.cloud/terraform/60_fastly/vcl/jwt_recv.vcl
+
+- id: m6web-sr-no-yospace
+  kind: gotcha
+  for: [tiktok canary, tiktok matrix]
+  text: |
+    m6web prod live SR has no yospace urlFormat (only live_mpv2; videoland has both): GET sr-m6web.../csm/extlive/...
+    gives 400 (2026-12-03). It never signs a /csm/ SID, so the scope2 problem (sid-scope-yospace-segments) cannot occur
+    on the m6web canary.
+  ref: tiktok:docs/rollout/plan-canary-protected-edges-m6web-prod.md
+
+- id: sr-ruleorder-not-read
+  kind: gotcha
+  for: [tiktok canary, tiktok matrix]
+  text: |
+    The SR reads routing:<svc>.matchOrder only, never ruleOrder (fastly_configstore.go:159). m6web prod live has 5 rules
+    (m6_event, w9_event, ...) in ruleOrder and matchOrder ["default"] (2026-12-03): all viewers use pool default.
+    Added to matchOrder, m6 and w9 would go to pool m6webWC and skip the canary weights.
+  ref: stream-router:src/adapters/configstore/fastly_configstore.go
+
+- id: m6web-kvs-techvideo
+  kind: gotcha
+  for: [tiktok canary, aws cloudfront-keyvaluestore]
+  text: |
+    In ~/.aws/config-techlead, 6cloud-prod assumes techvideo (no KVS PutKey), not techleadvideo as videoland-prod.
+    A KVS write on 6cloud-prod (cftoken, edgetoken) uses ~/.aws/config-techlead-6cloud (techleadvideo via
+    bastion-techlead): CFCONF of canary-m6web-prod.env. Reads stay on techvideo (~/.aws/config).
+  ref: tiktok:docs/rollout/canary-m6web-prod.env
+
+- id: m6web-canary-e2e-subnet
+  kind: how
+  for: [tiktok canary, srcfg]
+  text: |
+    To watch a real player (www.m6.fr/fast9/direct) on a protected edge, route your IPs, never your ASN (WARP = AS13335,
+    shared): subnetMap canary-e2e (/32 and /128, with the prefix: a bare IP fails ParseCIDR and is skipped) + rule
+    canary-e2e → test-protected-cf before default (2026-12-03: 44 SID requests, 1080p). The SR (Fastly) does not see the
+    cdn-cgi/trace IP: WARP exits by Cloudflare sites on one IP and by others on another (2026-12-04: trace .147, Fastly
+    .149, decision default). Put the IP of checkip.amazonaws.com; never add a /24. WARP changes the IPv6 prefix. Remove after.
+  ref: tiktok:docs/rollout/plan-canary-protected-edges-m6web-prod.md
+
+- id: m6web-web-player-sid-ttl
+  kind: gotcha
+  for: [tiktok canary, edgetoken, cftoken]
+  text: |
+    The m6.fr web player (Shaka) calls the SR only at start, then keeps one SID (manifest refresh each 2 s on the edge);
+    a 403 is fatal (ENGINE_NETWORK_ERROR, no SR retry; "Recharger la vidéo" recovers). With the check on, a session longer
+    than the sidConfig ttl (28800 = 8 h) stops at that hour (simulated in Chrome, 2026-12-03).
+  ref: tiktok:docs/rollout/plan-canary-protected-edges-m6web-prod.md
+
+- id: canary-athena-residual-and-403
+  kind: how
+  for: [tiktok canary, tiktok incident]
+  text: |
+    At 100 %, the traffic left on a normal edge is sessions started before (a player calls the SR only at start; 87 % on
+    m6web prod 2026-12-09, continuous > 36 h) or URLs typed in (restream). A 403 log line keeps the SID JWT in the URL (a
+    Fastly 200 line has it removed; CloudFront keeps it on every line): decode it to split expired / other. Group IPv6 by /64. Queries: the runbook, athena-q.sh.
+  ref: tiktok:docs/rollout/runbook-athena-canary-analysis.md
+
+- id: bundle-stale-after-sr-change
+  kind: gotcha
+  for: [tiktok autoconfig, tiktok reconfig, tiktok trace, tiktok explore]
+  text: |
+    A bundle keeps the SR config of its fetch; a store change (weights, tokensConfig) moves no Fastly version, so
+    status --deployed compares the store items (2026-12-11: m6web prod live 95/5 -> 0/100). tiktok reconfig [--profile P]
+    restarts the Explorer engines; restart a standalone Tracer (tiktok trace --start) yourself.
+  ref: tiktok:autoconfig.py#configure
+
+- id: videoland-android-yospace-athena
+  kind: how
+  for: [tiktok canary, tiktok incident]
+  text: |
+    The Videoland Android app (release) logs no URL in logcat: query Athena (athena.sh cf videoland prod) on the phone /64
+    (adb shell netstat -tn). 2026-12-04, RTL 4: edge-cf (not protected) got /csm/extlive/rtlnlprd01,videoland-rtl4-...mpd
+    (302, then /1.mpd;jsessionid=...yospace.com each 2-7 s) and /csm/analytics: Yospace on. Logs lag about 2 min.
+  ref: cdn-video:scripts/cdn-expert/athena.sh
+
+- id: m6web-prod-front-auth-staging-key
+  kind: gotcha
+  for: [tiktok matrix gap, tiktok sid, aws secretsmanager]
+  text: |
+    Until 2026-12-09 11:13 UTC, front_auth_raw in cdn-video/sid-key-rtlmutu-6play-prod (so the prod SR secret store)
+    was the staging key (sha256 75cf3b0e1d7a): it refused real m6.fr srtokens. The right key: bff-go SOPS rtlmutu/prod
+    api.secrets.JWT_PUBLIC_AUTH_KEYS.m6web[0] (sha256 e20ce4962f6d; the BFF signs with [0]; decrypt with
+    AWS_CONFIG_FILE=~/.aws/config-techlead-6cloud sops -d --extract ...). Fastly digests are opaque: compare by sha256.
+  ref: bff-go:internal/infrastructure/secondary/streamrouter/token_builder.go
+
+- id: replay-real-srtoken
+  kind: how
+  for: [tiktok explore, tiktok trace]
+  text: |
+    To replay a real BFF srtoken (player IP bound), run Explorer.run with entry proxylegacy-sr, viewer_ip = the token
+    geo.ip, token asis, and overrides stream_router cfg:live (the live value: bundles lag) + stream_router_secrets
+    written by a script from stdin, never argv. The deployed SR build answers 498 to every refusal (2026-12-09).
+  ref: tiktok:explorer/core.py
+
+- id: sr-strict-propagation
+  kind: gotcha
+  for: [tiktok canary, tiktok incident]
+  text: |
+    A cfg:live tokensConfig change reaches the SR about 5 min after the write: m6web prod strict at 11:38 UTC, SIDs with no
+    accountid/deviceid issued until 11:42, none from 11:43 (Athena, protected-edge-cf, 2026-12-09). Those SIDs stay valid
+    8 h (sidConfig ttl): judge "every SID has an account" on iat >= write + 5 min.
+  ref: tiktok:docs/rollout/runbook-athena-canary-analysis.md
+
+- id: m6web-prod-live-sr-strict
+  kind: gotcha
+  for: [tiktok matrix run, tiktok explore, tiktok canary, tiktok incident]
+  text: |
+    m6web prod live SR: tokensConfig strict since 2026-12-16 07:37 UTC (first 498; report at 07:35, strict 12-15 16:19:21
+    to some time before, short strict 12-15 13:39-13:59, 14:39-14:59, 12-09 11:38 to 12-10 ~17:00). Older bundles say report: reconfig. Disabled: --token tampered = 200,
+    token_result null. Strict: bad srtoken = 498, --token other_ip = 200 (#127).
+  ref: tiktok:docs/rollout/HANDOFF-m6web-prod-sr-strict.md
+
+- id: srtoken-minted-per-layout
+  kind: gotcha
+  for: [tiktok canary, tiktok incident, tiktok token]
+  text: |
+    The BFF mints a new srtoken (iat = now, exp = now + 8 h) each time it puts an SR asset URL in a layout response, not at
+    login: only the identity and geo claims come from the login (front) JWT. An expired srtoken means the client reused an
+    asset URL more than 8 h old without a new layout call. No front JWT: the BFF gives the URL with no srtoken.
+  ref: bff-go:internal/core/application/personalization/stream_router_personalizer.go
+
+- id: m6web-prod-strict-legit-refusals
+  kind: gotcha
+  for: [tiktok canary, tiktok incident]
+  text: |
+    m6web prod live strict refuses real viewers (2026-12-15, 3 windows, 50 min): 16 of 80 IPs had an expired srtoken
+    (TTL 8 h, issued 10-20 h before), 0 got a new one, edges show play stopped (Android 5.121, m6.fr). Report 24 h: 551
+    expired IPs (415 m6.fr), ~60 tokenless app IPs (Fire TV Kepler) of 154k. Fraud refused: all "missing".
+  ref: tiktok:docs/rollout/HANDOFF-m6web-prod-sr-strict.md
+
+- id: m6web-prod-streamprobe-expired-sid
+  kind: gotcha
+  for: [tiktok canary, tiktok incident]
+  text: |
+    Probe Streamprobe/1.0 (141.138.88.200, bedrock sas, 6play-pp) sends no srtoken: 498 at the SR in strict, 403 with an
+    old SID on protected-edge-fastly (12-10: 34 % of the 403). Remove it from a canary STOP. It stopped on the SR and every
+    edge at 2026-12-15 15:59:28 UTC, in report mode, before strict; none since.
+  ref: tiktok:docs/rollout/runbook-athena-canary-analysis.md
+
+- id: m6web-prod-relay-sid-expiry-burst
+  kind: gotcha
+  for: [tiktok canary, tiktok incident]
+  text: |
+    A relay (sapinet sas, 45.90.163.34/.35) plays 5 channels on the protected edges, calls the SR every 8 h: at SID exp
+    it loops on the manifest in 403 (~9 req/s per channel, 3 min), then gets new SIDs. 2026-12-12 10:04-10:10 UTC: 13 400
+    403 on CF, rate 0.9 -> 2.7 %. Rest (~1 %): ~17 TVs with a SID 10-62 h old. All expired, no IP mismatch, no missing SID.
+  ref: tiktok:docs/rollout/runbook-athena-canary-analysis.md
+
+- id: m6web-prod-edge-403-night-denominator
+  kind: gotcha
+  for: [tiktok canary, tiktok incident]
+  text: |
+    The protected-edge 403 count is flat (~1 000/min, ~40 devices looping on an expired SID: armv7l TVs, desktop browsers)
+    while traffic falls: protected-edge-fastly m6web prod 0.04 % at 20:00 UTC (61 M req/h), 3.15 % at 06:00 (2.1 M).
+    A canary STOP on the edges at night or early morning is this denominator, not a new fault (2026-12-16, all expired).
+  ref: tiktok:docs/rollout/runbook-athena-canary-analysis.md
+
+- id: m6web-prod-expired-srtoken-overnight-resume
+  kind: gotcha
+  for: [tiktok canary, tiktok incident]
+  text: |
+    m6web prod live strict, 2026-12-16 07:37-09:10 UTC: 45 /64 got 498 srtoken expired. On the edges, ~17 played 1-4 h on
+    12-15 evening, then nothing for 8-12 h, then one morning request: not 8 h of play. The evening ends on a 200, no
+    403, 7 min-6 h after start (device asleep, the page stays open: m6.fr live has no pause). On wake the same page asks
+    the edge with the old SID (403), then the SR with the old srtoken (498), within seconds: no reload, no layout. 16 of
+    17 are www.m6.fr (12 desktop Chrome/Edge/Firefox, 4 iPhone/iPad browsers), 1 the Tizen TV app.
+    Only 3 played > 8 h without a gap. Only 2 of 45 got a valid srtoken after the 498 (15-18 min later): a resume reuses
+    the old asset URL, a fresh srtoken needs a new layout call (srtoken-minted-per-layout).
+  ref: tiktok:docs/rollout/HANDOFF-m6web-prod-sr-strict.md
+
+- id: m6web-prod-strict-iptv-restream
+  kind: gotcha
+  for: [tiktok canary, tiktok incident]
+  text: |
+    m6web prod live "no token" with no Origin from home ISPs (Orange, SFR) is mostly IPTV restream: Kodi/21.3, "PHP", a
+    forged "MMozilla" UA, a new SR call every 4-15 s (2a01:cb1c:351:9c00::/64 on 4 channels, 92.94.149.109). Strict
+    stopped their edge traffic at 2026-12-16 07:37 UTC. A restream on Zenex 5ive (AS209181, 176.119.222.0/24, 212 k
+    req/30 h on 11 IPs) answers 498 by rotating its /24: 128 tokenless IPs in 4 min (07:52), 52 % "no token" on the canary.
+    Strict 498 on them is intended, not a refused viewer.
+  ref: tiktok:docs/rollout/HANDOFF-m6web-prod-sr-strict.md
+
+- id: athena-sql-leading-newline
+  kind: gotcha
+  for: [tiktok canary, tiktok incident]
+  text: |
+    athena.sh (and athena-q.sh) refuses a --sql that starts with a newline ("refusing non-SELECT query"): its guard
+    reads the first line only. Start the SQL string with SELECT or WITH on the same line as the opening quote.
+  ref: cdn-video:scripts/cdn-expert/athena.sh
+
+- id: sr-498-rate-requests-not-viewers
+  kind: gotcha
+  for: [tiktok canary, tiktok incident, fastly]
+  text: |
+    The Fastly dashboard of a strict SR shows ~45 % 4xx (m6web prod, 2026-12-15): it counts requests. Refused clients
+    retry (~16 calls each, the probe 141.138.88.200 ~43/min); served ones call once. In viewers it was 34/950 = 3.5 %.
+    Judge on the canary SR table (unique IPs). Compute stats: compute_resp_status_* (status_* are 0); 498 = the 4xx rest.
+  ref: tiktok:docs/rollout/HANDOFF-m6web-prod-sr-strict.md
+
+- id: m6web-apple-hls-variant-at-sr
+  kind: gotcha
+  for: [tiktok canary, tiktok incident]
+  text: |
+    m6.fr live HLS FairPlay on the native Apple player (~20 starts/day, ~0.24 %): after the SR 302 it asks the first
+    variant index-hd_video-1024x576-1000kbs.m3u8 at sr-m6web (relative URI resolved on the SR URL): 498 in strict, a
+    SID with 0 segment in report. The start fails in both modes; a player bug, not a strict refusal. No SR exception.
+  ref: tiktok:docs/rollout/HANDOFF-m6web-prod-sr-strict.md
+
+- id: fastly-cli-token-env
+  kind: gotcha
+  for: [fastly]
+  text: |
+    The Fastly CLI reads FASTLY_API_TOKEN, not FASTLY_API_KEY: FASTLY_API_KEY="$FASTLY_API_KEY_PROD" fastly ... still
+    uses the staging profile and answers "404 Record not found". Use FASTLY_API_TOKEN="$FASTLY_API_KEY_PROD" fastly ...
+  ref: tiktok:autoconfig.py
+
+- id: m6web-prod-strict-incident-20261209
+  kind: gotcha
+  for: [tiktok canary]
+  text: |
+    m6web prod live strict (2026-12-09 11:38 to 12-10 ~17:00 UTC) refused the srtoken of 9 % of the viewers (498): 87 % of
+    the Hisense TVs on IPv6, 22 % of m6.fr on IPv4. IPv4 fails 3-4x IPv6 on every app: the geo.ip binding is the cause.
+    The canary screen now shows the SR refusals per Origin (New Relic) and stops above 2 % of one app's viewers.
+  ref: tiktok:ui/canary_api.py
+
+- id: cf-kvs-read-errors-are-misses
+  kind: gotcha
+  for: [tiktok canary, tiktok incident]
+  text: |
+    CloudFront KvsReadErrors counts get() of absent keys (bl_ip_, bl_tok_, bl_acct_, bl_dev_): m6web prod protected edge
+    2 errors per call, 4 with accountid/deviceid, no KVS fault (AWS case 179725326200867 opened on it by mistake).
+    From cdn-video #340 the bans use exists(): 0 errors on the nominal path, so an error then is a real miss.
+  ref: cdn-video:packages/edge-function/edge-function-protected.js
+
+- id: cf-token-config-holds-keys
+  kind: gotcha
+  for: [tiktok canary, tiktok incident, tiktok matrix, aws cloudfront-keyvaluestore]
+  text: |
+    From cdn-video #340 token_config also holds the SID keys ({enabled, tokens, keys}), read once; lambda-sid-secret-sync
+    writes keys only. A per-key entry (sid_key_bedrock_v1) is read only when keys is absent. Show names, never values:
+    aws … get-key --key token_config --query Value --output text | jq '{enabled, keys: (.keys | map_values(.version))}'.
+  ref: cdn-video:EDGE_FUNCTION_KVS_MODEL.md
+
+- id: m6web-prod-6play-referer-no-srtoken
+  kind: gotcha
+  for: [tiktok canary, tiktok incident]
+  text: |
+    m6web prod live "no token" with Referer https://www.6play.fr/ and no Origin (~40 IPs per 2 h, 24 h to 2026-12-15): only
+    hosting/VPN ASNs (Contabo, OVH, Cloudflare, TR), only 6play-m6 DASH hd. www.6play.fr is a 301 to m6.fr, so no page
+    sends it: scripted restream with a forged Referer, not a Bedrock app. Strict 498 on them is intended.
+  ref: tiktok:ui/canary_api.py
+
+- id: bff-geo-ip-from-login-token
+  kind: why
+  for: [tiktok canary, tiktok explore]
+  text: |
+    The BFF copies the srtoken geo.ip from the login token, so it can be hours old: another /24, /64 or family got 498.
+    Since stream-router #127 (m6web prod live, 2026-12-15) the SR ignores geo.ip: explore --sr-mode strict --token
+    other_ip gives 200 (498 on build a3a36ac). The e2e WRONG_CLIENT cases still expect a refusal.
+  ref: stream-router:src/streamrouter/auth_bff.go
+
+- id: sr-tokens-report-mode
+  kind: how
+  for: [tiktok canary]
+  text: |
+    tokensConfig mode report (stream-router branch feat/tokens-report-mode, not deployed on 2026-12-11) validates like
+    strict but never rejects, and logs token_result report:<reason>. Run it 24 h before strict and read the canary
+    SR table. Video Tools has no report button: edit the cfg:live JSON.
+  ref: stream-router:src/streamrouter/auth.go
+
+- id: sid-identity-from-srtoken
+  kind: why
+  for: [tiktok matrix, tiktok explore]
+  text: |
+    The SID copies accountid and deviceid from the srtoken claims; both edges ban on them (bl_acct_, bl_dev_). SR in
+    optional mode without srtoken, or disabled, passes no claims: the SID has no identity and the edge ban never fires.
+    A ban Axis is read on both hops: put it in a family with sr_mode and srtoken, like the key rotation.
+  ref: stream-router:src/streamrouter/sid.go

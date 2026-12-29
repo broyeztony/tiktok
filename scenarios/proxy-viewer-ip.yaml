@@ -1,0 +1,105 @@
+version: 1
+name: 'PR #101 — trusted viewer IP through proxylegacy'
+variables:
+  assets: '${root}/.local/proxy-review-f2a51f1'
+  path: /out/v1/6play/6play-6ter/cmaf_q2hyb21h/hls-short-hd.m3u8
+steps:
+  - start:
+      wasm: '${assets}/base.wasm'
+      proxy_recv: '${assets}/base-recv.vcl'
+      secret_store: '${assets}/secrets.json'
+      sr_config: '${assets}/config.json'
+  - request: &viewer
+      path: 'http://proxylegacy-sr-m6web.live.staging.6cloud.fr${path}'
+      route: proxylegacy
+      viewer_ip: 192.0.2.10
+      headers:
+        X-SR-Client-IP: 203.0.113.99
+        X-SR-Proxy-Token: forged
+  - assert:
+      equals:
+        input.client_ip: 192.0.2.10
+        proxy.peer_ip: 127.0.0.1
+        stream_router.status: 498
+        stream_router.client_ip: 127.0.0.1
+      absent_hops:
+        fastly: [fastly, middle, origin]
+        cloudfront: [cf, middle, origin]
+  - inspect:
+      edge: fastly
+      hop: sr
+      part: route
+      caption: 'BEFORE · Old proxy + old Router: viewer 192.0.2.10 rejected (498); Router sees 127.0.0.1'
+  - restart:
+      wasm: '${assets}/base.wasm'
+      proxy_recv: '${assets}/candidate-recv.vcl'
+      secret_store: '${assets}/secrets.json'
+      sr_config: '${assets}/config.json'
+  - request: *viewer
+  - assert:
+      equals:
+        proxy.forwarded_ip: 192.0.2.10
+        stream_router.status: 498
+        stream_router.client_ip: 127.0.0.1
+      absent_hops:
+        fastly: [fastly, middle, origin]
+        cloudfront: [cf, middle, origin]
+  - inspect:
+      edge: fastly
+      hop: sr
+      part: route
+      caption: 'PROXY ONLY · New headers are insufficient: old Router still rejects the viewer token (498)'
+  - restart:
+      wasm: '${assets}/candidate.wasm'
+      proxy_recv: '${assets}/candidate-recv.vcl'
+      secret_store: '${assets}/secrets.json'
+      sr_config: '${assets}/config.json'
+  - request: *viewer
+  - assert:
+      equals:
+        proxy.forwarded_ip: 192.0.2.10
+        proxy.proxy_token_present: true
+        proxy.peer_ip: 127.0.0.1
+        stream_router.client_ip: 192.0.2.10
+        stream_router.status: 302
+  - inspect:
+      edge: fastly
+      hop: proxylegacy
+      part: recv
+      caption: 'Proxy overwrites forged headers with viewer 192.0.2.10'
+  - inspect:
+      edge: fastly
+      hop: sr
+      part: route
+      caption: 'AFTER · Router trusts the proxy and accepts the viewer-bound token (302)'
+  - request:
+      path: 'https://sr-m6web.live.staging.6cloud.fr${path}'
+      route: direct
+      token_ip: 192.0.2.10
+      headers:
+        X-SR-Client-IP: 192.0.2.10
+        X-SR-Proxy-Token: forged
+  - assert:
+      equals:
+        stream_router.client_ip: 127.0.0.1
+        stream_router.status: 498
+  - inspect:
+      edge: fastly
+      hop: sr
+      part: route
+      caption: 'Direct spoof rejected: wrong proxy token cannot change the client IP'
+  - restart:
+      wasm: '${assets}/candidate.wasm'
+      proxy_recv: '${assets}/candidate-recv.vcl'
+      secret_store: '${assets}/missing-secret.json'
+      sr_config: '${assets}/config.json'
+  - request: *viewer
+  - assert:
+      equals:
+        stream_router.client_ip: 127.0.0.1
+        stream_router.status: 498
+  - inspect:
+      edge: fastly
+      hop: sr
+      part: route
+      caption: 'Missing shared secret: Router falls back to its peer; viewer token rejected'

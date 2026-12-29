@@ -1,0 +1,61 @@
+# Reproduces cdn-video .knowledge/token-security-prod-readiness.md V2 (no edge function on VoD) and V1 (no SID).
+# Asserts today's behaviour: once V2 closes, the VoD half must be turned into the AFTER case (403).
+# The same Germany-only geo rule and the same French viewer, first on M6 live, then on RTL DE VoD.
+# Local simulation; no deployment. Needs both catalog profiles prepared (tiktok autoconfig) and
+# a cdn-video checkout with the edge function built (pnpm build:edge-function).
+version: 1
+name: 'Row 14 — a geo rule that blocks live is never read on VoD'
+variables:
+  cdn_video: '${root}/../cdn-video'
+  live_path: /out/v1/6play/6play-6ter/cmaf_q2hyb21h/hls-short-hd.m3u8
+  vod_path: /rtlde/output/a/5/2/a523e0418f6765a51af578f415399e90cce63131/static/1156136_5e999d23cd286d4ff62f6b5101eeb565_hbbtv_dash_upTo1080p_1080p_vbr_cae_drm_software.mpd
+  germany_only: &germany_only
+    geo_filter_enabled: 'true'
+    whitelist_countries: DE
+    whitelist_subnets: ''
+    whitelist_asn: ''
+    blacklist_countries: ''
+    redirection_enabled: 'false'
+steps:
+  # LIVE: the edge function geo-blocks before anything else
+  - start:
+      profile: m6web-staging-live
+      cf_function: '${cdn_video}/packages/edge-function/dist/edge-function.min.js'
+  - request:
+      path: '${live_path}'
+      overrides:
+        cloudfront: *germany_only
+  - assert:
+      equals:
+        outcome.cloudfront.status: 403
+      absent_hops:
+        cloudfront: [middle, origin]
+  - inspect:
+      edge: cloudfront
+      hop: cloudfront
+      part: viewer-req
+      caption: 'LIVE · Germany-only rule + French viewer → 403 in the edge function, middle never reached'
+      duration: 5
+  # VoD: same rule, same viewer
+  - restart:
+      profile: rtlde-staging-vod
+  - request:
+      path: '${vod_path}'
+      overrides:
+        cloudfront: *germany_only
+  - assert:
+      equals:
+        outcome.cloudfront.status: 200
+        sid.present: false
+  - inspect:
+      edge: cloudfront
+      hop: cloudfront
+      part: behavior
+      caption: 'VoD · /rtlde/* has no viewer-request function: the geo rule is never read'
+      duration: 5
+  - inspect:
+      edge: cloudfront
+      hop: origin
+      part: respond
+      caption: 'VoD · The French viewer reaches the USP origin, with no SID issued by Stream Router'
+      duration: 5

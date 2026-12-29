@@ -1,0 +1,63 @@
+# The SID Stream Router issues for a VoD manifest, through the deployed rtlde staging VoD edges.
+# Readiness doc V3 (path SID → nothing bucket) and V8 (Fastly never strips the SID) are closed there:
+# CloudFront matches */rtlde/*, its edge function moves the SID to ?token=; Fastly jwt-recv does the same.
+# Both reach the origin without the SID (200), as vod-sid-candidate does with a cdn-video checkout.
+# The VoD Stream Router has token security off (tokensConfig disabled, no sidConfigs), so start
+# switches it on with live's configuration; the Tracer generates the signing keys for the run.
+# Local simulation; no deployment.
+version: 1
+name: 'Row 14 — a SID Stream Router issues for VoD plays through the deployed edges'
+variables:
+  vod_path: /rtlde/output/a/5/2/a523e0418f6765a51af578f415399e90cce63131/static/1156136_5e999d23cd286d4ff62f6b5101eeb565_hbbtv_dash_upTo1080p_1080p_vbr_cae_drm_software.mpd
+steps:
+  - start:
+      profile: rtlde-staging-vod
+      sr_overrides:            # live's token security (cfg:live of m6web-staging-live)
+        cfg:vod:
+          tokensConfig:
+            mode: strict
+            sources:
+              - {id: front-auth-test, format: bff-jwt, algo: HS512, enabled: true,
+                 extract: {from: query, name: srtoken}, keyRefs: [front_auth_raw]}
+          sidConfigs:
+            token-sec: {format: jwt, algo: HS256, mode: path, ttl: 28800, keyRefs: [sid_key_bedrock_v1]}
+        cfg:cdnHosts:
+          edge-cf-vod: {sid: token-sec}
+          edge-fastly-vod: {sid: token-sec}
+          legacy-edge-cf-vod: {sid: token-sec}
+          legacy-edge-fastly-vod: {sid: token-sec}
+  - request:
+      path: '${vod_path}'
+  - assert:
+      equals:
+        stream_router.status: 302
+        sid.present: true
+        outcome.cloudfront.status: 200
+        outcome.fastly.status: 200
+  - inspect:
+      edge: cloudfront
+      hop: sr
+      part: route
+      caption: 'Stream Router validates the srtoken and redirects with a SID in the path, as on live'
+      duration: 4
+  - inspect:
+      edge: cloudfront
+      hop: cloudfront
+      part: behavior
+      caption: 'CloudFront VoD · /⟨SID⟩/rtlde/… matches */rtlde/*, not the nothing bucket'
+      duration: 5
+  - inspect:
+      edge: cloudfront
+      hop: cloudfront
+      part: origin-req
+      expect: {env.sid_at: '?token'}
+      caption: 'CloudFront VoD · the edge function moved the SID to ?token=, out of the path'
+      duration: 5
+  - inspect:
+      edge: fastly
+      hop: middle
+      part: origin-req
+      title: Request to the origin
+      expect: {env.sid_at: null}
+      caption: 'Fastly VoD · jwt-recv removed the SID from the path: the origin gets the path without it'
+      duration: 5

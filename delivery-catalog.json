@@ -1,0 +1,1136 @@
+{
+  "version": 1,
+  "profiles": {
+    "m6web-staging-live": {
+      "name": "M6 web staging live",
+      "tenant": "m6web",
+      "account": "311275790335",
+      "aws_profile": "6cloud-staging",
+      "bff_environment": "rtlmutu-staging",
+      "fastly_service": "C0E7JgTGJQN2wi7JCPJ9m2",
+      "proxylegacy_service": "gt0DBjQfbfNszXYr4Wv9iK",
+      "stream_router_store": "LtA4agLmfpeRBx7TcRvXV6",
+      "cloudfront_edge": "E2L0J5VXW8OOLB",
+      "cloudfront_middle": "EVI4TS3G0MVTT",
+      "service": "live",
+      "request_hosts": [
+        "sr-m6web.live.staging.6cloud.fr",
+        "edge-cf-m6web.live.staging.6cloud.fr",
+        "edge-fastly-m6web.live.staging.6cloud.fr"
+      ],
+      "entry_points": {
+        "legacy-sr-m6web.live.staging.6cloud.fr": "direct",
+        "sr-m6web.live.staging.6cloud.fr": "direct",
+        "proxylegacy-sr-m6web.live.staging.6cloud.fr": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "edge-fastly-m6web.live.staging.6cloud.fr",
+        "cloudfront": "edge-cf-m6web.live.staging.6cloud.fr",
+        "middle": "middle-cf-m6web.live.staging.6cloud.fr"
+      },
+      "presets": [
+        {
+          "label": "6ter live — HLS",
+          "path": "/out/v1/6play/6play-6ter/cmaf_q2hyb21h/hls-short-hd.m3u8"
+        },
+        {
+          "label": "6ter live — DASH",
+          "path": "/out/v1/6play/6play-6ter/cmaf_q2hyb21h/dash-short-hd.mpd"
+        },
+        {
+          "label": "W9 live — HLS (stub origin)",
+          "path": "/out/v1/6play/6play-w9/cmaf_q2hyb21h/hls-short-hd.m3u8"
+        }
+      ],
+      "material": {
+        "DASH live": "/out/v1/6play/6play-6ter/cmaf_q2hyb21h/dash-short-hd.mpd",
+        "HLS live master": "/out/v1/6play/6play-6ter/cmaf_q2hyb21h/hls-short-hd.m3u8",
+        "HLS live variant": "/out/v1/6play/6play-6ter/cmaf_q2hyb21h/index-hd_video-1024x576-1000kbs.m3u8",
+        "segment": "/out/v1/6play/6play-6ter/cmaf_q2hyb21h/segment_video-1024x576-1000kbs_700716235_init.mp4"
+      },
+      "env": "staging",
+      "legacy_fastly_service": "o1c7tWV7uo155PXfMlnOn0",
+      "legacy_cloudfront_edge": "E3AGASDSV1KOQP",
+      "legacy_hosts": {
+        "fastly": "legacy-edge-fastly-m6web.live.staging.6cloud.fr",
+        "cloudfront": "legacy-edge-cf-m6web.live.staging.6cloud.fr"
+      }
+    },
+    "m6web-staging-vod": {
+      "name": "M6 web staging VoD",
+      "tenant": "m6web",
+      "account": "311275790335",
+      "aws_profile": "6cloud-staging",
+      "bff_environment": "rtlmutu-staging",
+      "fastly_service": "EgGSc2uiLsq92ThOsAbC0X",
+      "proxylegacy_service": "cnZ9CueYtklAQdrsWxs67R",
+      "stream_router_store": "pvHoBGJsH4DX8sipYG5Wh6",
+      "cloudfront_edge": "ECHZB6I5V8U88",
+      "cloudfront_middle": "E3KKZYV25PY1SJ",
+      "service": "vod",
+      "request_hosts": [
+        "sr-m6web.vod.staging.6cloud.fr",
+        "edge-cf-m6web.vod.staging.6cloud.fr",
+        "edge-fastly-m6web.vod.staging.6cloud.fr"
+      ],
+      "entry_points": {
+        "legacy-sr-m6web.vod.staging.6cloud.fr": "direct",
+        "sr-m6web.vod.staging.6cloud.fr": "direct",
+        "proxylegacy-sr-m6web.vod.staging.6cloud.fr": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "edge-fastly-m6web.vod.staging.6cloud.fr",
+        "cloudfront": "edge-cf-m6web.vod.staging.6cloud.fr",
+        "middle": "middle-cf-m6web.vod.staging.6cloud.fr"
+      },
+      "presets": [],
+      "material": {
+        "DASH static": "/m6web/output/d/8/1/d813fa823f7b50900404061329c0c3186f798528/static/50012858_e90dd94393e317486ebc9948e3f126b7_web_dash_upTo1080p_1080p_vbr_cae_drm_software.mpd",
+        "HLS static master": "/m6web/output/d/8/1/d813fa823f7b50900404061329c0c3186f798528/static/50012858_7697471790516fb249edbf84fa15d466_web_hls_upTo1080p_1080p_vbr_cae_drm_software.m3u8"
+      },
+      "material_follow_up": {
+        "DASH from USP": "/m6web/output/d/8/1/d813fa823f7b50900404061329c0c3186f798528/essence_ott-sd1-mp4-h264-224-vbr_20261104-093933_f77d_8569df3fa54653d5815a74e3ecb2b208-5_dash_drm_software_e8b8e1.ism/.mpd",
+        "HLS variant": "/m6web/output/d/8/1/d813fa823f7b50900404061329c0c3186f798528/essence_ott-sd1-mp4-h264-224-vbr_20261104-093933_f77d_8569df3fa54653d5815a74e3ecb2b208-5_hls_drm_software_dd9078.ism/essence_ott-sd1-mp4-h264-224-vbr_20261104-093933_f77d_8569df3fa54653d5815a74e3ecb2b208-5_hls_drm_software_dd9078-video=274538.m3u8",
+        "MSS": "/m6web/output/d/8/1/d813fa823f7b50900404061329c0c3186f798528/jit_legacy_device_smooth_upTo1080p_1080p_94f5f292064c9942b66bf77dd4f43c06_smooth_drm_software_797237.ism/Manifest",
+        "segment": "/m6web/output/d/8/1/d813fa823f7b50900404061329c0c3186f798528/essence_ott-sd1-mp4-h264-224-vbr_20261104-093933_f77d_8569df3fa54653d5815a74e3ecb2b208-5_hls_drm_software_dd9078.ism/essence_ott-sd1-mp4-h264-224-vbr_20261104-093933_f77d_8569df3fa54653d5815a74e3ecb2b208-5_hls_drm_software_dd9078-video=274538-1.ts"
+      },
+      "env": "staging",
+      "legacy_fastly_service": "7Sdnow0hy5dLod3qzK0TNg",
+      "legacy_cloudfront_edge": "E3SS31JSB6BU5E",
+      "legacy_hosts": {
+        "fastly": "legacy-edge-fastly-m6web.vod.staging.6cloud.fr",
+        "cloudfront": "legacy-edge-cf-m6web.vod.staging.6cloud.fr"
+      }
+    },
+    "rtlhu-staging-vod": {
+      "name": "RTL HU staging VoD",
+      "tenant": "rtlhu",
+      "account": "311275790335",
+      "aws_profile": "6cloud-staging",
+      "bff_environment": "rtlmutu-staging",
+      "fastly_service": "MhBUjPAiPRLdFODSZ8qtmo",
+      "stream_router_store": "ou6w1AV9NvYGClTnIuHfz4",
+      "cloudfront_edge": "E1X705G71JIWUJ",
+      "cloudfront_middle": "E3G4200XD97PPH",
+      "service": "vod",
+      "request_hosts": [
+        "sr-rtlhu.vod.staging.6cloud.fr",
+        "edge-cf-rtlhu.vod.staging.6cloud.fr",
+        "edge-fastly-rtlhu.vod.staging.6cloud.fr"
+      ],
+      "entry_points": {
+        "legacy-sr-rtlhu.vod.staging.6cloud.fr": "direct",
+        "sr-rtlhu.vod.staging.6cloud.fr": "direct",
+        "proxylegacy-sr-rtlhu.vod.staging.6cloud.fr": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "edge-fastly-rtlhu.vod.staging.6cloud.fr",
+        "cloudfront": "edge-cf-rtlhu.vod.staging.6cloud.fr",
+        "middle": "middle-cf-rtlhu.vod.staging.6cloud.fr"
+      },
+      "presets": [],
+      "material": {
+        "DASH static": "/rtl.hu/output/0/b/3/0b33fe05e31672e26ce0521ec424d69c2f9cc02e/static/12615721_a9db1bcb202a3466d38f426a8341d0f0_web_dash_upTo1080p_1080p_drm_hardware.mpd",
+        "HLS static master": "/rtl.hu/output/0/b/3/0b33fe05e31672e26ce0521ec424d69c2f9cc02e/static/12615721_cd2c3268b6742569159c5cea5d63d7f3_web_hls_upTo1080p_1080p_drm_hardware.m3u8"
+      },
+      "material_follow_up": {
+        "DASH from USP": "/rtl.hu/output/0/b/3/0b33fe05e31672e26ce0521ec424d69c2f9cc02e/essence_ott-sd1-mp4-h264-224_a8a5cd45e91c6dd44b67a59df1ac4f1e-2_dash_drm_software_133d4e.ism/.mpd",
+        "HLS variant": "/rtl.hu/output/0/b/3/0b33fe05e31672e26ce0521ec424d69c2f9cc02e/essence_ott-sd1-mp4-h264-224_a8a5cd45e91c6dd44b67a59df1ac4f1e-2_hls_drm_software_4ae9b1.ism/essence_ott-sd1-mp4-h264-224_a8a5cd45e91c6dd44b67a59df1ac4f1e-2_hls_drm_software_4ae9b1-video=300102.m3u8",
+        "MSS": "/rtl.hu/output/0/b/3/0b33fe05e31672e26ce0521ec424d69c2f9cc02e/jit_legacy_device_smooth_upTo720p_720p_4bfffb6371d825d4fa6392a760576873_smooth_drm_software_001d9e.ism/Manifest",
+        "segment": "/rtl.hu/output/0/b/3/0b33fe05e31672e26ce0521ec424d69c2f9cc02e/essence_ott-sd1-mp4-h264-224_a8a5cd45e91c6dd44b67a59df1ac4f1e-2_hls_drm_software_4ae9b1.ism/essence_ott-sd1-mp4-h264-224_a8a5cd45e91c6dd44b67a59df1ac4f1e-2_hls_drm_software_4ae9b1-video=300102-1.ts"
+      },
+      "env": "staging",
+      "legacy_fastly_service": "CQXVVy4UIwsqO0KzAwncEW",
+      "legacy_cloudfront_edge": "E30XQR2UTOIHUI",
+      "legacy_hosts": {
+        "fastly": "legacy-edge-fastly-rtlhu.vod.staging.6cloud.fr",
+        "cloudfront": "legacy-edge-cf-rtlhu.vod.staging.6cloud.fr"
+      },
+      "proxylegacy_service": "8oqynmrQAiWOTJzBfkkpUL"
+    },
+    "rtlde-staging-live": {
+      "name": "RTL DE staging live",
+      "tenant": "rtlde",
+      "account": "374115518324",
+      "aws_profile": "rtlde-staging",
+      "bff_environment": "rtlde-staging",
+      "fastly_service": "ISTVXDVUKga3o9NBVDsZXR",
+      "proxylegacy_service": "Agd1ztl3QOO6xqNK3eq1Ng",
+      "stream_router_store": "NdkyOWdoKTTOxLyhN5xJB1",
+      "cloudfront_edge": "E3SF5Q2T53XCJJ",
+      "cloudfront_middle": "E2INQXT0CKEVA0",
+      "service": "live",
+      "request_hosts": [
+        "sr.live.staging.rtlde.bedrock.tech",
+        "edge-cf.live.staging.rtlde.bedrock.tech",
+        "edge-fastly.live.staging.rtlde.bedrock.tech"
+      ],
+      "entry_points": {
+        "legacy-sr.live.staging.rtlde.bedrock.tech": "direct",
+        "sr.live.staging.rtlde.bedrock.tech": "direct",
+        "proxylegacy-sr.live.staging.rtlde.bedrock.tech": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "edge-fastly.live.staging.rtlde.bedrock.tech",
+        "cloudfront": "edge-cf.live.staging.rtlde.bedrock.tech",
+        "middle": "middle-cf.live.staging.rtlde.bedrock.tech"
+      },
+      "presets": [],
+      "material": {
+        "DASH live": "/out/v1/rtlde/rtlde-event54/cmaf_q2hyb21h/dash-short-hd720.mpd",
+        "HLS live master": "/out/v1/rtlde/rtlde-event54/cmaf_q2hyb21h/hls-short-hd720.m3u8",
+        "HLS live variant": "/out/v1/rtlde/rtlde-event54/cmaf_q2hyb21h/index-hd720_video-1024x576-1000kbs.m3u8"
+      },
+      "material_follow_up": {
+        "segment": "/out/v1/rtlde/rtlde-event54/cmaf_q2hyb21h/segment_video-1024x576-1000kbs_700716366_init.mp4",
+        "MSS": "/out/v1/rtlde/rtlde-event54/mss_q2hyb21h/mss-short-hd.ism/Manifest"
+      },
+      "env": "staging",
+      "legacy_fastly_service": "z9i6cH8k6vBzxZzFLROxOs",
+      "legacy_cloudfront_edge": "E1R1UMYQOYMT20",
+      "legacy_hosts": {
+        "fastly": "legacy-edge-fastly.live.staging.rtlde.bedrock.tech",
+        "cloudfront": "legacy-edge-cf.live.staging.rtlde.bedrock.tech"
+      }
+    },
+    "rtlde-staging-vod": {
+      "name": "RTL DE staging VoD",
+      "tenant": "rtlde",
+      "account": "374115518324",
+      "aws_profile": "rtlde-staging",
+      "bff_environment": "rtlde-staging",
+      "fastly_service": "CymmxsyXNnILMBlw7pIGXW",
+      "proxylegacy_service": "VDuvb6p08GOyudMNh8BNFh",
+      "stream_router_store": "Gl1Y7r4L8XVnYIV6bg7to2",
+      "cloudfront_edge": "E10RR6WXNWMHIJ",
+      "cloudfront_middle": "E3EKBL9APP911C",
+      "service": "vod",
+      "request_hosts": [
+        "sr.vod.staging.rtlde.bedrock.tech",
+        "edge-cf.vod.staging.rtlde.bedrock.tech",
+        "edge-fastly.vod.staging.rtlde.bedrock.tech"
+      ],
+      "entry_points": {
+        "legacy-sr.vod.staging.rtlde.bedrock.tech": "direct",
+        "sr.vod.staging.rtlde.bedrock.tech": "direct",
+        "proxylegacy-sr.vod.staging.rtlde.bedrock.tech": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "edge-fastly.vod.staging.rtlde.bedrock.tech",
+        "cloudfront": "edge-cf.vod.staging.rtlde.bedrock.tech",
+        "middle": "middle-cf.vod.staging.rtlde.bedrock.tech"
+      },
+      "presets": [
+        {
+          "label": "RTL DE VoD — DASH manifest",
+          "path": "/rtlde/output/a/5/2/a523e0418f6765a51af578f415399e90cce63131/static/1156136_5e999d23cd286d4ff62f6b5101eeb565_hbbtv_dash_upTo1080p_1080p_vbr_cae_drm_software.mpd"
+        },
+        {
+          "label": "RTL DE VoD — HLS master",
+          "path": "/rtlde/output/9/1/7/9178077b274e016e25193024dede8c040597822c/static/1148324_c873a35fa713f7601b8dc399671a2a36_web_hls_upTo1080p_1080p_vbr_cae_unp.m3u8"
+        }
+      ],
+      "material": {
+        "DASH static": "/rtlde/output/5/3/1/531dbed8db091f8b4f1198e8f51503de11614b0a/static/1150316_a3f00a1c50bcd4e8dd28966ded9105b2_web_dash_upTo1080p_1080p_vbr_cae_drm_hardware.mpd",
+        "HLS static master": "/rtlde/output/5/3/1/531dbed8db091f8b4f1198e8f51503de11614b0a/static/1150316_9c2acba1561841898a2422626a6498e1_web_hls_upTo1080p_1080p_vbr_cae_drm_hardware.m3u8",
+        "MSS": "/rtlde/output/5/3/1/531dbed8db091f8b4f1198e8f51503de11614b0a/jit_legacy_device_smooth_upTo1080p_1080p_3c934d6933e39f170205a22a136345bc_smooth_drm_hardware_5c1d17.ism/manifest.ismc"
+      },
+      "material_follow_up": {
+        "DASH from USP": "/rtlde/output/5/3/1/531dbed8db091f8b4f1198e8f51503de11614b0a/essence_ott-mp4-h264-360p-500-vbr_20250811-093843_880a1b421e59ebeaedd6c79c75fb5ef2-6_dash_drm_software_ddbccf.ism/.mpd",
+        "HLS variant": "/rtlde/output/5/3/1/531dbed8db091f8b4f1198e8f51503de11614b0a/essence_ott-mp4-h264-360p-500-vbr_20250811-093843_880a1b421e59ebeaedd6c79c75fb5ef2-6_hls_drm_software_55abc1.ism/essence_ott-mp4-h264-360p-500-vbr_20250811-093843_880a1b421e59ebeaedd6c79c75fb5ef2-6_hls_drm_software_55abc1-video=363553.m3u8",
+        "segment": "/rtlde/output/5/3/1/531dbed8db091f8b4f1198e8f51503de11614b0a/essence_ott-mp4-h264-360p-500-vbr_20250811-093843_880a1b421e59ebeaedd6c79c75fb5ef2-6_hls_drm_software_55abc1.ism/essence_ott-mp4-h264-360p-500-vbr_20250811-093843_880a1b421e59ebeaedd6c79c75fb5ef2-6_hls_drm_software_55abc1-video=363553-1.ts"
+      },
+      "env": "staging",
+      "legacy_fastly_service": "8lOAdYSx6hdy0RvIu9RdB7",
+      "legacy_cloudfront_edge": "E3GXEZ2EWIGEXG",
+      "legacy_hosts": {
+        "fastly": "legacy-edge-fastly.vod.staging.rtlde.bedrock.tech",
+        "cloudfront": "legacy-edge-cf.vod.staging.rtlde.bedrock.tech"
+      }
+    },
+    "rtlde-rtlb2b-staging-live": {
+      "name": "RTL DE B2B staging live",
+      "tenant": "rtlb2b",
+      "account": "374115518324",
+      "aws_profile": "rtlde-staging",
+      "bff_environment": "rtlde-staging",
+      "fastly_service": "KAljentXUfc4e4mpvYY6Hf",
+      "proxylegacy_service": "WCJFYue2hHReX1GZLRWBCr",
+      "stream_router_store": "7AiafMx3e19GtiRoRoOXm1",
+      "cloudfront_edge": "E3BO6H2BZM8IKE",
+      "cloudfront_middle": "ENVBKB7ZGKNXB",
+      "service": "live",
+      "request_hosts": [
+        "sr.live.staging.rtlb2b.bedrock.tech",
+        "edge-cf.live.staging.rtlb2b.bedrock.tech",
+        "edge-fastly.live.staging.rtlb2b.bedrock.tech"
+      ],
+      "entry_points": {
+        "legacy-sr.live.staging.rtlb2b.bedrock.tech": "direct",
+        "sr.live.staging.rtlb2b.bedrock.tech": "direct",
+        "proxylegacy-sr.live.staging.rtlb2b.bedrock.tech": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "edge-fastly.live.staging.rtlb2b.bedrock.tech",
+        "cloudfront": "edge-cf.live.staging.rtlb2b.bedrock.tech",
+        "middle": "middle-cf.live.staging.rtlb2b.bedrock.tech"
+      },
+      "presets": [],
+      "material": {
+        "DASH live": "/out/v1/rtlb2b/rtlb2b-skysport05/cmaf_cenc70/dash-short-hd720.mpd",
+        "HLS live master": "/out/v1/rtlb2b/rtlb2b-skysport05/cmaf_fp00/hls-short-sd.m3u8",
+        "HLS live variant": "/out/v1/rtlb2b/rtlb2b-skysport05/cmaf_fp00/index-sd_video-1024x576-1000kbs.m3u8",
+        "segment": "/out/v1/rtlb2b/rtlb2b-skysport05/cmaf_fp00/segment_video-1024x576-1000kbs_350354214_init.mp4"
+      },
+      "env": "staging",
+      "legacy_fastly_service": "SMOLGfmmPZpbLnqGeWQYJb",
+      "legacy_cloudfront_edge": "E2DQJ46ATACFWF",
+      "legacy_hosts": {
+        "fastly": "legacy-edge-fastly.live.staging.rtlb2b.bedrock.tech",
+        "cloudfront": "legacy-edge-cf.live.staging.rtlb2b.bedrock.tech"
+      }
+    },
+    "rtlde-rtlb2b-staging-vod": {
+      "name": "RTL DE B2B staging VoD",
+      "tenant": "rtlb2b",
+      "account": "374115518324",
+      "aws_profile": "rtlde-staging",
+      "bff_environment": "rtlde-staging",
+      "fastly_service": "wshUHEjyxltnpI9xpQc5b1",
+      "proxylegacy_service": "9qy3vgN5SDtDERYhN1RPOy",
+      "stream_router_store": "nMcFtVTX9Ff1yZkDv6ucY2",
+      "cloudfront_edge": "E1S9CHI9N4GJOI",
+      "cloudfront_middle": "E1Y4SJY8D7JOE8",
+      "service": "vod",
+      "request_hosts": [
+        "sr.vod.staging.rtlb2b.bedrock.tech",
+        "edge-cf.vod.staging.rtlb2b.bedrock.tech",
+        "edge-fastly.vod.staging.rtlb2b.bedrock.tech"
+      ],
+      "entry_points": {
+        "legacy-sr.vod.staging.rtlb2b.bedrock.tech": "direct",
+        "sr.vod.staging.rtlb2b.bedrock.tech": "direct",
+        "proxylegacy-sr.vod.staging.rtlb2b.bedrock.tech": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "edge-fastly.vod.staging.rtlb2b.bedrock.tech",
+        "cloudfront": "edge-cf.vod.staging.rtlb2b.bedrock.tech",
+        "middle": "middle-cf.vod.staging.rtlb2b.bedrock.tech"
+      },
+      "presets": [
+        {
+          "label": "RTL DE VoD through the RTL B2B edges (edge_routes) — DASH manifest",
+          "path": "/rtlde/output/a/5/2/a523e0418f6765a51af578f415399e90cce63131/static/1156136_5e999d23cd286d4ff62f6b5101eeb565_hbbtv_dash_upTo1080p_1080p_vbr_cae_drm_software.mpd"
+        }
+      ],
+      "material": {
+        "DASH from USP": "/rtlb2b/output/e/9/6/e96a673b9093e5d170f6ad5e56dd82b37e841336/essence_ott-mp4-h264-360p-500-vbr_20261001-143027_9e12_48abac4bd86aa7c3665fe298c08fc7f4_dash_drm_software_b9b402.ism/Manifest.mpd",
+        "DASH static": "/rtlb2b/output/e/9/6/e96a673b9093e5d170f6ad5e56dd82b37e841336/static/981790866170_c9febfd5e31cea3cac1ba76710285673_web_dash_upTo576p_576p_vbr_cae_drm_software.mpd",
+        "HLS static master": "/rtlb2b/output/e/9/6/e96a673b9093e5d170f6ad5e56dd82b37e841336/static/981790866170_b986904e30a27ebe22f9b0e24c1a52d8_web_hls_upTo576p_576p_vbr_cae_drm_software.m3u8",
+        "HLS variant": "/rtlb2b/output/e/9/6/e96a673b9093e5d170f6ad5e56dd82b37e841336/essence_ott-mp4-h264-360p-500-vbr_20261001-143027_9e12_48abac4bd86aa7c3665fe298c08fc7f4_hls_drm_software_ad909f.ism/essence_ott-mp4-h264-360p-500-vbr_20261001-143027_9e12_48abac4bd86aa7c3665fe298c08fc7f4_hls_drm_software_ad909f-video=521063.m3u8",
+        "MSS": "/rtlb2b/output/e/9/6/e96a673b9093e5d170f6ad5e56dd82b37e841336/jit_legacy_device_smooth_upTo576p_576p_7a5f244debe75c4fb809b725056b3e6c_smooth_drm_software_3dcc64.ism/manifest.ismc",
+        "segment": "/rtlb2b/output/e/9/6/e96a673b9093e5d170f6ad5e56dd82b37e841336/essence_ott-mp4-h264-360p-500-vbr_20261001-143027_9e12_48abac4bd86aa7c3665fe298c08fc7f4_hls_drm_software_ad909f.ism/essence_ott-mp4-h264-360p-500-vbr_20261001-143027_9e12_48abac4bd86aa7c3665fe298c08fc7f4_hls_drm_software_ad909f-video=521063-1.ts"
+      },
+      "env": "staging",
+      "legacy_fastly_service": "6Gr5IbsXzPejvliWZRc8wK",
+      "legacy_cloudfront_edge": "E2HC960N4FFSUP",
+      "legacy_hosts": {
+        "fastly": "legacy-edge-fastly.vod.staging.rtlb2b.bedrock.tech",
+        "cloudfront": "legacy-edge-cf.vod.staging.rtlb2b.bedrock.tech"
+      }
+    },
+    "rtlnl-staging-live": {
+      "name": "Videoland staging live",
+      "tenant": "rtlnl",
+      "account": "300377511235",
+      "aws_profile": "videoland-staging",
+      "bff_environment": "videoland-staging",
+      "fastly_service": "ebhxGoq7kJNz04KW00n5p2",
+      "proxylegacy_service": "xJM8kGAjWxG4D4rwz8kZBr",
+      "stream_router_store": "DPGaUHp1ThHo4oXoCLg1b7",
+      "cloudfront_edge": "E3QQBXZ7M1K4RD",
+      "cloudfront_middle": "EWCWA8JG6OUO9",
+      "service": "live",
+      "request_hosts": [
+        "sr.live.staging.videoland.bedrock.tech",
+        "edge-cf.live.staging.videoland.bedrock.tech",
+        "edge-fastly.live.staging.videoland.bedrock.tech"
+      ],
+      "entry_points": {
+        "legacy-sr.live.staging.videoland.bedrock.tech": "direct",
+        "sr.live.staging.videoland.bedrock.tech": "direct",
+        "proxylegacy-sr.live.staging.videoland.bedrock.tech": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "edge-fastly.live.staging.videoland.bedrock.tech",
+        "cloudfront": "edge-cf.live.staging.videoland.bedrock.tech",
+        "middle": "middle-cf.live.staging.videoland.bedrock.tech"
+      },
+      "presets": [],
+      "material": {
+        "DASH live": "/out/v1/videoland/videoland-rtl4/cmaf_q2hyb21h_scte/dash-short-sd.mpd",
+        "HLS live master": "/out/v1/videoland/videoland-rtl4/cmaf_q2hyb21h_scte/hls-short-sd.m3u8",
+        "HLS live variant": "/out/v1/videoland/videoland-rtl4/cmaf_q2hyb21h_scte/index-sd_video-1024x576-1000kbs.m3u8",
+        "MSS": "/out/v1/videoland/videoland-rtl4/mss_clear/mss-long-hd-full.ism/Manifest",
+        "segment": "/out/v1/videoland/videoland-rtl4/cmaf_q2hyb21h_scte/segment_video-1024x576-1000kbs_700231056_init.mp4"
+      },
+      "env": "staging",
+      "legacy_fastly_service": "kPIzJs8YtiXcAQ6dNrOpNa",
+      "legacy_cloudfront_edge": "E26M9R1MVX49DH",
+      "legacy_hosts": {
+        "fastly": "legacy-edge-fastly.live.staging.videoland.bedrock.tech",
+        "cloudfront": "legacy-edge-cf.live.staging.videoland.bedrock.tech"
+      }
+    },
+    "rtlnl-staging-vod": {
+      "name": "Videoland staging VoD",
+      "tenant": "rtlnl",
+      "account": "300377511235",
+      "aws_profile": "videoland-staging",
+      "bff_environment": "videoland-staging",
+      "fastly_service": "ByKiPYGG4PgCG8yZR6yiqP",
+      "proxylegacy_service": "SG6ICyBtuuQMDYYhrBB5t6",
+      "stream_router_store": "qJOa2xofZQwuvHoU0SMQ85",
+      "cloudfront_edge": "E3385GKYNT7A0J",
+      "cloudfront_middle": "E16EHVAWVXSKXV",
+      "service": "vod",
+      "request_hosts": [
+        "sr.vod.staging.videoland.bedrock.tech",
+        "edge-cf.vod.staging.videoland.bedrock.tech",
+        "edge-fastly.vod.staging.videoland.bedrock.tech"
+      ],
+      "entry_points": {
+        "legacy-sr.vod.staging.videoland.bedrock.tech": "direct",
+        "sr.vod.staging.videoland.bedrock.tech": "direct",
+        "proxylegacy-sr.vod.staging.videoland.bedrock.tech": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "edge-fastly.vod.staging.videoland.bedrock.tech",
+        "cloudfront": "edge-cf.vod.staging.videoland.bedrock.tech",
+        "middle": "middle-cf.vod.staging.videoland.bedrock.tech"
+      },
+      "presets": [],
+      "material": {
+        "DASH from USP": "/videoland/output/f/f/f/fff6af9834fc5617a57dca68d5f7819cc001dce6/essence_ott-sd1-mp4-h264-224-vbr_20251006-225507_355eacbac842d00f3d917160b66005c6-5_dash_drm_software_16c227.ism/Manifest.mpd",
+        "DASH static": "/videoland/output/f/f/f/fff6af9834fc5617a57dca68d5f7819cc001dce6/static/134508_83ab5f5e56ff40ecaa5927fb89a8e583_web_dash_upTo1080p_1080p_vbr_cae_drm_hardware.mpd",
+        "HLS static master": "/videoland/output/f/f/f/fff6af9834fc5617a57dca68d5f7819cc001dce6/static/134508_e06520ac96bd28ae2a616def8c6cdbfa_web_hls_upTo1080p_1080p_vbr_cae_drm_hardware.m3u8",
+        "HLS variant": "/videoland/output/f/f/f/fff6af9834fc5617a57dca68d5f7819cc001dce6/essence_ott-sd1-mp4-h264-224-vbr_20251006-225507_355eacbac842d00f3d917160b66005c6-5_hls_drm_software_1c415e.ism/essence_ott-sd1-mp4-h264-224-vbr_20251006-225507_355eacbac842d00f3d917160b66005c6-5_hls_drm_software_1c415e-video=213592.m3u8",
+        "MSS": "/videoland/output/f/f/f/fff6af9834fc5617a57dca68d5f7819cc001dce6/jit_legacy_device_smooth_upTo1080p_1080p_1f29717eebef50c8b4d75ecfed038b30_smooth_drm_hardware_67df25.ism/manifest.ismc",
+        "segment": "/videoland/output/f/f/f/fff6af9834fc5617a57dca68d5f7819cc001dce6/essence_ott-sd1-mp4-h264-224-vbr_20251006-225507_355eacbac842d00f3d917160b66005c6-5_hls_drm_software_1c415e.ism/essence_ott-sd1-mp4-h264-224-vbr_20251006-225507_355eacbac842d00f3d917160b66005c6-5_hls_drm_software_1c415e-video=213592-1.ts"
+      },
+      "env": "staging",
+      "legacy_fastly_service": "3w93fcKeFPPdTkeIFp4Asi",
+      "legacy_cloudfront_edge": "E35G2D00YLJIP2",
+      "legacy_hosts": {
+        "fastly": "legacy-edge-fastly.vod.staging.videoland.bedrock.tech",
+        "cloudfront": "legacy-edge-cf.vod.staging.videoland.bedrock.tech"
+      }
+    },
+    "m6web-prod-live": {
+      "name": "M6 web prod live",
+      "env": "prod",
+      "tenant": "m6web",
+      "account": "283504130005",
+      "aws_profile": "6cloud-prod",
+      "bff_environment": "rtlmutu-prod",
+      "fastly_service": "1aewl6avHaVcsxZ4wNH5fm",
+      "proxylegacy_service": "gV8et1dxtTlrnrMWY4RytG",
+      "fastly_token_env": "FASTLY_API_KEY_PROD",
+      "stream_router_store": "zIjkucW3dNRSUahxztSyY1",
+      "cloudfront_edge": "E1UDF3MXDU2Y4K",
+      "cloudfront_middle": "ELB7K44CWBX5U",
+      "service": "live",
+      "request_hosts": [
+        "sr-m6web.live.6cloud.fr",
+        "edge-cf-m6web.live.6cloud.fr",
+        "edge-fastly-m6web.live.6cloud.fr"
+      ],
+      "entry_points": {
+        "legacy-sr-m6web.live.6cloud.fr": "direct",
+        "sr-m6web.live.6cloud.fr": "direct",
+        "proxylegacy-sr-m6web.live.6cloud.fr": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "edge-fastly-m6web.live.6cloud.fr",
+        "cloudfront": "edge-cf-m6web.live.6cloud.fr",
+        "middle": "middle-cf-m6web.live.6cloud.fr"
+      },
+      "presets": [],
+      "material": {
+        "DASH live": "/out/v1/6play/6play-6ter/cmaf_cenc00/dash-short-hd.mpd",
+        "HLS live master": "/out/v1/6play/6play-6ter/cmaf_fp00/hls-short-hd.m3u8",
+        "HLS live variant": "/out/v1/6play/6play-6ter/cmaf_fp00/index-hd_video-1024x576-1000kbs.m3u8",
+        "segment": "/out/v1/6play/6play-6ter/cmaf_fp00/segment_video-1024x576-1000kbs_694805506_init.mp4"
+      },
+      "legacy_fastly_service": "DyoaiZlUheWDgHSYrGqr71",
+      "legacy_cloudfront_edge": "E2OVVP9QA9G6ZN",
+      "legacy_hosts": {
+        "fastly": "legacy-edge-fastly-m6web.live.6cloud.fr",
+        "cloudfront": "legacy-edge-cf-m6web.live.6cloud.fr"
+      }
+    },
+    "rtlhu-prod-live": {
+      "name": "RTL HU prod live",
+      "env": "prod",
+      "tenant": "rtlhu",
+      "account": "283504130005",
+      "aws_profile": "6cloud-prod",
+      "bff_environment": "rtlmutu-prod",
+      "fastly_service": "6zHApY287HfRj43yHhbyf8",
+      "proxylegacy_service": "dl2ks9WcRBtyy5M9i0KtBi",
+      "fastly_token_env": "FASTLY_API_KEY_PROD",
+      "stream_router_store": "5vWs8Ut8k0V7KlgXGEKlx1",
+      "cloudfront_edge": "EJ8WI6XIE1RTJ",
+      "cloudfront_middle": "E1ERV19M0A9UDX",
+      "service": "live",
+      "request_hosts": [
+        "sr-rtlhu.live.6cloud.fr",
+        "edge-cf-rtlhu.live.6cloud.fr",
+        "edge-fastly-rtlhu.live.6cloud.fr"
+      ],
+      "entry_points": {
+        "legacy-sr-rtlhu.live.6cloud.fr": "direct",
+        "sr-rtlhu.live.6cloud.fr": "direct",
+        "proxylegacy-sr-rtlhu.live.6cloud.fr": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "edge-fastly-rtlhu.live.6cloud.fr",
+        "cloudfront": "edge-cf-rtlhu.live.6cloud.fr",
+        "middle": "middle-cf-rtlhu.live.6cloud.fr"
+      },
+      "presets": [],
+      "material": {
+        "DASH live": "/out/v1/rtlhu/rtlhu-live2/cmaf_cenc00/dash-long-hd.mpd",
+        "HLS live master": "/out/v1/rtlhu/rtlhu-live2/cmaf_fp00/hls-long-sd.m3u8",
+        "HLS live variant": "/out/v1/rtlhu/rtlhu-live2/cmaf_fp00/index-sd_video-1024x576-1000kbs.m3u8",
+        "MSS": "/out/v1/rtlhu/rtlhu-live2/mss_pr00/mss-long-hd.ism/Manifest",
+        "segment": "/out/v1/rtlhu/rtlhu-live2/cmaf_fp00/segment_video-1024x576-1000kbs_700731685_init.mp4"
+      },
+      "legacy_fastly_service": "qSxpETNi9jpHkGA1C5ND5e",
+      "legacy_cloudfront_edge": "E11TSZWWZWM2YH",
+      "legacy_hosts": {
+        "fastly": "legacy-edge-fastly-rtlhu.live.6cloud.fr",
+        "cloudfront": "legacy-edge-cf-rtlhu.live.6cloud.fr"
+      }
+    },
+    "rtlde-prod-live": {
+      "name": "RTL DE prod live",
+      "env": "prod",
+      "tenant": "rtlde",
+      "account": "081993058424",
+      "aws_profile": "rtlde-prod",
+      "bff_environment": "rtlde-prod",
+      "fastly_service": "zDRo8gB7GFk9weYVPKL1xX",
+      "proxylegacy_service": "p6tf1ZuFIQ6CkhJgxerTtx",
+      "fastly_token_env": "FASTLY_API_KEY_PROD",
+      "stream_router_store": "DVWPA2LnKmlbnMLuC2vUe4",
+      "cloudfront_edge": "E16YGHDDGWQ17C",
+      "cloudfront_middle": "E1MZQU1RRVIC2L",
+      "service": "live",
+      "request_hosts": [
+        "sr.live.rtlde.bedrock.tech",
+        "edge-cf.live.rtlde.bedrock.tech",
+        "edge-fastly.live.rtlde.bedrock.tech"
+      ],
+      "entry_points": {
+        "legacy-sr.live.rtlde.bedrock.tech": "direct",
+        "sr.live.rtlde.bedrock.tech": "direct",
+        "proxylegacy-sr.live.rtlde.bedrock.tech": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "edge-fastly.live.rtlde.bedrock.tech",
+        "cloudfront": "edge-cf.live.rtlde.bedrock.tech",
+        "middle": "middle-cf.live.rtlde.bedrock.tech"
+      },
+      "presets": [],
+      "material": {
+        "DASH live": "/out/v1/rtlde/rtlde-event0/cmaf_cenc20/dash-short-hd.mpd",
+        "HLS live master": "/out/v1/rtlde/rtlde-event0/cmaf_fp00/hls-short-hd.m3u8",
+        "HLS live variant": "/out/v1/rtlde/rtlde-event0/cmaf_fp00/index-hd_video-1024x576-1000kbs.m3u8",
+        "MSS": "/out/v1/rtlde/rtlde-event0/mss_pr00/mss-short-hd.ism/Manifest",
+        "segment": "/out/v1/rtlde/rtlde-event0/cmaf_fp00/segment_video-1024x576-1000kbs_350368448_init.mp4"
+      },
+      "legacy_fastly_service": "649Lac5opWlmZOWZEknx2g",
+      "legacy_cloudfront_edge": "E1NSZI6K2GOFOB",
+      "legacy_hosts": {
+        "fastly": "legacy-edge-fastly.live.rtlde.bedrock.tech",
+        "cloudfront": "legacy-edge-cf.live.rtlde.bedrock.tech"
+      }
+    },
+    "rtlnl-prod-live": {
+      "name": "Videoland prod live",
+      "env": "prod",
+      "tenant": "rtlnl",
+      "account": "591830280611",
+      "aws_profile": "videoland-prod",
+      "bff_environment": "videoland-prod",
+      "fastly_service": "rf1KzTtHSEPNACsziAVPAZ",
+      "proxylegacy_service": "GeiGyYQxtiCqnqYAlcFyJM",
+      "fastly_token_env": "FASTLY_API_KEY_PROD",
+      "stream_router_store": "3SrYGTFza8ir2vySpXNnL1",
+      "cloudfront_edge": "E3SVRF668ZHBI3",
+      "cloudfront_middle": "E3091YX5T1YCEV",
+      "service": "live",
+      "request_hosts": [
+        "sr.live.videoland.bedrock.tech",
+        "edge-cf.live.videoland.bedrock.tech",
+        "edge-fastly.live.videoland.bedrock.tech"
+      ],
+      "entry_points": {
+        "legacy-sr.live.videoland.bedrock.tech": "direct",
+        "sr.live.videoland.bedrock.tech": "direct",
+        "proxylegacy-sr.live.videoland.bedrock.tech": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "edge-fastly.live.videoland.bedrock.tech",
+        "cloudfront": "edge-cf.live.videoland.bedrock.tech",
+        "middle": "middle-cf.live.videoland.bedrock.tech"
+      },
+      "presets": [],
+      "material": {
+        "DASH live": "/out/v1/videoland/videoland-event4/cmaf_cenc00/dash-short-sd.mpd",
+        "HLS live master": "/out/v1/videoland/videoland-event4/cmaf_fp00/hls-short-sd.m3u8",
+        "HLS live variant": "/out/v1/videoland/videoland-event4/cmaf_fp00/index-sd_video-1024x576-1000kbs.m3u8",
+        "MSS": "/out/v1/videoland/videoland-event4/mss_pr00/mss-short-sd.ism/Manifest",
+        "segment": "/out/v1/videoland/videoland-event4/cmaf_fp00/segment_video-1024x576-1000kbs_692159065_init.mp4"
+      },
+      "legacy_fastly_service": "BBmQHVRfGua0Ci6SmlyTE6",
+      "legacy_cloudfront_edge": "EZARNNCGYVWL3",
+      "legacy_hosts": {
+        "fastly": "legacy-edge-fastly.live.videoland.bedrock.tech",
+        "cloudfront": "legacy-edge-cf.live.videoland.bedrock.tech"
+      }
+    },
+    "rtlde-prod-vod": {
+      "name": "RTL DE prod VoD",
+      "presets": [],
+      "tenant": "rtlde",
+      "env": "prod",
+      "account": "081993058424",
+      "aws_profile": "rtlde-prod",
+      "bff_environment": "rtlde-prod",
+      "fastly_service": "IFBl08xpidFFQHJldGrtOS",
+      "stream_router_store": "mfktQTcmPGTS83u4IjDw02",
+      "cloudfront_edge": "E25JFP8TU40URH",
+      "service": "vod",
+      "request_hosts": [
+        "sr.vod.rtlde.bedrock.tech",
+        "edge-cf.vod.rtlde.bedrock.tech",
+        "edge-fastly.vod.rtlde.bedrock.tech"
+      ],
+      "entry_points": {
+        "legacy-sr.vod.rtlde.bedrock.tech": "direct",
+        "sr.vod.rtlde.bedrock.tech": "direct",
+        "proxylegacy-sr.vod.rtlde.bedrock.tech": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "edge-fastly.vod.rtlde.bedrock.tech",
+        "cloudfront": "edge-cf.vod.rtlde.bedrock.tech",
+        "middle": "middle-cf.vod.rtlde.bedrock.tech"
+      },
+      "fastly_token_env": "FASTLY_API_KEY_PROD",
+      "proxylegacy_service": "zE5XUswECWww4MHlrMGMeS",
+      "legacy_fastly_service": "7knPBzPmwWYWGJmlBJT6gN",
+      "legacy_cloudfront_edge": "E11HJXMDYUTKWV",
+      "cloudfront_middle": "E1TGO4ROD4KL2Y",
+      "legacy_hosts": {
+        "fastly": "legacy-edge-fastly.vod.rtlde.bedrock.tech",
+        "cloudfront": "legacy-edge-cf.vod.rtlde.bedrock.tech"
+      },
+      "material": {
+        "DASH static": "/rtlde/output/9/9/9/999022efdb7839aad3193ea43a3e0b6837990b55/static/55639_170bcbc51257d56e50d0cfca0d09befb_web_dash_upTo720p_720p_vbr_cae_drm_software.mpd",
+        "DASH from USP": "/rtlde/output/9/9/9/999022efdb7839aad3193ea43a3e0b6837990b55/essence_ott-st1-mp4-aac-96000_t1_20260331-162124_01b69cbf89d398014d2fe5bc4ae9505f-3_dash_drm_software_0d14d5.ism/Manifest.mpd",
+        "HLS static master": "/rtlde/output/9/9/9/999022efdb7839aad3193ea43a3e0b6837990b55/static/55639_b9a0e283a385b5c5b28a61b06e3997ea_web_hls_upTo720p_720p_vbr_cae_drm_software.m3u8",
+        "HLS variant": "/rtlde/output/9/9/9/999022efdb7839aad3193ea43a3e0b6837990b55/essence_ott-mp4-h264-360p-500-vbr_20260331-162124_2d95b74c0907cfe8a1c0ce78342e8185-6_hls_drm_software_1e4235.ism/essence_ott-mp4-h264-360p-500-vbr_20260331-162124_2d95b74c0907cfe8a1c0ce78342e8185-6_hls_drm_software_1e4235-video=398245.m3u8",
+        "MSS": "/rtlde/output/9/9/9/999022efdb7839aad3193ea43a3e0b6837990b55/jit_legacy_device_smooth_upTo1080p_1080p_9bff31a9afce53d59f95ae1d707c9f18_smooth_drm_software_c3c232.ism/manifest.ismc",
+        "segment": "/rtlde/output/9/9/9/999022efdb7839aad3193ea43a3e0b6837990b55/essence_ott-mp4-h264-360p-500-vbr_20260331-162124_2d95b74c0907cfe8a1c0ce78342e8185-6_hls_drm_software_1e4235.ism/essence_ott-mp4-h264-360p-500-vbr_20260331-162124_2d95b74c0907cfe8a1c0ce78342e8185-6_hls_drm_software_1e4235-video=398245-1.ts"
+      }
+    },
+    "m6web-prod-vod": {
+      "name": "M6 web prod VoD",
+      "presets": [],
+      "tenant": "m6web",
+      "env": "prod",
+      "account": "283504130005",
+      "aws_profile": "6cloud-prod",
+      "bff_environment": "rtlmutu-prod",
+      "fastly_service": "9RpuOzvCBrpWBS9R2ibsh3",
+      "stream_router_store": "bqtYvDfu4hoR7AYClPNpy5",
+      "cloudfront_edge": "E2AG49LSCDYD5U",
+      "service": "vod",
+      "request_hosts": [
+        "sr-m6web.vod.6cloud.fr",
+        "edge-cf-m6web.vod.6cloud.fr",
+        "edge-fastly-m6web.vod.6cloud.fr"
+      ],
+      "entry_points": {
+        "legacy-sr-m6web.vod.6cloud.fr": "direct",
+        "sr-m6web.vod.6cloud.fr": "direct",
+        "proxylegacy-sr-m6web.vod.6cloud.fr": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "edge-fastly-m6web.vod.6cloud.fr",
+        "cloudfront": "edge-cf-m6web.vod.6cloud.fr",
+        "middle": "middle-cf-m6web.vod.6cloud.fr"
+      },
+      "fastly_token_env": "FASTLY_API_KEY_PROD",
+      "proxylegacy_service": "YqOUuVlFFHkr5WyaI0yTJc",
+      "legacy_fastly_service": "BVroAjeSx3GBhLvpeZiLfw",
+      "legacy_cloudfront_edge": "E2K7673RI6E5KL",
+      "cloudfront_middle": "E3FC5XRC8GXRCE",
+      "legacy_hosts": {
+        "fastly": "legacy-edge-fastly-m6web.vod.6cloud.fr",
+        "cloudfront": "legacy-edge-cf-m6web.vod.6cloud.fr"
+      },
+      "material": {
+        "DASH static": "/m6web/output/f/f/f/fff002072c053bb9453bb109d82447778f7ae5c5/static/12910599_624c386c7e2d5b1878d7044f2e7e729b_web_dash_upTo540p_540p_vbr_cae_drm_software.mpd",
+        "DASH from USP": "/m6web/output/f/f/f/fff002072c053bb9453bb109d82447778f7ae5c5/essence_ott-hd1-mp4-h264-720-vbr_20241209-160519_cd4cbb7ca8fce56d294b224a3930ed09-19_dash_drm_software_944575.ism/Manifest.mpd",
+        "HLS static master": "/m6web/output/f/f/f/fff002072c053bb9453bb109d82447778f7ae5c5/static/12910599_1fe2bc686bb6fe9eddfb3fb12452b003_web_hls_upTo540p_540p_vbr_cae_drm_software.m3u8",
+        "HLS variant": "/m6web/output/f/f/f/fff002072c053bb9453bb109d82447778f7ae5c5/essence_ott-sd1-mp4-h264-224-vbr_20241209-160519_5dd4aa30ec370b273706ccc891ae1d4a-6_hls_drm_software_0149c4.ism/essence_ott-sd1-mp4-h264-224-vbr_20241209-160519_5dd4aa30ec370b273706ccc891ae1d4a-6_hls_drm_software_0149c4-video=269461.m3u8",
+        "MSS": "/m6web/output/f/f/f/fff002072c053bb9453bb109d82447778f7ae5c5/jit_legacy_device_smooth_upTo1080p_1080p_8deea1fb3cce08c9995b22fc1681d389_smooth_drm_software_994f47.ism/manifest.ismc",
+        "segment": "/m6web/output/f/f/f/fff002072c053bb9453bb109d82447778f7ae5c5/essence_ott-sd1-mp4-h264-224-vbr_20241209-160519_5dd4aa30ec370b273706ccc891ae1d4a-6_hls_drm_software_0149c4.ism/essence_ott-sd1-mp4-h264-224-vbr_20241209-160519_5dd4aa30ec370b273706ccc891ae1d4a-6_hls_drm_software_0149c4-video=269461-1.ts"
+      }
+    },
+    "rtlhu-prod-vod": {
+      "name": "RTL HU prod VoD",
+      "presets": [],
+      "tenant": "rtlhu",
+      "env": "prod",
+      "account": "283504130005",
+      "aws_profile": "6cloud-prod",
+      "bff_environment": "rtlmutu-prod",
+      "fastly_service": "subHaVAh3xpHG7v6Hx5FoE",
+      "stream_router_store": "qQu5TuRu41guITvCdMO6k1",
+      "cloudfront_edge": "E1UD03ADUKZHSY",
+      "service": "vod",
+      "request_hosts": [
+        "sr-rtlhu.vod.6cloud.fr",
+        "edge-cf-rtlhu.vod.6cloud.fr",
+        "edge-fastly-rtlhu.vod.6cloud.fr"
+      ],
+      "entry_points": {
+        "legacy-sr-rtlhu.vod.6cloud.fr": "direct",
+        "sr-rtlhu.vod.6cloud.fr": "direct",
+        "proxylegacy-sr-rtlhu.vod.6cloud.fr": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "edge-fastly-rtlhu.vod.6cloud.fr",
+        "cloudfront": "edge-cf-rtlhu.vod.6cloud.fr",
+        "middle": "middle-cf-rtlhu.vod.6cloud.fr"
+      },
+      "fastly_token_env": "FASTLY_API_KEY_PROD",
+      "proxylegacy_service": "g8vufZT5U9MM9sLQgdu4yf",
+      "legacy_fastly_service": "k7f7mfHikfj2KSsjPP08MV",
+      "legacy_cloudfront_edge": "E1XQG44930GRX",
+      "cloudfront_middle": "ELS2DD2S6ZUKA",
+      "legacy_hosts": {
+        "fastly": "legacy-edge-fastly-rtlhu.vod.6cloud.fr",
+        "cloudfront": "legacy-edge-cf-rtlhu.vod.6cloud.fr"
+      },
+      "material": {
+        "DASH static": "/rtl.hu/output/2/2/2/2220df7135a05cad17f8a5eda3988fa105e5fbe5/static/12987897_50f84365e3cf763e6f1468dc5361426c_web_dash_upTo576p_540p_vbr_cae_drm_software.mpd",
+        "DASH from USP": "/rtl.hu/output/2/2/2/2220df7135a05cad17f8a5eda3988fa105e5fbe5/essence_ott-hd1-mp4-h264-720-vbr_8fa09609cb135355dbec204dc17e31fa-18_dash_drm_hardware_0aef1d.ism/Manifest.mpd",
+        "HLS static master": "/rtl.hu/output/2/2/2/2220df7135a05cad17f8a5eda3988fa105e5fbe5/static/12987897_161807cf11764731f360e36e99d410a1_web_hls_upTo1080p_1080p_vbr_cae_drm_hardware.m3u8",
+        "HLS variant": "/rtl.hu/output/2/2/2/2220df7135a05cad17f8a5eda3988fa105e5fbe5/essence_ott-sd1-mp4-h264-224-vbr_56e062ed28b2e24d0e4263da4d71b582-5_hls_drm_software_c08db3.ism/essence_ott-sd1-mp4-h264-224-vbr_56e062ed28b2e24d0e4263da4d71b582-5_hls_drm_software_c08db3-video=203988.m3u8",
+        "MSS": "/rtl.hu/output/2/2/2/2220df7135a05cad17f8a5eda3988fa105e5fbe5/jit_legacy_device_smooth_upTo1080p_1080p_e07ec9bf340111843e681a558a6e6050_smooth_drm_hardware_3ca051.ism/manifest.ismc",
+        "segment": "/rtl.hu/output/2/2/2/2220df7135a05cad17f8a5eda3988fa105e5fbe5/essence_ott-sd1-mp4-h264-224-vbr_56e062ed28b2e24d0e4263da4d71b582-5_hls_drm_software_c08db3.ism/essence_ott-sd1-mp4-h264-224-vbr_56e062ed28b2e24d0e4263da4d71b582-5_hls_drm_software_c08db3-video=203988-1.ts"
+      }
+    },
+    "rtlnl-prod-vod": {
+      "name": "Videoland prod VoD",
+      "presets": [],
+      "tenant": "rtlnl",
+      "env": "prod",
+      "account": "591830280611",
+      "aws_profile": "videoland-prod",
+      "bff_environment": "videoland-prod",
+      "fastly_service": "ZkAtJ7K2hC5nBCK1p23Uz0",
+      "stream_router_store": "bn27KIWeD1MhsRYz8K1fq1",
+      "cloudfront_edge": "EA81JWN12YNXY",
+      "service": "vod",
+      "request_hosts": [
+        "sr.vod.videoland.bedrock.tech",
+        "edge-cf.vod.videoland.bedrock.tech",
+        "edge-fastly.vod.videoland.bedrock.tech"
+      ],
+      "entry_points": {
+        "legacy-sr.vod.videoland.bedrock.tech": "direct",
+        "sr.vod.videoland.bedrock.tech": "direct",
+        "proxylegacy-sr.vod.videoland.bedrock.tech": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "edge-fastly.vod.videoland.bedrock.tech",
+        "cloudfront": "edge-cf.vod.videoland.bedrock.tech",
+        "middle": "middle-cf.vod.videoland.bedrock.tech"
+      },
+      "fastly_token_env": "FASTLY_API_KEY_PROD",
+      "proxylegacy_service": "65o7BbBGjw0Y3Z7Q4Nx4O4",
+      "legacy_fastly_service": "OUX65LD8xj5pJLtX7Ut9Dm",
+      "legacy_cloudfront_edge": "ELX69HKQ2MRIG",
+      "cloudfront_middle": "E1L3HR4K5904EW",
+      "legacy_hosts": {
+        "fastly": "legacy-edge-fastly.vod.videoland.bedrock.tech",
+        "cloudfront": "legacy-edge-cf.vod.videoland.bedrock.tech"
+      },
+      "material": {
+        "DASH static": "/videoland/output/2/2/2/2221a4db91414a3362aac7a9c3558a6f5dfd7157/static/93501_9865dee5a27bc46060bc6c3cf9614da9_web_dash_upTo576p_540p_vbr_cae_drm_software.mpd",
+        "DASH from USP": "/videoland/output/2/2/2/2221a4db91414a3362aac7a9c3558a6f5dfd7157/essence_ott-hd1-mp4-h264-720-vbr_20260424-123716_5361011fc26057d5a9d2d5af30c15b86-16_dash_drm_hardware_3307c0.ism/Manifest.mpd",
+        "HLS static master": "/videoland/output/2/2/2/2221a4db91414a3362aac7a9c3558a6f5dfd7157/static/93501_528fe5bbbd59fefd5e7647b1528504de_web_hls_upTo1080p_1080p_vbr_cae_drm_hardware.m3u8",
+        "HLS variant": "/videoland/output/2/2/2/2221a4db91414a3362aac7a9c3558a6f5dfd7157/essence_ott-sd1-mp4-h264-224-vbr_20260424-123716_405f8ff32f86ae5ca79ee5661267a903-5_hls_drm_software_055ab6.ism/essence_ott-sd1-mp4-h264-224-vbr_20260424-123716_405f8ff32f86ae5ca79ee5661267a903-5_hls_drm_software_055ab6-video=205486.m3u8",
+        "MSS": "/videoland/output/2/2/2/2221a4db91414a3362aac7a9c3558a6f5dfd7157/jit_legacy_device_smooth_upTo1080p_1080p_0f7961fc464ea714eb5bf3f30424215c_smooth_drm_hardware_5fc56d.ism/manifest.ismc",
+        "segment": "/videoland/output/2/2/2/2221a4db91414a3362aac7a9c3558a6f5dfd7157/essence_ott-sd1-mp4-h264-224-vbr_20260424-123716_405f8ff32f86ae5ca79ee5661267a903-5_hls_drm_software_055ab6.ism/essence_ott-sd1-mp4-h264-224-vbr_20260424-123716_405f8ff32f86ae5ca79ee5661267a903-5_hls_drm_software_055ab6-video=205486-1.ts"
+      }
+    },
+    "m6web-prod-live-protected": {
+      "name": "M6 web prod live protected",
+      "presets": [],
+      "material": {
+        "DASH live": "/out/v1/6play/6play-6ter/cmaf_cenc00/dash-short-hd.mpd",
+        "HLS live master": "/out/v1/6play/6play-6ter/cmaf_fp00/hls-short-hd.m3u8",
+        "HLS live variant": "/out/v1/6play/6play-6ter/cmaf_fp00/index-hd_video-1024x576-1000kbs.m3u8",
+        "segment": "/out/v1/6play/6play-6ter/cmaf_fp00/segment_video-1024x576-1000kbs_694805506_init.mp4"
+      },
+      "tenant": "m6web",
+      "env": "prod",
+      "account": "283504130005",
+      "aws_profile": "6cloud-prod",
+      "bff_environment": "rtlmutu-prod",
+      "fastly_service": "evFtQsUe9bjjG28O08cLgG",
+      "stream_router_store": "zIjkucW3dNRSUahxztSyY1",
+      "cloudfront_edge": "E3TXT5KXSRBAVC",
+      "service": "live",
+      "request_hosts": [
+        "sr-m6web.live.6cloud.fr",
+        "protected-edge-cf-m6web.live.6cloud.fr",
+        "protected-edge-fastly-m6web.live.6cloud.fr"
+      ],
+      "entry_points": {
+        "legacy-sr-m6web.live.6cloud.fr": "direct",
+        "sr-m6web.live.6cloud.fr": "direct",
+        "proxylegacy-sr-m6web.live.6cloud.fr": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "protected-edge-fastly-m6web.live.6cloud.fr",
+        "cloudfront": "protected-edge-cf-m6web.live.6cloud.fr",
+        "middle": "middle-cf-m6web.live.6cloud.fr"
+      },
+      "cloudfront_middle": "ELB7K44CWBX5U",
+      "fastly_token_env": "FASTLY_API_KEY_PROD",
+      "proxylegacy_service": "gV8et1dxtTlrnrMWY4RytG",
+      "legacy_fastly_service": "MP08wCi2pJqA3LtiEsI9D5",
+      "legacy_cloudfront_edge": "E2L67FYIPQT3S9",
+      "legacy_hosts": {
+        "fastly": "protected-legacy-edge-fastly-m6web.live.6cloud.fr",
+        "cloudfront": "protected-legacy-edge-cf-m6web.live.6cloud.fr"
+      },
+      "tier": "protected"
+    },
+    "rtlhu-prod-live-protected": {
+      "name": "RTL HU prod live protected",
+      "presets": [],
+      "material": {
+        "DASH live": "/out/v1/rtlhu/rtlhu-live2/cmaf_cenc00/dash-long-hd.mpd",
+        "HLS live master": "/out/v1/rtlhu/rtlhu-live2/cmaf_fp00/hls-long-sd.m3u8",
+        "HLS live variant": "/out/v1/rtlhu/rtlhu-live2/cmaf_fp00/index-sd_video-1024x576-1000kbs.m3u8",
+        "MSS": "/out/v1/rtlhu/rtlhu-live2/mss_pr00/mss-long-hd.ism/Manifest",
+        "segment": "/out/v1/rtlhu/rtlhu-live2/cmaf_fp00/segment_video-1024x576-1000kbs_700731685_init.mp4"
+      },
+      "tenant": "rtlhu",
+      "env": "prod",
+      "account": "283504130005",
+      "aws_profile": "6cloud-prod",
+      "bff_environment": "rtlmutu-prod",
+      "fastly_service": "Pkhph4l4zG7PP4rk1PPPiz",
+      "stream_router_store": "5vWs8Ut8k0V7KlgXGEKlx1",
+      "cloudfront_edge": "E37L9EXLWJ7OE6",
+      "service": "live",
+      "request_hosts": [
+        "sr-rtlhu.live.6cloud.fr",
+        "protected-edge-cf-rtlhu.live.6cloud.fr",
+        "protected-edge-fastly-rtlhu.live.6cloud.fr"
+      ],
+      "entry_points": {
+        "legacy-sr-rtlhu.live.6cloud.fr": "direct",
+        "sr-rtlhu.live.6cloud.fr": "direct",
+        "proxylegacy-sr-rtlhu.live.6cloud.fr": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "protected-edge-fastly-rtlhu.live.6cloud.fr",
+        "cloudfront": "protected-edge-cf-rtlhu.live.6cloud.fr",
+        "middle": "middle-cf-rtlhu.live.6cloud.fr"
+      },
+      "cloudfront_middle": "E1ERV19M0A9UDX",
+      "fastly_token_env": "FASTLY_API_KEY_PROD",
+      "proxylegacy_service": "dl2ks9WcRBtyy5M9i0KtBi",
+      "legacy_fastly_service": "nAtNB6vfI7I2kZEqgSn3e2",
+      "legacy_cloudfront_edge": "EHDI0XDVZ2MUN",
+      "legacy_hosts": {
+        "fastly": "protected-legacy-edge-fastly-rtlhu.live.6cloud.fr",
+        "cloudfront": "protected-legacy-edge-cf-rtlhu.live.6cloud.fr"
+      },
+      "tier": "protected"
+    },
+    "rtlnl-prod-live-protected": {
+      "name": "Videoland prod live protected",
+      "presets": [],
+      "material": {
+        "DASH live": "/out/v1/videoland/videoland-event4/cmaf_cenc00/dash-short-sd.mpd",
+        "HLS live master": "/out/v1/videoland/videoland-event4/cmaf_fp00/hls-short-sd.m3u8",
+        "HLS live variant": "/out/v1/videoland/videoland-event4/cmaf_fp00/index-sd_video-1024x576-1000kbs.m3u8",
+        "MSS": "/out/v1/videoland/videoland-event4/mss_pr00/mss-short-sd.ism/Manifest",
+        "segment": "/out/v1/videoland/videoland-event4/cmaf_fp00/segment_video-1024x576-1000kbs_692159065_init.mp4"
+      },
+      "tenant": "rtlnl",
+      "env": "prod",
+      "account": "591830280611",
+      "aws_profile": "videoland-prod",
+      "bff_environment": "videoland-prod",
+      "fastly_service": "hnWkqnneV00uPFACz5OMz4",
+      "stream_router_store": "3SrYGTFza8ir2vySpXNnL1",
+      "cloudfront_edge": "EY2OTYIDH470V",
+      "service": "live",
+      "request_hosts": [
+        "sr.live.videoland.bedrock.tech",
+        "protected-edge-cf.live.videoland.bedrock.tech",
+        "protected-edge-fastly.live.videoland.bedrock.tech"
+      ],
+      "entry_points": {
+        "legacy-sr.live.videoland.bedrock.tech": "direct",
+        "sr.live.videoland.bedrock.tech": "direct",
+        "proxylegacy-sr.live.videoland.bedrock.tech": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "protected-edge-fastly.live.videoland.bedrock.tech",
+        "cloudfront": "protected-edge-cf.live.videoland.bedrock.tech",
+        "middle": "middle-cf.live.videoland.bedrock.tech"
+      },
+      "cloudfront_middle": "E3091YX5T1YCEV",
+      "fastly_token_env": "FASTLY_API_KEY_PROD",
+      "proxylegacy_service": "GeiGyYQxtiCqnqYAlcFyJM",
+      "legacy_fastly_service": "Fbb3tSkijebQm5kT6wFNCa",
+      "legacy_cloudfront_edge": "E70483T8RODWM",
+      "legacy_hosts": {
+        "fastly": "protected-legacy-edge-fastly.live.videoland.bedrock.tech",
+        "cloudfront": "protected-legacy-edge-cf.live.videoland.bedrock.tech"
+      },
+      "tier": "protected"
+    },
+    "rtlb2b-staging-live-protected": {
+      "name": "RTL DE B2B staging live protected",
+      "presets": [],
+      "material": {
+        "DASH live": "/out/v1/rtlb2b/rtlb2b-skysport05/cmaf_cenc70/dash-short-hd720.mpd",
+        "HLS live master": "/out/v1/rtlb2b/rtlb2b-skysport05/cmaf_fp00/hls-short-sd.m3u8",
+        "HLS live variant": "/out/v1/rtlb2b/rtlb2b-skysport05/cmaf_fp00/index-sd_video-1024x576-1000kbs.m3u8",
+        "segment": "/out/v1/rtlb2b/rtlb2b-skysport05/cmaf_fp00/segment_video-1024x576-1000kbs_350354214_init.mp4"
+      },
+      "tenant": "rtlb2b",
+      "env": "staging",
+      "account": "374115518324",
+      "aws_profile": "rtlde-staging",
+      "bff_environment": "rtlde-staging",
+      "fastly_service": "e27dyNcQj3uoW6YiLmaxRk",
+      "stream_router_store": "7AiafMx3e19GtiRoRoOXm1",
+      "cloudfront_edge": "E2VVDR6G2EE3RR",
+      "service": "live",
+      "request_hosts": [
+        "sr.live.staging.rtlb2b.bedrock.tech",
+        "protected-edge-cf.live.staging.rtlb2b.bedrock.tech",
+        "protected-edge-fastly.live.staging.rtlb2b.bedrock.tech"
+      ],
+      "entry_points": {
+        "legacy-sr.live.staging.rtlb2b.bedrock.tech": "direct",
+        "sr.live.staging.rtlb2b.bedrock.tech": "direct",
+        "proxylegacy-sr.live.staging.rtlb2b.bedrock.tech": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "protected-edge-fastly.live.staging.rtlb2b.bedrock.tech",
+        "cloudfront": "protected-edge-cf.live.staging.rtlb2b.bedrock.tech",
+        "middle": "middle-cf.live.staging.rtlb2b.bedrock.tech"
+      },
+      "cloudfront_middle": "ENVBKB7ZGKNXB",
+      "proxylegacy_service": "WCJFYue2hHReX1GZLRWBCr",
+      "legacy_fastly_service": "SMOLGfmmPZpbLnqGeWQYJb",
+      "legacy_cloudfront_edge": "E2DQJ46ATACFWF",
+      "legacy_hosts": {
+        "fastly": "legacy-edge-fastly.live.staging.rtlb2b.bedrock.tech",
+        "cloudfront": "legacy-edge-cf.live.staging.rtlb2b.bedrock.tech"
+      },
+      "tier": "protected"
+    },
+    "rtlde-staging-live-protected": {
+      "name": "RTL DE staging live protected",
+      "presets": [],
+      "material": {
+        "DASH live": "/out/v1/rtlde/rtlde-event54/cmaf_q2hyb21h/dash-short-hd720.mpd",
+        "HLS live master": "/out/v1/rtlde/rtlde-event54/cmaf_q2hyb21h/hls-short-hd720.m3u8",
+        "HLS live variant": "/out/v1/rtlde/rtlde-event54/cmaf_q2hyb21h/index-hd720_video-1024x576-1000kbs.m3u8"
+      },
+      "tenant": "rtlde",
+      "env": "staging",
+      "account": "374115518324",
+      "aws_profile": "rtlde-staging",
+      "bff_environment": "rtlde-staging",
+      "fastly_service": "Pvc40WGEZGasvSxuolRs8o",
+      "stream_router_store": "NdkyOWdoKTTOxLyhN5xJB1",
+      "cloudfront_edge": "E2Q75EQGJOITYN",
+      "service": "live",
+      "request_hosts": [
+        "sr.live.staging.rtlde.bedrock.tech",
+        "protected-edge-cf.live.staging.rtlde.bedrock.tech",
+        "protected-edge-fastly.live.staging.rtlde.bedrock.tech"
+      ],
+      "entry_points": {
+        "legacy-sr.live.staging.rtlde.bedrock.tech": "direct",
+        "sr.live.staging.rtlde.bedrock.tech": "direct",
+        "proxylegacy-sr.live.staging.rtlde.bedrock.tech": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "protected-edge-fastly.live.staging.rtlde.bedrock.tech",
+        "cloudfront": "protected-edge-cf.live.staging.rtlde.bedrock.tech",
+        "middle": "middle-cf.live.staging.rtlde.bedrock.tech"
+      },
+      "cloudfront_middle": "E2INQXT0CKEVA0",
+      "proxylegacy_service": "Agd1ztl3QOO6xqNK3eq1Ng",
+      "legacy_fastly_service": "DNagnXWLqsdvT7HqsKONNH",
+      "legacy_cloudfront_edge": "EETZ9YYOVS9E4",
+      "legacy_hosts": {
+        "fastly": "protected-legacy-edge-fastly.live.staging.rtlde.bedrock.tech",
+        "cloudfront": "protected-legacy-edge-cf.live.staging.rtlde.bedrock.tech"
+      },
+      "tier": "protected"
+    },
+    "m6web-staging-live-protected": {
+      "name": "M6 web staging live protected",
+      "presets": [],
+      "material": {
+        "DASH live": "/out/v1/6play/6play-6ter/cmaf_q2hyb21h/dash-short-hd.mpd",
+        "HLS live master": "/out/v1/6play/6play-6ter/cmaf_q2hyb21h/hls-short-hd.m3u8",
+        "HLS live variant": "/out/v1/6play/6play-6ter/cmaf_q2hyb21h/index-hd_video-1024x576-1000kbs.m3u8",
+        "segment": "/out/v1/6play/6play-6ter/cmaf_q2hyb21h/segment_video-1024x576-1000kbs_700716235_init.mp4"
+      },
+      "tenant": "m6web",
+      "env": "staging",
+      "account": "311275790335",
+      "aws_profile": "6cloud-staging",
+      "bff_environment": "rtlmutu-staging",
+      "fastly_service": "RB5MOBYnvGGmtRa1mxsQDN",
+      "stream_router_store": "LtA4agLmfpeRBx7TcRvXV6",
+      "cloudfront_edge": "E24AOXWQL2EALB",
+      "service": "live",
+      "request_hosts": [
+        "sr-m6web.live.staging.6cloud.fr",
+        "protected-edge-cf-m6web.live.staging.6cloud.fr",
+        "protected-edge-fastly-m6web.live.staging.6cloud.fr"
+      ],
+      "entry_points": {
+        "legacy-sr-m6web.live.staging.6cloud.fr": "direct",
+        "sr-m6web.live.staging.6cloud.fr": "direct",
+        "proxylegacy-sr-m6web.live.staging.6cloud.fr": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "protected-edge-fastly-m6web.live.staging.6cloud.fr",
+        "cloudfront": "protected-edge-cf-m6web.live.staging.6cloud.fr",
+        "middle": "middle-cf-m6web.live.staging.6cloud.fr"
+      },
+      "cloudfront_middle": "EVI4TS3G0MVTT",
+      "proxylegacy_service": "gt0DBjQfbfNszXYr4Wv9iK",
+      "legacy_fastly_service": "RMF0pY6vWQDrglEYAjwhPT",
+      "legacy_cloudfront_edge": "E332LYRORHI00L",
+      "legacy_hosts": {
+        "fastly": "protected-legacy-edge-fastly-m6web.live.staging.6cloud.fr",
+        "cloudfront": "protected-legacy-edge-cf-m6web.live.staging.6cloud.fr"
+      },
+      "tier": "protected"
+    },
+    "rtlnl-staging-live-protected": {
+      "name": "Videoland staging live protected",
+      "presets": [],
+      "material": {
+        "DASH live": "/out/v1/videoland/videoland-rtl4/cmaf_q2hyb21h_scte/dash-short-sd.mpd",
+        "HLS live master": "/out/v1/videoland/videoland-rtl4/cmaf_q2hyb21h_scte/hls-short-sd.m3u8",
+        "HLS live variant": "/out/v1/videoland/videoland-rtl4/cmaf_q2hyb21h_scte/index-sd_video-1024x576-1000kbs.m3u8",
+        "MSS": "/out/v1/videoland/videoland-rtl4/mss_clear/mss-long-hd-full.ism/Manifest",
+        "segment": "/out/v1/videoland/videoland-rtl4/cmaf_q2hyb21h_scte/segment_video-1024x576-1000kbs_700231056_init.mp4"
+      },
+      "tenant": "rtlnl",
+      "env": "staging",
+      "account": "300377511235",
+      "aws_profile": "videoland-staging",
+      "bff_environment": "videoland-staging",
+      "fastly_service": "bXfoGjG2SmT4QLuSUC8Rpm",
+      "stream_router_store": "DPGaUHp1ThHo4oXoCLg1b7",
+      "cloudfront_edge": "E3MQAOTXQ4CIKZ",
+      "service": "live",
+      "request_hosts": [
+        "sr.live.staging.videoland.bedrock.tech",
+        "protected-edge-cf.live.staging.videoland.bedrock.tech",
+        "protected-edge-fastly.live.staging.videoland.bedrock.tech"
+      ],
+      "entry_points": {
+        "legacy-sr.live.staging.videoland.bedrock.tech": "direct",
+        "sr.live.staging.videoland.bedrock.tech": "direct",
+        "proxylegacy-sr.live.staging.videoland.bedrock.tech": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "protected-edge-fastly.live.staging.videoland.bedrock.tech",
+        "cloudfront": "protected-edge-cf.live.staging.videoland.bedrock.tech",
+        "middle": "middle-cf.live.staging.videoland.bedrock.tech"
+      },
+      "cloudfront_middle": "EWCWA8JG6OUO9",
+      "proxylegacy_service": "xJM8kGAjWxG4D4rwz8kZBr",
+      "legacy_fastly_service": "hSHO7eSGsmnyGCaxP7pHjQ",
+      "legacy_cloudfront_edge": "E1FGIT2OYZADAF",
+      "legacy_hosts": {
+        "fastly": "protected-legacy-edge-fastly.live.staging.videoland.bedrock.tech",
+        "cloudfront": "protected-legacy-edge-cf.live.staging.videoland.bedrock.tech"
+      },
+      "tier": "protected"
+    },
+    "rtlde-prod-live-protected": {
+      "name": "RTL DE prod live protected",
+      "presets": [],
+      "material": {
+        "DASH live": "/out/v1/rtlde/rtlde-event0/cmaf_cenc20/dash-short-hd.mpd",
+        "HLS live master": "/out/v1/rtlde/rtlde-event0/cmaf_fp00/hls-short-hd.m3u8",
+        "HLS live variant": "/out/v1/rtlde/rtlde-event0/cmaf_fp00/index-hd_video-1024x576-1000kbs.m3u8",
+        "MSS": "/out/v1/rtlde/rtlde-event0/mss_pr00/mss-short-hd.ism/Manifest",
+        "segment": "/out/v1/rtlde/rtlde-event0/cmaf_fp00/segment_video-1024x576-1000kbs_350368448_init.mp4"
+      },
+      "tenant": "rtlde",
+      "env": "prod",
+      "account": "081993058424",
+      "aws_profile": "rtlde-prod",
+      "bff_environment": "rtlde-prod",
+      "fastly_service": "PbA5EeEDhsAgO1cyaAbYFs",
+      "stream_router_store": "DVWPA2LnKmlbnMLuC2vUe4",
+      "cloudfront_edge": "E318I29EZ9ETLB",
+      "service": "live",
+      "request_hosts": [
+        "sr.live.rtlde.bedrock.tech",
+        "protected-edge-cf.live.rtlde.bedrock.tech",
+        "protected-edge-fastly.live.rtlde.bedrock.tech"
+      ],
+      "entry_points": {
+        "legacy-sr.live.rtlde.bedrock.tech": "direct",
+        "sr.live.rtlde.bedrock.tech": "direct",
+        "proxylegacy-sr.live.rtlde.bedrock.tech": "proxylegacy"
+      },
+      "hosts": {
+        "fastly": "protected-edge-fastly.live.rtlde.bedrock.tech",
+        "cloudfront": "protected-edge-cf.live.rtlde.bedrock.tech",
+        "middle": "middle-cf.live.rtlde.bedrock.tech"
+      },
+      "cloudfront_middle": "E1MZQU1RRVIC2L",
+      "fastly_token_env": "FASTLY_API_KEY_PROD",
+      "proxylegacy_service": "p6tf1ZuFIQ6CkhJgxerTtx",
+      "legacy_fastly_service": "ElrAzUM5AxJqLfKNOjwhsW",
+      "legacy_cloudfront_edge": "E206JMQ2FJE8NF",
+      "legacy_hosts": {
+        "fastly": "protected-legacy-edge-fastly.live.rtlde.bedrock.tech",
+        "cloudfront": "protected-legacy-edge-cf.live.rtlde.bedrock.tech"
+      },
+      "tier": "protected"
+    }
+  }
+}

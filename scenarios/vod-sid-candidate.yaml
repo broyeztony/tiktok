@@ -1,0 +1,57 @@
+# vod-sid-deployed through a cdn-video checkout: the same SID Stream Router issues for a VoD manifest,
+# through the VoD edges a cdn-video checkout would deploy (cdn-video #313, readiness doc V2-V9).
+# Build them first: tiktok run vod --vod-candidate ~/Documents/cdn-video (writes .local/vod-candidate).
+# CloudFront matches */<customer>/*, the edge function moves the SID to ?token= and the request
+# reaches the middle; Fastly validates it and the origin gets the path without the SID.
+# Local simulation; no deployment.
+version: 1
+name: 'VoD edge parity — a SID Stream Router issues for VoD plays through the candidate edges'
+variables:
+  vod_path: /rtlde/output/a/5/2/a523e0418f6765a51af578f415399e90cce63131/static/1156136_5e999d23cd286d4ff62f6b5101eeb565_hbbtv_dash_upTo1080p_1080p_vbr_cae_drm_software.mpd
+steps:
+  - start:
+      profile: rtlde-staging-vod
+      vcl: ../.local/vod-candidate/vod-candidate.vcl          # tiktok run vod --vod-candidate DIR builds both
+      edge_overlay: ../.local/vod-candidate/vod-candidate-overlay.json
+      secret_store: '${stream_router}/integration-tests/fixtures/secret_store.json'  # the key the candidate VCL validates with
+      sr_overrides:            # live's token security (cfg:live of m6web-staging-live)
+        cfg:vod:
+          tokensConfig:
+            mode: strict
+            sources:
+              - {id: front-auth-test, format: bff-jwt, algo: HS512, enabled: true,
+                 extract: {from: query, name: srtoken}, keyRefs: [front_auth_raw]}
+          sidConfigs:
+            token-sec: {format: jwt, algo: HS256, mode: path, ttl: 28800, keyRefs: [sid_key_bedrock_v1]}
+        cfg:cdnHosts:
+          edge-cf-vod: {sid: token-sec}
+          edge-fastly-vod: {sid: token-sec}
+          legacy-edge-cf-vod: {sid: token-sec}
+          legacy-edge-fastly-vod: {sid: token-sec}
+  - request:
+      path: '${vod_path}'
+  - assert:
+      equals:
+        stream_router.status: 302
+        sid.present: true
+        outcome.cloudfront.status: 200
+        outcome.fastly.status: 200
+  - inspect:
+      edge: cloudfront
+      hop: cloudfront
+      part: behavior
+      caption: 'CloudFront VoD · /⟨SID⟩/rtlde/… matches */rtlde/* and runs the edge function'
+      duration: 5
+  - inspect:
+      edge: cloudfront
+      hop: cloudfront
+      part: origin-req
+      caption: 'CloudFront VoD · the SID left the path for ?token=, out of the cache key, to the middle'
+      duration: 5
+  - inspect:
+      edge: fastly
+      hop: middle
+      part: origin-req
+      title: Request to the origin
+      caption: 'Fastly VoD · jwt-recv validated the SID; the origin gets the path without it'
+      duration: 5

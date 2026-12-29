@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matrix</title>
+  <link rel="stylesheet" href="/ui.css">
+</head>
+<body class="matrix-page">
+  <header class="bar">
+    <h1 class="brand">Matrix</h1>
+    <label class="mx-field">Run <select id="run-select" aria-label="run"></select></label>
+    <label class="mx-field">Profile <select id="profile-filter" aria-label="profile filter"><option value="">all</option></select></label>
+    <label class="mx-field">Verdict <select id="verdict-filter" aria-label="verdict filter"><option value="">every violation</option></select></label>
+    <span class="mx-spacer"></span>
+    <button class="icon wide" id="job-run" type="button" title="Start a new matrix run">new run</button>
+    <button class="icon wide" id="job-refresh" type="button" title="Refetch every deployed bundle (staging + prod) and the cdn-video inventory">refresh deployed config</button>
+    <a class="icon wide" href="/" title="Back to the Explorer">explorer</a>
+    <button class="icon" id="theme" type="button" title="Switch between light and dark theme (t)">◐</button>
+  </header>
+  <main class="mx-main">
+    <div id="mx-status" class="note" role="status" aria-live="polite"></div>
+    <form id="mx-run-form" class="mx-panel" hidden>
+      <label class="mx-stack">Aspects <span class="n">the full plan: every base deployed, plus its canary sides, staging on stream-router main</span>
+        <select id="mx-run-aspects" aria-label="aspects of the run">
+          <option value="plan" selected>full plan</option><option value="deployed">deployed only</option>
+          <option value="pools=protected">pools = protected</option><option value="pools=twins_unused">pools = twins_unused</option>
+          <option value="sr_revision=main">sr_revision = main</option>
+        </select></label>
+      <label class="mx-stack">Bases <span class="n">none selected: every configured base</span>
+        <select id="mx-run-profiles" multiple size="6" aria-label="bases to run"></select></label>
+      <div><button type="submit" class="mx-go">start the run</button> <button type="button" class="mx-link" id="mx-run-cancel">cancel</button>
+        <span class="n">a run switches the Tracer's profile while it lasts (~2 min per base and aspect setting)</span></div>
+    </form>
+    <section id="mx-job" class="mx-panel" aria-live="polite" hidden>
+      <h2 id="mx-job-title"></h2>
+      <pre id="mx-job-log" class="mx-log"></pre>
+    </section>
+    <details class="mx-howto">
+      <summary>How to read this page</summary>
+      <p>A <b>Combination</b> is one request through the chain with one value per Axis (entry point, manifest, edge,
+        srtoken and SID faults, edge switch, geo, keys…). The Oracle, written from intent, says what the chain must
+        answer; the run compares it with what the Tracer observed. A run has one row per Combination and edge.</p>
+      <dl id="mx-verdicts" class="mx-defs"></dl>
+    </details>
+    <section aria-labelledby="mx-profiles-title">
+      <h2 id="mx-profiles-title">Verdicts per profile <span class="n">rows of the run. Click a number to list its
+        violations below; hover it for the rules behind it</span></h2>
+      <div class="mx-scroll"><table id="mx-profiles"></table></div>
+    </section>
+    <section id="mx-rules" aria-labelledby="mx-rules-title">
+      <h2 id="mx-rules-title">Rules <span class="n">what the Oracle expects, hop by hop in pipeline order: within a hop exactly one
+        rule holds. Counts are the rows of this run each rule decided; click a rule to list its violations</span></h2>
+      <div class="mx-flow" id="mx-flow"></div>
+    </section>
+    <section id="mx-violations" aria-labelledby="mx-clusters-title">
+      <h2 id="mx-clusters-title">Violations <span class="n" id="mx-clusters-count"></span></h2>
+      <p class="n">A <b>cluster</b> groups the rows that failed the same way: same profile, edge, rule, Verdict,
+        expected and observed answer, and the same known cause. One line here is one cluster; <b>rows</b> is how many
+        Combinations it holds. Click a line for what its Combinations have in common and what varies between them.</p>
+      <div class="mx-scroll"><table id="mx-clusters"></table></div>
+    </section>
+    <section id="mx-material" aria-labelledby="mx-material-title">
+      <h2 id="mx-material-title">Material <span class="n">the manifest each profile traces for a kind (the manifest Axis, from
+        delivery-catalog.json); a kind a profile has none for is n.a. there</span></h2>
+      <div class="mx-scroll"><table id="mx-material-table"></table></div>
+    </section>
+    <section id="mx-gap" aria-labelledby="mx-gap-title">
+      <h2 id="mx-gap-title">What a profile lacks <span class="n">configured like a reference profile</span></h2>
+      <p class="n">Every token-security item of the reference bundle (proxylegacy recv snippets, Stream Router token and SID config, Fastly snippets
+        and dictionaries, CloudFront behaviors, functions, Lambda@Edge and KVS) compared with the target's: once the
+        reference passes the matrix, this is the configuration work left for the target. Names only, environment and
+        path customer ignored (so m6web staging live can be the model of rtlde prod live).</p>
+      <div class="mx-gap-pick">
+        <label class="mx-field">Reference <select id="gap-reference" aria-label="reference profile"></select></label>
+        <span aria-hidden="true">→</span>
+        <label class="mx-field">Target <select id="gap-target" aria-label="target profile"></select></label>
+        <span class="n" id="gap-count"></span>
+      </div>
+      <div class="mx-scroll"><table id="mx-gap-table"></table></div>
+    </section>
+  </main>
+  <script src="matrix.js"></script>
+</body>
+</html>

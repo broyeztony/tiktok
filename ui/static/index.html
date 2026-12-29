@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tracer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1 class="brand">Tracer</h1>
+    <form id="run-form" autocomplete="off">
+      <div id="url-picker">
+        <input id="path" spellcheck="false" placeholder="Choose a preset or enter a URL / path" aria-label="manifest path"
+               title="Choose a tenant preset or enter a URL / path (/ to focus)." aria-describedby="profile-status">
+        <button id="url-toggle" type="button" aria-label="Choose a preset URL" aria-expanded="false" aria-controls="url-menu">▾</button>
+        <div id="url-menu" hidden>
+          <div id="profile-status" role="status" aria-live="polite"></div>
+          <div id="url-options"></div>
+        </div>
+      </div>
+      <input id="query" spellcheck="false" placeholder="extra query, e.g. start=1&amp;aws.manifestfilter=…" aria-label="extra query parameters"
+             title="Query parameters added to the player's request, e.g. start=1. The track shows what each edge does with every one of them.">
+      <div class="seg" id="origin" role="group" aria-label="origin" title="Who answers at the end of the chain">
+        <button type="button" data-v="stub" class="on" title="Stub origin: a local server answers the middle's request, nothing leaves this machine. Use it to see the request path.">stub</button>
+        <button type="button" data-v="real" title="Real origin: the edges fetch the real staging middle and MediaPackage. Use it to see real responses and TTLs.">real</button>
+      </div>
+      <label class="proxy-toggle"><input id="through-proxy" type="checkbox"> Through proxylegacy</label>
+      <label id="viewer-ip-control" hidden>Viewer IP <input id="viewer-ip" value="127.0.0.1" aria-label="Viewer IP" spellcheck="false" title="Simulated proxy viewer IP; also used for the generated token when token minting is enabled."></label>
+      <button id="run" type="submit" title="Send the request through the whole chain and record every step (⌘↵)">Run</button>
+    </form>
+    <div class="pills" id="pills" title="Engine state and how old the fetched VCL and CloudFront snapshots are (refresh them with tiktok refresh)"></div>
+    <button class="icon wide" id="stores-btn" type="button" title="Override CloudFront KVS and Fastly table entries for the next traces (s)">stores</button>
+    <button class="icon" id="theme" type="button" title="Switch between light and dark theme (t)">◐</button>
+    <button class="icon" id="help-btn" type="button" title="Keyboard shortcuts and how to read the page (?)">?</button>
+  </header>
+
+  <main>
+    <section id="graph-pane" aria-label="topology">
+      <svg id="graph" viewBox="0 0 340 540" preserveAspectRatio="xMidYMin meet"></svg>
+      <div id="whatif"></div>
+      <div id="viewer2"></div>
+    </section>
+
+    <section id="center">
+      <div id="head"></div>
+      <div id="controls">
+        <button class="icon" id="prev" type="button" title="Previous step (←; ⇧← for the previous hop)">‹</button>
+        <button class="icon" id="play" type="button" title="Play the steps one after the other (space)">▶</button>
+        <button class="icon" id="next" type="button" title="Next step (→; ⇧→ for the next hop)">›</button>
+        <input id="scrub" type="range" min="0" max="0" value="0" aria-label="step" title="Drag to scrub through the recorded steps">
+        <span id="counter" title="Current step / number of steps">–</span>
+      </div>
+      <div id="track" title="One column per step, one lane per query parameter. Click a column to jump to its step."></div>
+      <div id="legend">
+        <span title="The parameter is on the request, unchanged by this step"><i class="g present"></i>present</span>
+        <span title="This step added the parameter"><i class="g added"></i>added</span>
+        <span title="This step changed the parameter's value"><i class="g changed"></i>changed</span>
+        <span title="This step removed the parameter"><i class="g removed"></i>removed</span>
+        <span title="The parameter is part of this cache's key: two values are cached apart"><i class="g key"></i>in cache key</span>
+        <span title="The parameter is forwarded to the next hop on a miss"><i class="g fwd"></i>sent to origin</span>
+      </div>
+      <div id="notes"></div>
+      <ol id="story"></ol>
+    </section>
+
+    <section id="env-pane" aria-label="environment"></section>
+  </main>
+
+  <div id="stores" class="overlay" hidden>
+    <div class="card wide" role="dialog" aria-label="store overrides">
+      <h2>Store overrides <span class="n" id="stores-count"></span></h2>
+      <p class="hint">Change, add or delete entries for the next traces. CloudFront KVS overrides apply per
+        request; Fastly table overrides restart a falco on a VCL with the tables rewritten. Key material is
+        never sent here: those entries can be deleted or replaced, not read.</p>
+      <div id="stores-body"></div>
+      <div class="actions">
+        <button type="button" id="stores-reset" title="Drop every override and go back to the deployed stores">reset</button>
+        <span class="grow"></span>
+        <button type="button" id="stores-close" title="Close without running; the overrides are kept (esc)">close</button>
+        <button type="button" id="stores-apply" class="primary" title="Keep these overrides and run the trace again with them">apply &amp; run</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="help" hidden>
+    <div class="card">
+      <h2>Shortcuts</h2>
+      <dl>
+        <dt>← →</dt><dd>previous / next step</dd>
+        <dt>⇧← ⇧→</dt><dd>previous / next hop</dd>
+        <dt>Home End</dt><dd>first / last step</dd>
+        <dt>space</dt><dd>play / pause</dd>
+        <dt>g</dt><dd>what if the other edge had been chosen</dd>
+        <dt>r</dt><dd>replay as a second viewer</dd>
+        <dt>s</dt><dd>store overrides</dd>
+        <dt>/</dt><dd>edit the path</dd>
+        <dt>⌘↵</dt><dd>run</dd>
+        <dt>t</dt><dd>theme</dd>
+        <dt>esc</dt><dd>close</dd>
+      </dl>
+      <p>Click a column of the track, or a part of a node, to jump to its step. Source links open in VS Code.</p>
+    </div>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

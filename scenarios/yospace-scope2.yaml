@@ -1,0 +1,104 @@
+# A Yospace session on the videoland prod protected edges, check on (phase 5), before and after
+# stream-router #123 (the SID gets scope2, the yo.up folder) and its cdn-video twin (the edges accept scope2).
+# The player asks Stream Router the /csm/ manifest, then a segment of it: the edges get /⟨SID⟩/out/v1/…
+# Build the inputs first: python scenarios/prepare_yospace_scope2.py (writes .local/yospace-scope2).
+# Local simulation, stub origin; nothing is deployed.
+version: 1
+name: 'Yospace segments on the protected edges — scope2 (stream-router #123, cdn-video twin)'
+variables:
+  assets: '${root}/.local/yospace-scope2'
+  csm: /csm/extlive/rtlnlprd01,videoland-rtl7-dash-mpv2-proxy.mpd
+  query: yo.br=false&yo.av=3&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl7%2Fcmaf_cenc00_scte%2F
+  query_rtl4: yo.br=false&yo.av=3&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl4%2Fcmaf_cenc00_scte%2F
+  segment: /out/v1/videoland/videoland-rtl7/cmaf_cenc00_scte/segment_video-1920x1080-5000kbs_701614272.mp4
+  segment_rtl4: /out/v1/videoland/videoland-rtl4/cmaf_cenc00_scte/segment_video-1920x1080-5000kbs_701614272.mp4
+  check_on:
+    cloudfront: {token_config: '{"enabled":true,"tokens":["sid_key_bedrock_v1","sid_key_bedrock_v2"]}'}
+    fastly: {token_config: {enabled: 'true'}}
+steps:
+  # BEFORE: Stream Router main, the edges as deployed
+  - start:
+      profile: rtlnl-prod-live-protected+canary
+      wasm: '${assets}/before.wasm'
+  - request: {path: '${csm}', query: '${query}', overrides: '${check_on}'}
+  - assert:
+      equals:
+        stream_router.status: 302
+        sid.claims.scope: '${csm}'
+        outcome.cloudfront.status: 302
+  - inspect:   # falco answers 502 after csm-fetch on /csm/: the SID check is judged on jwt-recv
+      edge: fastly
+      hop: fastly
+      part: recv
+      title: jwt-recv
+      expect: {status: ok}
+      caption: 'BEFORE · the /csm/ manifest: its SID (scope = the /csm/ path) passes jwt-recv'
+  - request: {path: '${csm}', query: '${query}', segment: '${segment}', overrides: '${check_on}'}
+  - assert:
+      equals:
+        sid.claims.scope: '${csm}'
+        outcome.cloudfront.status: 403
+        outcome.fastly.status: 403
+  - inspect:
+      edge: cloudfront
+      hop: cloudfront
+      part: viewer-req
+      expect: {status: blocked}
+      caption: 'BEFORE · its segment /⟨SID⟩/out/v1/…/videoland-rtl7/cmaf_cenc00_scte/…: outside the scope folder /csm/extlive/, 403'
+      duration: 5
+  - inspect:
+      edge: fastly
+      hop: fastly
+      part: error
+      title: jwt-error
+      expect: {status: blocked}
+      caption: 'BEFORE · Fastly: jwt-recv refuses the same segment, 403'
+
+  # AFTER: Stream Router #123, the candidate edges
+  - restart:
+      profile: rtlnl-prod-live-protected+canary
+      wasm: '${assets}/after.wasm'
+      vcl: '${assets}/candidate.vcl'
+      cf_function: '${assets}/edge-function.js'
+  - request: {path: '${csm}', query: '${query}', segment: '${segment}', overrides: '${check_on}'}
+  - assert:
+      equals:
+        sid.claims.scope: '${csm}'
+        sid.claims.scope2: /out/v1/videoland/videoland-rtl7/cmaf_cenc00_scte/
+        outcome.cloudfront.status: 200
+        outcome.fastly.status: 200
+  - inspect:
+      edge: cloudfront
+      hop: cloudfront
+      part: viewer-req
+      expect: {status: ok}
+      caption: 'AFTER · the SID also has scope2 = /out/v1/videoland/videoland-rtl7/cmaf_cenc00_scte/: the segment passes, 200'
+      duration: 5
+  - inspect:
+      edge: fastly
+      hop: player
+      part: response
+      caption: 'AFTER · Fastly: jwt-recv lets the segment through, 200'
+  - request: {path: '${csm}', query: '${query}', segment: '${segment_rtl4}', overrides: '${check_on}'}
+  - assert:
+      equals:
+        outcome.cloudfront.status: 403
+        outcome.fastly.status: 403
+  - inspect:
+      edge: cloudfront
+      hop: cloudfront
+      part: viewer-req
+      expect: {status: blocked}
+      caption: 'AFTER · the same SID on a videoland-rtl4 segment: outside both folders, 403'
+  - request: {path: '${csm}', query: '${query_rtl4}', segment: '${segment_rtl4}', overrides: '${check_on}'}
+  - assert:
+      equals:
+        sid.claims.scope: '${csm}'
+        outcome.cloudfront.status: 403
+        outcome.fastly.status: 403
+  - inspect:
+      edge: cloudfront
+      hop: cloudfront
+      part: viewer-req
+      expect: {status: blocked}
+      caption: 'AFTER · yo.up of another channel (videoland-rtl4): Stream Router signs no scope2, its segment gets 403'

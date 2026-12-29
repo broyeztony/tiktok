@@ -1,0 +1,8 @@
+# Generated VCL (real dictionary keys), server logs and SID fixtures stay local.
+.local/
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+/.env
+/.env.*

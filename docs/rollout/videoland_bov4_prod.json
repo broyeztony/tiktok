@@ -1,0 +1,2171 @@
+{
+    "model_namespace": "M6Video\\Model\\%s\\%s",
+    "id": 4,
+    "zone_id": 40,
+    "title": "RTL 8",
+    "code": "videoland_rtl8",
+    "code_url": "rtl8",
+    "channel_has_images": [
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 15,
+            "active": true,
+            "role": "vignette",
+            "image": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 307125,
+                "title": "Channel - vignette - 4",
+                "external_key": "311817",
+                "external_url": "https://images.videoland.bedrock.tech/v1/images/311817/raw",
+                "helper_url": "https://images.videoland.bedrock.tech/v1/images/311817/raw?width=187&height=105&fit=max&format=jpeg&quality=100&hash=cce169524ae2736b2c8c921a5bffae78037ab1f3"
+            }
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 21,
+            "active": true,
+            "role": "square",
+            "image": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 383267,
+                "title": "Channel - square - RTL8",
+                "external_key": "390240",
+                "external_url": "https://images.videoland.bedrock.tech/v1/images/390240/raw",
+                "helper_url": "https://images.videoland.bedrock.tech/v1/images/390240/raw?width=187&height=105&fit=max&format=jpeg&quality=100&hash=090ea7592434e8b49b87463860cc0fa80f538739"
+            }
+        }
+    ],
+    "channel_platforms_assets": [
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 35,
+            "asset_type": "delta_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_cenc00/dash-long-hd.mpd?type=location",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 199,
+                "label": "Console",
+                "code": "console",
+                "path": "/m6group/m6group_tv/console/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2020-12-08T09:06:17+01:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 36,
+            "asset_type": "delta_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_cenc00/dash-long-sd.mpd",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 197,
+                "label": "Android TV",
+                "code": "m6group_android_tv",
+                "path": "/m6group/m6group_tv/m6group_android_tv/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2020-12-08T09:06:21+01:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 37,
+            "asset_type": "delta_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_cenc00/dash-long-sd.mpd",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 112,
+                "label": "Android Mobile",
+                "code": "m6group_androidmob",
+                "path": "/m6group/m6group_mobile/m6group_androidmob/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 15,
+                    "label": "Mobile",
+                    "code": "m6group_mobile",
+                    "path": "/m6group/m6group_mobile/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2020-12-08T09:06:23+01:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 38,
+            "asset_type": "delta_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_cenc00/dash-long-hd.mpd",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 114,
+                "label": "Android Tablet",
+                "code": "m6group_androidtab",
+                "path": "/m6group/m6group_mobile/m6group_androidtab/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 15,
+                    "label": "Mobile",
+                    "code": "m6group_mobile",
+                    "path": "/m6group/m6group_mobile/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2020-12-08T09:06:25+01:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 39,
+            "asset_type": "delta_hlsfp_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_fp00/hls-long-hd.m3u8",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 195,
+                "label": "Apple TV",
+                "code": "m6group_apple_tv",
+                "path": "/m6group/m6group_tv/m6group_apple_tv/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2020-12-08T09:06:27+01:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 40,
+            "asset_type": "delta_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_cenc00/dash-long-sd.mpd",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 177,
+                "label": "HBBTV",
+                "code": "m6group_hbbtv",
+                "path": "/m6group/m6group_tv/m6group_hbbtv/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2020-12-08T09:06:29+01:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 41,
+            "asset_type": "delta_hlsfp_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_fp00/hls-long-sd.m3u8",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 17,
+                "label": "Ipad",
+                "code": "m6group_ipad",
+                "path": "/m6group/m6group_mobile/m6group_ipad/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 15,
+                    "label": "Mobile",
+                    "code": "m6group_mobile",
+                    "path": "/m6group/m6group_mobile/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2020-12-08T09:06:31+01:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 42,
+            "asset_type": "delta_hlsfp_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_fp00/hls-long-sd.m3u8",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 16,
+                "label": "Iphone",
+                "code": "m6group_iphone",
+                "path": "/m6group/m6group_mobile/m6group_iphone/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 15,
+                    "label": "Mobile",
+                    "code": "m6group_mobile",
+                    "path": "/m6group/m6group_mobile/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2020-12-08T09:06:33+01:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 92,
+            "asset_type": "delta_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_cenc00/dash-long-sd.mpd?type=location",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 199,
+                "label": "Console",
+                "code": "console",
+                "path": "/m6group/m6group_tv/console/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2021-06-09T14:11:57+02:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 93,
+            "asset_type": "delta_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_cenc00/dash-long-sd.mpd",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 200,
+                "label": "Chromecast",
+                "code": "chromecast",
+                "path": "/m6group/m6group_tv/chromecast/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2021-06-09T14:12:43+02:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 94,
+            "asset_type": "delta_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_cenc00/dash-long-hd.mpd",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 200,
+                "label": "Chromecast",
+                "code": "chromecast",
+                "path": "/m6group/m6group_tv/chromecast/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2021-06-09T14:13:02+02:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 95,
+            "asset_type": "delta_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_cenc00/dash-long-hd.mpd",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 197,
+                "label": "Android TV",
+                "code": "m6group_android_tv",
+                "path": "/m6group/m6group_tv/m6group_android_tv/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2021-06-09T14:13:21+02:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 96,
+            "asset_type": "delta_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_cenc00/dash-long-hd.mpd",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 112,
+                "label": "Android Mobile",
+                "code": "m6group_androidmob",
+                "path": "/m6group/m6group_mobile/m6group_androidmob/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 15,
+                    "label": "Mobile",
+                    "code": "m6group_mobile",
+                    "path": "/m6group/m6group_mobile/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2021-06-09T14:13:43+02:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 97,
+            "asset_type": "delta_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_cenc00/dash-long-sd.mpd",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 114,
+                "label": "Android Tablet",
+                "code": "m6group_androidtab",
+                "path": "/m6group/m6group_mobile/m6group_androidtab/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 15,
+                    "label": "Mobile",
+                    "code": "m6group_mobile",
+                    "path": "/m6group/m6group_mobile/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2021-06-09T14:15:54+02:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 98,
+            "asset_type": "delta_hlsfp_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_fp00/hls-long-sd.m3u8",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 195,
+                "label": "Apple TV",
+                "code": "m6group_apple_tv",
+                "path": "/m6group/m6group_tv/m6group_apple_tv/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2021-06-09T14:16:38+02:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 99,
+            "asset_type": "delta_hlsfp_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_fp00/hls-long-hd.m3u8",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 17,
+                "label": "Ipad",
+                "code": "m6group_ipad",
+                "path": "/m6group/m6group_mobile/m6group_ipad/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 15,
+                    "label": "Mobile",
+                    "code": "m6group_mobile",
+                    "path": "/m6group/m6group_mobile/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2021-06-09T14:18:00+02:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 100,
+            "asset_type": "delta_hlsfp_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_fp00/hls-long-hd.m3u8",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 16,
+                "label": "Iphone",
+                "code": "m6group_iphone",
+                "path": "/m6group/m6group_mobile/m6group_iphone/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 15,
+                    "label": "Mobile",
+                    "code": "m6group_mobile",
+                    "path": "/m6group/m6group_mobile/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2021-06-09T14:19:11+02:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 137,
+            "asset_type": "delta_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_cenc00/dash-long-hd.mpd",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 201,
+                "label": "OTT Boxes",
+                "code": "ott_boxes",
+                "path": "/m6group/m6group_tv/ott_boxes/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2021-11-16T12:02:35+01:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 138,
+            "asset_type": "delta_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_cenc00/dash-long-sd.mpd",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 201,
+                "label": "OTT Boxes",
+                "code": "ott_boxes",
+                "path": "/m6group/m6group_tv/ott_boxes/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2021-11-16T12:02:52+01:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 658,
+            "asset_type": "delta_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_cenc00/dash-long-hd.mpd",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 198,
+                "label": "Smart TV",
+                "code": "smarttv",
+                "path": "/m6group/m6group_tv/smarttv/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2024-09-03T13:47:48+02:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 659,
+            "asset_type": "delta_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_cenc00/dash-long-sd.mpd",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 198,
+                "label": "Smart TV",
+                "code": "smarttv",
+                "path": "/m6group/m6group_tv/smarttv/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2024-09-03T13:47:48+02:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 660,
+            "asset_type": "delta_msspr_h264",
+            "url": "https://legacy-origin.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/mss_pr00/mss-long-hd.ism/Manifest",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 198,
+                "label": "Smart TV",
+                "code": "smarttv",
+                "path": "/m6group/m6group_tv/smarttv/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2024-09-03T13:47:48+02:00",
+            "update_date": "2026-10-15T15:29:18+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 661,
+            "asset_type": "delta_msspr_h264",
+            "url": "https://legacy-origin.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/mss_pr00/mss-long-sd.ism/Manifest",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 198,
+                "label": "Smart TV",
+                "code": "smarttv",
+                "path": "/m6group/m6group_tv/smarttv/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2024-09-03T13:47:48+02:00",
+            "update_date": "2026-10-15T15:29:18+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 662,
+            "asset_type": "delta_smoothpr_h264",
+            "url": "https://legacy-origin.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/mss_pr00/mss-long-hd.ism/Manifest",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 198,
+                "label": "Smart TV",
+                "code": "smarttv",
+                "path": "/m6group/m6group_tv/smarttv/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2024-09-03T13:47:48+02:00",
+            "update_date": "2026-10-15T15:29:18+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 663,
+            "asset_type": "delta_smoothpr_h264",
+            "url": "https://legacy-origin.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/mss_pr00/mss-long-sd.ism/Manifest",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 198,
+                "label": "Smart TV",
+                "code": "smarttv",
+                "path": "/m6group/m6group_tv/smarttv/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2024-09-03T13:47:48+02:00",
+            "update_date": "2026-10-15T15:29:18+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 664,
+            "asset_type": "delta_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_cenc00/dash-long-hd.mpd",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 11,
+                "label": "Web",
+                "code": "m6group_web",
+                "path": "/m6group/m6group_web/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 10,
+                    "label": "OTT",
+                    "code": "m6group",
+                    "path": "/m6group/",
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2024-09-03T13:47:48+02:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 665,
+            "asset_type": "delta_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_cenc00/dash-long-sd.mpd",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 11,
+                "label": "Web",
+                "code": "m6group_web",
+                "path": "/m6group/m6group_web/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 10,
+                    "label": "OTT",
+                    "code": "m6group",
+                    "path": "/m6group/",
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2024-09-03T13:47:48+02:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 666,
+            "asset_type": "delta_hlsfp_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_fp00/hls-long-hd.m3u8",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 11,
+                "label": "Web",
+                "code": "m6group_web",
+                "path": "/m6group/m6group_web/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 10,
+                    "label": "OTT",
+                    "code": "m6group",
+                    "path": "/m6group/",
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2024-09-03T13:47:48+02:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 667,
+            "asset_type": "delta_hlsfp_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/out/v1/videoland/videoland-rtl8/cmaf_fp00/hls-long-sd.m3u8",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 11,
+                "label": "Web",
+                "code": "m6group_web",
+                "path": "/m6group/m6group_web/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 10,
+                    "label": "OTT",
+                    "code": "m6group",
+                    "path": "/m6group/",
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2024-09-03T13:47:48+02:00",
+            "update_date": "2026-09-07T13:35:00+02:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 725,
+            "asset_type": "yospace_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/csm/extlive/rtlnlprd01,videoland-rtl8-dash-mpv2-proxy.mpd?yo.br=false&yo.av=3&yo.t.jt=1000&yo.lpa=dur&yo.d.upi=true&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl8%2Fcmaf_cenc00_scte%2F",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 197,
+                "label": "Android TV",
+                "code": "m6group_android_tv",
+                "path": "/m6group/m6group_tv/m6group_android_tv/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2026-03-27T08:24:26+01:00",
+            "update_date": "2026-11-18T11:24:54+01:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 726,
+            "asset_type": "yospace_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/csm/extlive/rtlnlprd01,videoland-rtl8-dash-mpv2-proxy.mpd?yo.br=false&yo.av=3&yo.t.jt=1000&yo.lpa=dur&yo.d.upi=true&yo.hb=3000&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl8%2Fcmaf_cenc00_scte%2F",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 197,
+                "label": "Android TV",
+                "code": "m6group_android_tv",
+                "path": "/m6group/m6group_tv/m6group_android_tv/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2026-03-27T08:24:26+01:00",
+            "update_date": "2026-11-18T11:24:54+01:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 727,
+            "asset_type": "yospace_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/csm/extlive/rtlnlprd01,videoland-rtl8-dash-mpv2-proxy.mpd?yo.br=false&yo.av=3&yo.t.jt=1000&yo.lpa=dur&yo.d.upi=true&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl8%2Fcmaf_cenc00_scte%2F",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 112,
+                "label": "Android Mobile",
+                "code": "m6group_androidmob",
+                "path": "/m6group/m6group_mobile/m6group_androidmob/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 15,
+                    "label": "Mobile",
+                    "code": "m6group_mobile",
+                    "path": "/m6group/m6group_mobile/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2026-03-27T08:24:26+01:00",
+            "update_date": "2026-11-18T11:24:54+01:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 728,
+            "asset_type": "yospace_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/csm/extlive/rtlnlprd01,videoland-rtl8-dash-mpv2-proxy.mpd?yo.br=false&yo.av=3&yo.t.jt=1000&yo.lpa=dur&yo.d.upi=true&yo.hb=3000&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl8%2Fcmaf_cenc00_scte%2F",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 112,
+                "label": "Android Mobile",
+                "code": "m6group_androidmob",
+                "path": "/m6group/m6group_mobile/m6group_androidmob/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 15,
+                    "label": "Mobile",
+                    "code": "m6group_mobile",
+                    "path": "/m6group/m6group_mobile/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2026-03-27T08:24:26+01:00",
+            "update_date": "2026-11-18T11:24:54+01:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 729,
+            "asset_type": "yospace_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/csm/extlive/rtlnlprd01,videoland-rtl8-dash-mpv2-proxy.mpd?yo.br=false&yo.av=3&yo.t.jt=1000&yo.lpa=dur&yo.d.upi=true&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl8%2Fcmaf_cenc00_scte%2F",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 114,
+                "label": "Android Tablet",
+                "code": "m6group_androidtab",
+                "path": "/m6group/m6group_mobile/m6group_androidtab/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 15,
+                    "label": "Mobile",
+                    "code": "m6group_mobile",
+                    "path": "/m6group/m6group_mobile/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2026-03-27T08:24:26+01:00",
+            "update_date": "2026-11-18T11:24:54+01:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 730,
+            "asset_type": "yospace_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/csm/extlive/rtlnlprd01,videoland-rtl8-dash-mpv2-proxy.mpd?yo.br=false&yo.av=3&yo.t.jt=1000&yo.lpa=dur&yo.d.upi=true&yo.hb=3000&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl8%2Fcmaf_cenc00_scte%2F",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 114,
+                "label": "Android Tablet",
+                "code": "m6group_androidtab",
+                "path": "/m6group/m6group_mobile/m6group_androidtab/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 15,
+                    "label": "Mobile",
+                    "code": "m6group_mobile",
+                    "path": "/m6group/m6group_mobile/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2026-03-27T08:24:26+01:00",
+            "update_date": "2026-11-18T11:24:54+01:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 731,
+            "asset_type": "yospace_hlsfp_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/csm/extlive/rtlnlprd01,videoland-rtl8-hlsfmp4-mpv2-proxy.m3u8?yo.br=false&yo.av=3&yo.t.jt=1000&yo.lpa=dur&yo.pdt=true&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl8%2Fcmaf_fp00_scte%2F&yo.eb.fb=aHR0cHM6Ly9zci5saXZlLnZpZGVvbGFuZC5iZWRyb2NrLnRlY2gvb3V0L3YxL3ZpZGVvbGFuZC92aWRlb2xhbmQtcnRsOC9jbWFmX2ZwMDAvaGxzLWxvbmctaGQubTN1OA==",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 195,
+                "label": "Apple TV",
+                "code": "m6group_apple_tv",
+                "path": "/m6group/m6group_tv/m6group_apple_tv/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2026-03-27T08:24:26+01:00",
+            "update_date": "2026-11-18T11:24:54+01:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 732,
+            "asset_type": "yospace_hlsfp_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/csm/extlive/rtlnlprd01,videoland-rtl8-hlsfmp4-mpv2-proxy.m3u8?yo.br=false&yo.av=3&yo.t.jt=1000&yo.lpa=dur&yo.pdt=true&yo.hb=3000&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl8%2Fcmaf_fp00_scte%2F&yo.eb.fb=aHR0cHM6Ly9zci5saXZlLnZpZGVvbGFuZC5iZWRyb2NrLnRlY2gvb3V0L3YxL3ZpZGVvbGFuZC92aWRlb2xhbmQtcnRsOC9jbWFmX2ZwMDAvaGxzLWxvbmctc2QubTN1OA==",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 195,
+                "label": "Apple TV",
+                "code": "m6group_apple_tv",
+                "path": "/m6group/m6group_tv/m6group_apple_tv/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2026-03-27T08:24:26+01:00",
+            "update_date": "2026-11-18T11:24:54+01:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 733,
+            "asset_type": "yospace_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/csm/extlive/rtlnlprd01,videoland-rtl8-dash-mpv2-proxy.mpd?yo.br=false&yo.av=3&yo.t.jt=1000&yo.lpa=dur&yo.d.upi=true&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl8%2Fcmaf_cenc00_scte%2F",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 200,
+                "label": "Chromecast",
+                "code": "chromecast",
+                "path": "/m6group/m6group_tv/chromecast/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2026-03-27T08:24:26+01:00",
+            "update_date": "2026-11-18T11:24:54+01:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 734,
+            "asset_type": "yospace_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/csm/extlive/rtlnlprd01,videoland-rtl8-dash-mpv2-proxy.mpd?yo.br=false&yo.av=3&yo.t.jt=1000&yo.lpa=dur&yo.d.upi=true&yo.hb=3000&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl8%2Fcmaf_cenc00_scte%2F",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 200,
+                "label": "Chromecast",
+                "code": "chromecast",
+                "path": "/m6group/m6group_tv/chromecast/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2026-03-27T08:24:26+01:00",
+            "update_date": "2026-11-18T11:24:54+01:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 735,
+            "asset_type": "yospace_hlsfp_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/csm/extlive/rtlnlprd01,videoland-rtl8-hlsfmp4-mpv2-proxy.m3u8?yo.br=false&yo.av=3&yo.t.jt=1000&yo.lpa=dur&yo.pdt=true&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl8%2Fcmaf_fp00_scte%2F&yo.eb.fb=aHR0cHM6Ly9zci5saXZlLnZpZGVvbGFuZC5iZWRyb2NrLnRlY2gvb3V0L3YxL3ZpZGVvbGFuZC92aWRlb2xhbmQtcnRsOC9jbWFmX2ZwMDAvaGxzLWxvbmctaGQubTN1OA==",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 17,
+                "label": "Ipad",
+                "code": "m6group_ipad",
+                "path": "/m6group/m6group_mobile/m6group_ipad/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 15,
+                    "label": "Mobile",
+                    "code": "m6group_mobile",
+                    "path": "/m6group/m6group_mobile/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2026-03-27T08:24:26+01:00",
+            "update_date": "2026-11-18T11:24:54+01:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 736,
+            "asset_type": "yospace_hlsfp_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/csm/extlive/rtlnlprd01,videoland-rtl8-hlsfmp4-mpv2-proxy.m3u8?yo.br=false&yo.av=3&yo.t.jt=1000&yo.lpa=dur&yo.pdt=true&yo.hb=3000&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl8%2Fcmaf_fp00_scte%2F&yo.eb.fb=aHR0cHM6Ly9zci5saXZlLnZpZGVvbGFuZC5iZWRyb2NrLnRlY2gvb3V0L3YxL3ZpZGVvbGFuZC92aWRlb2xhbmQtcnRsOC9jbWFmX2ZwMDAvaGxzLWxvbmctc2QubTN1OA==",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 17,
+                "label": "Ipad",
+                "code": "m6group_ipad",
+                "path": "/m6group/m6group_mobile/m6group_ipad/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 15,
+                    "label": "Mobile",
+                    "code": "m6group_mobile",
+                    "path": "/m6group/m6group_mobile/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2026-03-27T08:24:26+01:00",
+            "update_date": "2026-11-18T11:24:54+01:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 737,
+            "asset_type": "yospace_hlsfp_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/csm/extlive/rtlnlprd01,videoland-rtl8-hlsfmp4-mpv2-proxy.m3u8?yo.br=false&yo.av=3&yo.t.jt=1000&yo.lpa=dur&yo.pdt=true&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl8%2Fcmaf_fp00_scte%2F&yo.eb.fb=aHR0cHM6Ly9zci5saXZlLnZpZGVvbGFuZC5iZWRyb2NrLnRlY2gvb3V0L3YxL3ZpZGVvbGFuZC92aWRlb2xhbmQtcnRsOC9jbWFmX2ZwMDAvaGxzLWxvbmctaGQubTN1OA==",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 16,
+                "label": "Iphone",
+                "code": "m6group_iphone",
+                "path": "/m6group/m6group_mobile/m6group_iphone/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 15,
+                    "label": "Mobile",
+                    "code": "m6group_mobile",
+                    "path": "/m6group/m6group_mobile/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2026-03-27T08:24:26+01:00",
+            "update_date": "2026-11-18T11:24:54+01:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 738,
+            "asset_type": "yospace_hlsfp_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/csm/extlive/rtlnlprd01,videoland-rtl8-hlsfmp4-mpv2-proxy.m3u8?yo.br=false&yo.av=3&yo.t.jt=1000&yo.lpa=dur&yo.pdt=true&yo.hb=3000&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl8%2Fcmaf_fp00_scte%2F&yo.eb.fb=aHR0cHM6Ly9zci5saXZlLnZpZGVvbGFuZC5iZWRyb2NrLnRlY2gvb3V0L3YxL3ZpZGVvbGFuZC92aWRlb2xhbmQtcnRsOC9jbWFmX2ZwMDAvaGxzLWxvbmctc2QubTN1OA==",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 16,
+                "label": "Iphone",
+                "code": "m6group_iphone",
+                "path": "/m6group/m6group_mobile/m6group_iphone/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 15,
+                    "label": "Mobile",
+                    "code": "m6group_mobile",
+                    "path": "/m6group/m6group_mobile/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2026-03-27T08:24:26+01:00",
+            "update_date": "2026-11-18T11:24:54+01:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 739,
+            "asset_type": "yospace_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/csm/extlive/rtlnlprd01,videoland-rtl8-dash-mpv2-proxy.mpd?yo.br=false&yo.av=3&yo.t.jt=1000&yo.lpa=dur&yo.d.upi=true&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl8%2Fcmaf_cenc00_scte%2F&yo.eb.fb=aHR0cHM6Ly9zci5saXZlLnZpZGVvbGFuZC5iZWRyb2NrLnRlY2gvb3V0L3YxL3ZpZGVvbGFuZC92aWRlb2xhbmQtcnRsOC9jbWFmX2NlbmMwMC9kYXNoLWxvbmctaGQubXBk",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 198,
+                "label": "Smart TV",
+                "code": "smarttv",
+                "path": "/m6group/m6group_tv/smarttv/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2026-03-27T08:24:26+01:00",
+            "update_date": "2026-11-18T11:24:54+01:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 740,
+            "asset_type": "yospace_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/csm/extlive/rtlnlprd01,videoland-rtl8-dash-mpv2-proxy.mpd?yo.br=false&yo.av=3&yo.t.jt=1000&yo.lpa=dur&yo.d.upi=true&yo.hb=3000&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl8%2Fcmaf_cenc00_scte%2F&yo.eb.fb=aHR0cHM6Ly9zci5saXZlLnZpZGVvbGFuZC5iZWRyb2NrLnRlY2gvb3V0L3YxL3ZpZGVvbGFuZC92aWRlb2xhbmQtcnRsOC9jbWFmX2NlbmMwMC9kYXNoLWxvbmctc2QubXBk",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 198,
+                "label": "Smart TV",
+                "code": "smarttv",
+                "path": "/m6group/m6group_tv/smarttv/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 193,
+                    "label": "TV",
+                    "code": "m6group_tv",
+                    "path": "/m6group/m6group_tv/",
+                    "parent": {
+                        "model_namespace": "M6Video\\Model\\%s\\%s",
+                        "id": 10,
+                        "label": "OTT",
+                        "code": "m6group",
+                        "path": "/m6group/",
+                        "visible": true,
+                        "is_ott": false,
+                        "is_iptv": false
+                    },
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2026-03-27T08:24:26+01:00",
+            "update_date": "2026-11-18T11:24:54+01:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 741,
+            "asset_type": "yospace_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/csm/extlive/rtlnlprd01,videoland-rtl8-dash-mpv2-proxy.mpd?yo.br=false&yo.av=3&yo.t.jt=1000&yo.lpa=dur&yo.d.upi=true&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl8%2Fcmaf_cenc00_scte%2F&yo.eb.fb=aHR0cHM6Ly9zci5saXZlLnZpZGVvbGFuZC5iZWRyb2NrLnRlY2gvb3V0L3YxL3ZpZGVvbGFuZC92aWRlb2xhbmQtcnRsOC9jbWFmX2NlbmMwMC9kYXNoLWxvbmctaGQubXBk",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 11,
+                "label": "Web",
+                "code": "m6group_web",
+                "path": "/m6group/m6group_web/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 10,
+                    "label": "OTT",
+                    "code": "m6group",
+                    "path": "/m6group/",
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2026-03-27T08:24:26+01:00",
+            "update_date": "2026-11-18T11:24:54+01:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 742,
+            "asset_type": "yospace_dashcenc_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/csm/extlive/rtlnlprd01,videoland-rtl8-dash-mpv2-proxy.mpd?yo.br=false&yo.av=3&yo.t.jt=1000&yo.lpa=dur&yo.d.upi=true&yo.hb=3000&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl8%2Fcmaf_cenc00_scte%2F&yo.eb.fb=aHR0cHM6Ly9zci5saXZlLnZpZGVvbGFuZC5iZWRyb2NrLnRlY2gvb3V0L3YxL3ZpZGVvbGFuZC92aWRlb2xhbmQtcnRsOC9jbWFmX2NlbmMwMC9kYXNoLWxvbmctc2QubXBk",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 11,
+                "label": "Web",
+                "code": "m6group_web",
+                "path": "/m6group/m6group_web/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 10,
+                    "label": "OTT",
+                    "code": "m6group",
+                    "path": "/m6group/",
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2026-03-27T08:24:26+01:00",
+            "update_date": "2026-11-18T11:24:54+01:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 743,
+            "asset_type": "yospace_hlsfp_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/csm/extlive/rtlnlprd01,videoland-rtl8-hlsfmp4-mpv2-proxy.m3u8?yo.br=false&yo.av=3&yo.t.jt=1000&yo.lpa=dur&yo.pdt=true&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl8%2Fcmaf_fp00_scte%2F&yo.eb.fb=aHR0cHM6Ly9zci5saXZlLnZpZGVvbGFuZC5iZWRyb2NrLnRlY2gvb3V0L3YxL3ZpZGVvbGFuZC92aWRlb2xhbmQtcnRsOC9jbWFmX2ZwMDAvaGxzLWxvbmctaGQubTN1OA==",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 11,
+                "label": "Web",
+                "code": "m6group_web",
+                "path": "/m6group/m6group_web/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 10,
+                    "label": "OTT",
+                    "code": "m6group",
+                    "path": "/m6group/",
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 1,
+                "code": "hd",
+                "description": "(hd) High Definition",
+                "simple_quality": "hd"
+            },
+            "create_date": "2026-03-27T08:24:26+01:00",
+            "update_date": "2026-11-18T11:24:54+01:00"
+        },
+        {
+            "model_namespace": "M6Video\\Model\\%s\\%s",
+            "id": 744,
+            "asset_type": "yospace_hlsfp_h264",
+            "url": "https://sr.live.videoland.bedrock.tech/csm/extlive/rtlnlprd01,videoland-rtl8-hlsfmp4-mpv2-proxy.m3u8?yo.br=false&yo.av=3&yo.t.jt=1000&yo.lpa=dur&yo.pdt=true&yo.hb=3000&yo.up=https%3A%2F%2Fph.com%2Fout%2Fv1%2Fvideoland%2Fvideoland-rtl8%2Fcmaf_fp00_scte%2F&yo.eb.fb=aHR0cHM6Ly9zci5saXZlLnZpZGVvbGFuZC5iZWRyb2NrLnRlY2gvb3V0L3YxL3ZpZGVvbGFuZC92aWRlb2xhbmQtcnRsOC9jbWFmX2ZwMDAvaGxzLWxvbmctc2QubTN1OA==",
+            "platform": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 11,
+                "label": "Web",
+                "code": "m6group_web",
+                "path": "/m6group/m6group_web/",
+                "parent": {
+                    "model_namespace": "M6Video\\Model\\%s\\%s",
+                    "id": 10,
+                    "label": "OTT",
+                    "code": "m6group",
+                    "path": "/m6group/",
+                    "visible": true,
+                    "is_ott": false,
+                    "is_iptv": false
+                },
+                "visible": true,
+                "is_ott": true,
+                "is_iptv": false
+            },
+            "video_quality": {
+                "model_namespace": "M6Video\\Model\\%s\\%s",
+                "id": 2,
+                "code": "sd",
+                "description": "(sd) Standard Definition",
+                "simple_quality": "sd"
+            },
+            "create_date": "2026-03-27T08:24:26+01:00",
+            "update_date": "2026-11-18T11:24:54+01:00"
+        }
+    ],
+    "live_type": {
+        "model_namespace": "M6Video\\Model\\%s\\%s",
+        "id": 1,
+        "code": "on",
+        "label": "On"
+    }
+}

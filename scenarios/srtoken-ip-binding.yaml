@@ -1,0 +1,52 @@
+# stream-router #127: the SR stops binding the srtoken to the viewer's IP (geo.ip, /24 – /64).
+# A token minted for another network, then for the other address family (wifi at login, 4G or IPv6 at play),
+# on m6web staging live with tokensConfig strict. BEFORE (main a3a36ac): 498. AFTER (#127 1238c50): 302, plays.
+# Inputs: .local/srtoken-ip-binding/{before,after}.wasm, `fastly compute build` of each revision (src/bin/main.wasm).
+# Local simulation, stub origin; nothing is deployed. The viewer is 127.0.0.1.
+version: 1
+name: 'stream-router #127 — the srtoken is not bound to the viewer IP'
+variables:
+  assets: '${root}/.local/srtoken-ip-binding'
+  path: /out/v1/6play/6play-6ter/cmaf_cenc00/dash-short-hd.mpd
+  strict:
+    'cfg:live': {tokensConfig: {mode: strict}}
+steps:
+  - start: {profile: m6web-staging-live, wasm: '${assets}/before.wasm', sr_overrides: '${strict}'}
+  - request: {path: '${path}', token_ip: 192.0.2.10}
+  - assert:
+      equals: {stream_router.status: 498, stream_router.token_result: 'rejected:token:bff-jwt:ip_mismatch'}
+  - inspect:
+      edge: fastly
+      hop: sr
+      part: route
+      caption: 'BEFORE · token minted for 192.0.2.10, viewer 127.0.0.1 (other /24): 498'
+      duration: 4
+  - request: {path: '${path}', token_ip: '2001:db8:6:1::1'}
+  - assert:
+      equals: {stream_router.status: 498, stream_router.token_result: 'rejected:token:bff-jwt:ip_family_v6_to_v4'}
+  - inspect:
+      edge: fastly
+      hop: sr
+      part: route
+      caption: 'BEFORE · token minted on IPv6, viewer on IPv4 (same home, other family): 498'
+      duration: 4
+
+  - restart: {profile: m6web-staging-live, wasm: '${assets}/after.wasm', sr_overrides: '${strict}'}
+  - request: {path: '${path}', token_ip: 192.0.2.10}
+  - assert:
+      equals: {stream_router.status: 302, stream_router.token_result: valid, outcome.fastly.status: 200, outcome.cloudfront.status: 200}
+  - inspect:
+      edge: fastly
+      hop: sr
+      part: route
+      caption: 'AFTER #127 · same token, other /24: 302 to the edge, the manifest plays'
+      duration: 4
+  - request: {path: '${path}', token_ip: '2001:db8:6:1::1'}
+  - assert:
+      equals: {stream_router.status: 302, stream_router.token_result: valid, outcome.fastly.status: 200, outcome.cloudfront.status: 200}
+  - inspect:
+      edge: fastly
+      hop: sr
+      part: route
+      caption: 'AFTER #127 · IPv6 token, IPv4 viewer: 302, plays. Signature, exp and r_hash are still checked'
+      duration: 5

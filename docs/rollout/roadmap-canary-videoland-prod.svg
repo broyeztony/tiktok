@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1462" height="610" viewBox="0 0 1462 610" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" fill="#24292f" font-weight="bold" text-anchor="start">Canary of the protected edges, videoland prod Live: the roadmap</text>
+<text x="20" y="56" font-size="12" fill="#57606a" font-weight="normal" text-anchor="start">Each phase moves one control. Go to the next phase only when the pass criterion is true. At the first failure: stop, then roll back the phase.</text>
+<rect x="190" y="74" width="972" height="20" rx="4" fill="#ede9fe"/>
+<text x="676.0" y="88" font-size="11.5" fill="#4c1d95" font-weight="bold" text-anchor="middle">Tuesday 2026-12-01, 09:00 to 18:00 (phase 5 latest start: 15:30, else stop at phase 4)</text>
+<rect x="1170" y="74" width="132" height="20" rx="4" fill="#ede9fe"/>
+<text x="1236.0" y="88" font-size="11.5" fill="#4c1d95" font-weight="bold" text-anchor="middle">after 24 h of phase 5</text>
+<rect x="1310" y="74" width="132" height="20" rx="4" fill="#ccfbf1"/>
+<text x="1376.0" y="88" font-size="11.5" fill="#115e59" font-weight="bold" text-anchor="middle">own day, after 6</text>
+<rect x="190" y="102" width="132" height="58" rx="6" fill="#24292f"/>
+<text x="256.0" y="124" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">Phase 0</text>
+<text x="256.0" y="140" font-size="11" fill="#d0d7de" font-weight="normal" text-anchor="middle">Prerequisites</text>
+<text x="256.0" y="154" font-size="10.5" fill="#8c959f" font-weight="normal" text-anchor="middle">09:00</text>
+<rect x="330" y="102" width="132" height="58" rx="6" fill="#24292f"/>
+<text x="396.0" y="124" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">Phase 1</text>
+<text x="396.0" y="140" font-size="11" fill="#d0d7de" font-weight="normal" text-anchor="middle">Check off</text>
+<text x="396.0" y="154" font-size="10.5" fill="#8c959f" font-weight="normal" text-anchor="middle">09:15</text>
+<text x="326.0" y="135" font-size="16" fill="#57606a" font-weight="bold" text-anchor="middle">›</text>
+<rect x="470" y="102" width="132" height="58" rx="6" fill="#24292f"/>
+<text x="536.0" y="124" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">Phase 2</text>
+<text x="536.0" y="140" font-size="11" fill="#d0d7de" font-weight="normal" text-anchor="middle">SR config, test routes</text>
+<text x="536.0" y="154" font-size="10.5" fill="#8c959f" font-weight="normal" text-anchor="middle">09:30</text>
+<text x="466.0" y="135" font-size="16" fill="#57606a" font-weight="bold" text-anchor="middle">›</text>
+<rect x="610" y="102" width="132" height="58" rx="6" fill="#24292f"/>
+<text x="676.0" y="124" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">Phase 3a</text>
+<text x="676.0" y="140" font-size="11" fill="#d0d7de" font-weight="normal" text-anchor="middle">Test, check off</text>
+<text x="676.0" y="154" font-size="10.5" fill="#8c959f" font-weight="normal" text-anchor="middle">10:15</text>
+<text x="606.0" y="135" font-size="16" fill="#57606a" font-weight="bold" text-anchor="middle">›</text>
+<rect x="750" y="102" width="132" height="58" rx="6" fill="#24292f"/>
+<text x="816.0" y="124" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">Phase 3b</text>
+<text x="816.0" y="140" font-size="11" fill="#d0d7de" font-weight="normal" text-anchor="middle">Test, check on</text>
+<text x="816.0" y="154" font-size="10.5" fill="#8c959f" font-weight="normal" text-anchor="middle">10:15</text>
+<text x="746.0" y="135" font-size="16" fill="#57606a" font-weight="bold" text-anchor="middle">›</text>
+<rect x="890" y="102" width="132" height="58" rx="6" fill="#24292f"/>
+<text x="956.0" y="124" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">Phase 4</text>
+<text x="956.0" y="140" font-size="11" fill="#d0d7de" font-weight="normal" text-anchor="middle">Canary 1 %, check off</text>
+<text x="956.0" y="154" font-size="10.5" fill="#8c959f" font-weight="normal" text-anchor="middle">11:00</text>
+<text x="886.0" y="135" font-size="16" fill="#57606a" font-weight="bold" text-anchor="middle">›</text>
+<rect x="1030" y="102" width="132" height="58" rx="6" fill="#24292f"/>
+<text x="1096.0" y="124" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">Phase 5</text>
+<text x="1096.0" y="140" font-size="11" fill="#d0d7de" font-weight="normal" text-anchor="middle">Canary 1 %, check on</text>
+<text x="1096.0" y="154" font-size="10.5" fill="#8c959f" font-weight="normal" text-anchor="middle">14:00</text>
+<text x="1026.0" y="135" font-size="16" fill="#57606a" font-weight="bold" text-anchor="middle">›</text>
+<rect x="1170" y="102" width="132" height="58" rx="6" fill="#24292f"/>
+<text x="1236.0" y="124" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">Phase 6</text>
+<text x="1236.0" y="140" font-size="11" fill="#d0d7de" font-weight="normal" text-anchor="middle">Ramp-up</text>
+<text x="1236.0" y="154" font-size="10.5" fill="#8c959f" font-weight="normal" text-anchor="middle">Wed 12-02 →</text>
+<text x="1166.0" y="135" font-size="16" fill="#57606a" font-weight="bold" text-anchor="middle">›</text>
+<rect x="1310" y="102" width="132" height="58" rx="6" fill="#24292f"/>
+<text x="1376.0" y="124" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">Phase 7</text>
+<text x="1376.0" y="140" font-size="11" fill="#d0d7de" font-weight="normal" text-anchor="middle">srtoken strict</text>
+<text x="1376.0" y="154" font-size="10.5" fill="#8c959f" font-weight="normal" text-anchor="middle">7a → 7b → 7c</text>
+<text x="1306.0" y="135" font-size="16" fill="#57606a" font-weight="bold" text-anchor="middle">›</text>
+<text x="178" y="182.7" font-size="12" fill="#24292f" font-weight="bold" text-anchor="end">Traffic on the</text>
+<text x="178" y="197.7" font-size="12" fill="#24292f" font-weight="bold" text-anchor="end">protected edges</text>
+<rect x="190" y="168" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="256.0" y="190.2" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">0 %</text>
+<rect x="330" y="168" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="396.0" y="190.2" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">0 %</text>
+<rect x="470" y="168" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="536.0" y="182.7" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">0 %</text>
+<text x="536.0" y="197.7" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">test routes only</text>
+<rect x="610" y="168" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="676.0" y="182.7" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">0 %</text>
+<text x="676.0" y="197.7" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">test routes</text>
+<rect x="750" y="168" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="816.0" y="182.7" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">0 %</text>
+<text x="816.0" y="197.7" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">test routes</text>
+<rect x="890" y="168" width="132" height="36" rx="5" fill="#bfdbfe"/>
+<text x="956.0" y="190.2" font-size="12" fill="#1e3a8a" font-weight="normal" text-anchor="middle">1 %</text>
+<rect x="1030" y="168" width="132" height="36" rx="5" fill="#bfdbfe"/>
+<text x="1096.0" y="190.2" font-size="12" fill="#1e3a8a" font-weight="normal" text-anchor="middle">1 %</text>
+<rect x="1170" y="168" width="132" height="36" rx="5" fill="#60a5fa"/>
+<text x="1236.0" y="182.7" font-size="12" fill="#0b1f4d" font-weight="bold" text-anchor="middle">5 → 25 → 50</text>
+<text x="1236.0" y="197.7" font-size="12" fill="#0b1f4d" font-weight="bold" text-anchor="middle">→ 100 %</text>
+<rect x="1310" y="168" width="132" height="36" rx="5" fill="#60a5fa"/>
+<text x="1376.0" y="190.2" font-size="12" fill="#0b1f4d" font-weight="normal" text-anchor="middle">100 %</text>
+<text x="178" y="224.7" font-size="12" fill="#24292f" font-weight="bold" text-anchor="end">The SR sends</text>
+<text x="178" y="239.7" font-size="12" fill="#24292f" font-weight="bold" text-anchor="end">a SID</text>
+<rect x="190" y="210" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="256.0" y="232.2" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">no</text>
+<rect x="330" y="210" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="396.0" y="232.2" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">no</text>
+<rect x="470" y="210" width="132" height="36" rx="5" fill="#dbeafe"/>
+<text x="536.0" y="224.7" font-size="12" fill="#1e3a8a" font-weight="normal" text-anchor="middle">yes, on the</text>
+<text x="536.0" y="239.7" font-size="12" fill="#1e3a8a" font-weight="normal" text-anchor="middle">test routes</text>
+<rect x="610" y="210" width="132" height="36" rx="5" fill="#dbeafe"/>
+<text x="676.0" y="232.2" font-size="12" fill="#1e3a8a" font-weight="normal" text-anchor="middle">test routes</text>
+<rect x="750" y="210" width="132" height="36" rx="5" fill="#dbeafe"/>
+<text x="816.0" y="232.2" font-size="12" fill="#1e3a8a" font-weight="normal" text-anchor="middle">test routes</text>
+<rect x="890" y="210" width="132" height="36" rx="5" fill="#dbeafe"/>
+<text x="956.0" y="232.2" font-size="12" fill="#1e3a8a" font-weight="normal" text-anchor="middle">yes</text>
+<rect x="1030" y="210" width="132" height="36" rx="5" fill="#dbeafe"/>
+<text x="1096.0" y="232.2" font-size="12" fill="#1e3a8a" font-weight="normal" text-anchor="middle">yes</text>
+<rect x="1170" y="210" width="132" height="36" rx="5" fill="#dbeafe"/>
+<text x="1236.0" y="232.2" font-size="12" fill="#1e3a8a" font-weight="normal" text-anchor="middle">yes</text>
+<rect x="1310" y="210" width="132" height="36" rx="5" fill="#dbeafe"/>
+<text x="1376.0" y="224.7" font-size="12" fill="#1e3a8a" font-weight="normal" text-anchor="middle">yes, with</text>
+<text x="1376.0" y="239.7" font-size="12" fill="#1e3a8a" font-weight="normal" text-anchor="middle">accountid, deviceid</text>
+<text x="178" y="266.7" font-size="12" fill="#24292f" font-weight="bold" text-anchor="end">The edges check</text>
+<text x="178" y="281.7" font-size="12" fill="#24292f" font-weight="bold" text-anchor="end">the SID</text>
+<rect x="190" y="252" width="132" height="36" rx="5" fill="#fde68a"/>
+<text x="256.0" y="274.2" font-size="12" fill="#78350f" font-weight="normal" text-anchor="middle">on (as today)</text>
+<rect x="330" y="252" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="396.0" y="274.2" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">off</text>
+<rect x="470" y="252" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="536.0" y="274.2" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">off</text>
+<rect x="610" y="252" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="676.0" y="274.2" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">off</text>
+<rect x="750" y="252" width="132" height="36" rx="5" fill="#fde68a"/>
+<text x="816.0" y="274.2" font-size="12" fill="#78350f" font-weight="normal" text-anchor="middle">on, then off</text>
+<rect x="890" y="252" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="956.0" y="274.2" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">off</text>
+<rect x="1030" y="252" width="132" height="36" rx="5" fill="#fde68a"/>
+<text x="1096.0" y="274.2" font-size="12" fill="#78350f" font-weight="bold" text-anchor="middle">ON</text>
+<rect x="1170" y="252" width="132" height="36" rx="5" fill="#fde68a"/>
+<text x="1236.0" y="274.2" font-size="12" fill="#78350f" font-weight="bold" text-anchor="middle">ON</text>
+<rect x="1310" y="252" width="132" height="36" rx="5" fill="#fde68a"/>
+<text x="1376.0" y="274.2" font-size="12" fill="#78350f" font-weight="bold" text-anchor="middle">ON</text>
+<text x="178" y="308.7" font-size="12" fill="#24292f" font-weight="bold" text-anchor="end">The SR checks</text>
+<text x="178" y="323.7" font-size="12" fill="#24292f" font-weight="bold" text-anchor="end">the srtoken</text>
+<rect x="190" y="294" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="256.0" y="316.2" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">no (disabled)</text>
+<rect x="330" y="294" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="396.0" y="316.2" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">no (disabled)</text>
+<rect x="470" y="294" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="536.0" y="316.2" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">no (disabled)</text>
+<rect x="610" y="294" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="676.0" y="316.2" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">no (disabled)</text>
+<rect x="750" y="294" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="816.0" y="316.2" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">no (disabled)</text>
+<rect x="890" y="294" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="956.0" y="316.2" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">no (disabled)</text>
+<rect x="1030" y="294" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="1096.0" y="316.2" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">no (disabled)</text>
+<rect x="1170" y="294" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="1236.0" y="316.2" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">no (disabled)</text>
+<rect x="1310" y="294" width="132" height="36" rx="5" fill="#ccfbf1"/>
+<text x="1376.0" y="308.7" font-size="12" fill="#115e59" font-weight="bold" text-anchor="middle">disabled → optional</text>
+<text x="1376.0" y="323.7" font-size="12" fill="#115e59" font-weight="bold" text-anchor="middle">→ STRICT</text>
+<text x="178" y="350.7" font-size="12" fill="#24292f" font-weight="bold" text-anchor="end">Risk for</text>
+<text x="178" y="365.7" font-size="12" fill="#24292f" font-weight="bold" text-anchor="end">the viewers</text>
+<rect x="190" y="336" width="132" height="36" rx="5" fill="#dcfce7"/>
+<text x="256.0" y="358.2" font-size="12" fill="#166534" font-weight="normal" text-anchor="middle">none</text>
+<rect x="330" y="336" width="132" height="36" rx="5" fill="#dcfce7"/>
+<text x="396.0" y="358.2" font-size="12" fill="#166534" font-weight="normal" text-anchor="middle">none</text>
+<rect x="470" y="336" width="132" height="36" rx="5" fill="#dcfce7"/>
+<text x="536.0" y="358.2" font-size="12" fill="#166534" font-weight="normal" text-anchor="middle">none</text>
+<rect x="610" y="336" width="132" height="36" rx="5" fill="#dcfce7"/>
+<text x="676.0" y="358.2" font-size="12" fill="#166534" font-weight="normal" text-anchor="middle">none</text>
+<rect x="750" y="336" width="132" height="36" rx="5" fill="#dcfce7"/>
+<text x="816.0" y="358.2" font-size="12" fill="#166534" font-weight="normal" text-anchor="middle">none</text>
+<rect x="890" y="336" width="132" height="36" rx="5" fill="#fef9c3"/>
+<text x="956.0" y="358.2" font-size="12" fill="#854d0e" font-weight="normal" text-anchor="middle">low: no 403</text>
+<rect x="1030" y="336" width="132" height="36" rx="5" fill="#fee2e2"/>
+<text x="1096.0" y="358.2" font-size="12" fill="#991b1b" font-weight="bold" text-anchor="middle">403 on 1 %</text>
+<rect x="1170" y="336" width="132" height="36" rx="5" fill="#fee2e2"/>
+<text x="1236.0" y="350.7" font-size="12" fill="#991b1b" font-weight="bold" text-anchor="middle">403 on</text>
+<text x="1236.0" y="365.7" font-size="12" fill="#991b1b" font-weight="bold" text-anchor="middle">5 → 100 %</text>
+<rect x="1310" y="336" width="132" height="36" rx="5" fill="#fee2e2"/>
+<text x="1376.0" y="350.7" font-size="12" fill="#991b1b" font-weight="bold" text-anchor="middle">498 on 100 %</text>
+<text x="1376.0" y="365.7" font-size="12" fill="#991b1b" font-weight="bold" text-anchor="middle">if no valid srtoken</text>
+<text x="178" y="407.7" font-size="12" fill="#24292f" font-weight="bold" text-anchor="end">Value:</text>
+<text x="178" y="422.7" font-size="12" fill="#24292f" font-weight="bold" text-anchor="end">what it proves</text>
+<rect x="190" y="378" width="132" height="66" rx="5" fill="#f6f8fa"/>
+<text x="256.0" y="400.525" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">Safe start: keys</text>
+<text x="256.0" y="415.025" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">on the 4 edges,</text>
+<text x="256.0" y="429.525" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">no lock, no apply</text>
+<rect x="330" y="378" width="132" height="66" rx="5" fill="#f6f8fa"/>
+<text x="396.0" y="400.525" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">A SID path that</text>
+<text x="396.0" y="415.025" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">comes later cannot</text>
+<text x="396.0" y="429.525" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">give a 403</text>
+<rect x="470" y="378" width="132" height="66" rx="5" fill="#f6f8fa"/>
+<text x="536.0" y="400.525" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">The SR signs a SID</text>
+<text x="536.0" y="415.025" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">for the protected</text>
+<text x="536.0" y="429.525" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">hosts; default same</text>
+<rect x="610" y="378" width="132" height="66" rx="5" fill="#f6f8fa"/>
+<text x="676.0" y="400.525" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">Real players play</text>
+<text x="676.0" y="415.025" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">a SID path (HLS,</text>
+<text x="676.0" y="429.525" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">DASH, Yospace, legacy)</text>
+<rect x="750" y="378" width="132" height="66" rx="5" fill="#f6f8fa"/>
+<text x="816.0" y="400.525" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">The only proof</text>
+<text x="816.0" y="415.025" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">that the SIDs are</text>
+<text x="816.0" y="429.525" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">valid, bad SID = 403</text>
+<rect x="890" y="378" width="132" height="66" rx="5" fill="#f6f8fa"/>
+<text x="956.0" y="400.525" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">Real traffic plays</text>
+<text x="956.0" y="415.025" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">SID paths, with</text>
+<text x="956.0" y="429.525" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">no 403 risk</text>
+<rect x="1030" y="378" width="132" height="66" rx="5" fill="#f6f8fa"/>
+<text x="1096.0" y="400.525" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">First protection:</text>
+<text x="1096.0" y="415.025" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">403 rate measured</text>
+<text x="1096.0" y="429.525" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">on real viewers</text>
+<rect x="1170" y="378" width="132" height="66" rx="5" fill="#f6f8fa"/>
+<text x="1236.0" y="400.525" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">All Live traffic</text>
+<text x="1236.0" y="415.025" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">on protected edges,</text>
+<text x="1236.0" y="429.525" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">SID checked</text>
+<rect x="1310" y="378" width="132" height="66" rx="5" fill="#f6f8fa"/>
+<text x="1376.0" y="400.525" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">No SID without a</text>
+<text x="1376.0" y="415.025" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">valid srtoken; bans</text>
+<text x="1376.0" y="429.525" font-size="11.5" fill="#24292f" font-weight="normal" text-anchor="middle">of account, device</text>
+<text x="178" y="464.7" font-size="12" fill="#24292f" font-weight="bold" text-anchor="end">Rollback</text>
+<text x="178" y="479.7" font-size="12" fill="#24292f" font-weight="bold" text-anchor="end">and its delay</text>
+<rect x="190" y="450" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="256.0" y="472.2" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">—</text>
+<rect x="330" y="450" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="396.0" y="472.2" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">—</text>
+<rect x="470" y="450" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="536.0" y="464.7" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">remove canary-*</text>
+<text x="536.0" y="479.7" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">Video Tools delay</text>
+<rect x="610" y="450" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="676.0" y="472.2" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">—</text>
+<rect x="750" y="450" width="132" height="36" rx="5" fill="#fde68a"/>
+<text x="816.0" y="464.7" font-size="12" fill="#78350f" font-weight="normal" text-anchor="middle">check off</text>
+<text x="816.0" y="479.7" font-size="12" fill="#78350f" font-weight="normal" text-anchor="middle">minutes</text>
+<rect x="890" y="450" width="132" height="36" rx="5" fill="#eef0f3"/>
+<text x="956.0" y="464.7" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">weights to 0</text>
+<text x="956.0" y="479.7" font-size="12" fill="#57606a" font-weight="normal" text-anchor="middle">Video Tools delay</text>
+<rect x="1030" y="450" width="132" height="36" rx="5" fill="#fde68a"/>
+<text x="1096.0" y="464.7" font-size="12" fill="#78350f" font-weight="normal" text-anchor="middle">check off</text>
+<text x="1096.0" y="479.7" font-size="12" fill="#78350f" font-weight="normal" text-anchor="middle">minutes</text>
+<rect x="1170" y="450" width="132" height="36" rx="5" fill="#fde68a"/>
+<text x="1236.0" y="464.7" font-size="12" fill="#78350f" font-weight="normal" text-anchor="middle">check off</text>
+<text x="1236.0" y="479.7" font-size="12" fill="#78350f" font-weight="normal" text-anchor="middle">minutes</text>
+<rect x="1310" y="450" width="132" height="36" rx="5" fill="#fee2e2"/>
+<text x="1376.0" y="464.7" font-size="12" fill="#991b1b" font-weight="bold" text-anchor="middle">mode disabled</text>
+<text x="1376.0" y="479.7" font-size="12" fill="#991b1b" font-weight="bold" text-anchor="middle">Video Tools delay</text>
+<rect x="20" y="502" width="1430" height="74" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="36" y="522" font-size="12.5" fill="#24292f" font-weight="bold" text-anchor="start">The 4 controls</text>
+<rect x="36" y="534" width="14" height="14" rx="3" fill="#dbeafe" stroke="#8c959f" stroke-width="0.5"/>
+<text x="58" y="546" font-size="12" fill="#24292f" font-weight="bold" text-anchor="start">The SR sends a SID</text>
+<text x="58" y="564" font-size="11" fill="#57606a" font-weight="normal" text-anchor="start">sidConfig + cdnHosts in Video Tools: slow</text>
+<rect x="386" y="534" width="14" height="14" rx="3" fill="#bfdbfe" stroke="#8c959f" stroke-width="0.5"/>
+<text x="408" y="546" font-size="12" fill="#24292f" font-weight="bold" text-anchor="start">The share of viewers</text>
+<text x="408" y="564" font-size="11" fill="#57606a" font-weight="normal" text-anchor="start">weights of hosts and legacyHosts: slow</text>
+<rect x="736" y="534" width="14" height="14" rx="3" fill="#fde68a" stroke="#8c959f" stroke-width="0.5"/>
+<text x="758" y="546" font-size="12" fill="#24292f" font-weight="bold" text-anchor="start">The edges check the SID</text>
+<text x="758" y="564" font-size="11" fill="#57606a" font-weight="normal" text-anchor="start">token_config.enabled (1 KVS, 2 dicts): minutes</text>
+<rect x="1086" y="534" width="14" height="14" rx="3" fill="#ccfbf1" stroke="#8c959f" stroke-width="0.5"/>
+<text x="1108" y="546" font-size="12" fill="#24292f" font-weight="bold" text-anchor="start">The SR checks the srtoken</text>
+<text x="1108" y="564" font-size="11" fill="#57606a" font-weight="normal" text-anchor="start">tokensConfig.mode, 100 % of viewers: slow</text>
+<text x="20" y="596" font-size="11.5" fill="#991b1b" font-weight="normal" text-anchor="start">Stop thresholds (team to confirm): phases 5-6, the 403 rate of a protected edge is more than 0.5 point above its normal edge for 15 min (legacy pairs: 1 h). Phase 7: more than 0.5 % of the SR requests get a 498 for 15 min.</text>
+</svg>

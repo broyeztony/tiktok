@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canary</title>
+  <link rel="stylesheet" href="/ui.css">
+</head>
+<body class="matrix-page canary-page">
+  <header class="bar">
+    <h1 class="brand">Canary</h1>
+    <label class="mx-field">Canary <select id="canary-select" aria-label="canary"></select></label>
+    <span id="cn-clock" class="n"></span>
+    <span class="mx-spacer"></span>
+    <span class="cn-seg" role="group" aria-label="chart span">
+      <button type="button" data-hours="1" aria-pressed="true">1 h</button><button type="button" data-hours="6" aria-pressed="false">6 h</button><button type="button" data-hours="24" aria-pressed="false">24 h</button>
+    </span>
+    <a class="icon wide" href="matrix.html" title="The runs of tiktok matrix">matrix</a>
+    <a class="icon wide" href="/" title="Back to the Explorer">explorer</a>
+    <button class="icon" id="theme" type="button" title="Switch between light and dark theme (t)">◐</button>
+  </header>
+  <main class="mx-main">
+    <div id="cn-status" class="note" role="status" aria-live="polite"></div>
+    <section class="cn-phase" aria-live="polite">
+      <div class="cn-phase-name" id="cn-phase">…</div>
+      <div class="n" id="cn-phase-sub"></div>
+      <div id="cn-rollback" class="cn-rollback"></div>
+    </section>
+    <ul id="cn-alerts" class="cn-alerts"></ul>
+    <div class="cn-tiles" id="cn-controls"></div>
+
+    <h2>Stream Router srtoken <span class="n" id="cn-sr-span"></span></h2>
+    <table class="cn-table" id="cn-sr-table"></table>
+
+    <h2>Over time <span class="cn-keys" id="cn-keys"></span></h2>
+    <section class="cn-row" data-row="main">
+      <h3>Non-legacy traffic <span class="n">sr.*, pool list hosts</span></h3>
+      <div class="cn-cols">
+        <figure class="cn-card"><figcaption>Distribution <span class="n">% of the requests</span></figcaption><div class="cn-chart" data-chart="share"></div></figure>
+        <figure class="cn-card"><figcaption>4xx rate <span class="n">% of the requests of each edge</span> <span class="n" data-logs></span></figcaption><div class="cn-chart" data-chart="rate"></div></figure>
+        <figure class="cn-card"><figcaption>Totals <span class="n" data-span></span></figcaption><table class="cn-table" data-table></table></figure>
+      </div>
+    </section>
+    <section class="cn-row" data-row="legacy">
+      <h3>Legacy traffic <span class="n">legacy-sr.* and proxylegacy-sr.*, pool list legacyHosts</span></h3>
+      <div class="cn-cols">
+        <figure class="cn-card"><figcaption>Distribution <span class="n">% of the requests</span></figcaption><div class="cn-chart" data-chart="share"></div></figure>
+        <figure class="cn-card"><figcaption>4xx rate <span class="n">% of the requests of each edge</span> <span class="n" data-logs></span></figcaption><div class="cn-chart" data-chart="rate"></div></figure>
+        <figure class="cn-card"><figcaption>Totals <span class="n" data-span></span></figcaption><table class="cn-table" data-table></table></figure>
+      </div>
+    </section>
+
+    <h2>Smoke test</h2>
+    <form class="cn-smoke" id="cn-smoke">
+      <input id="cn-srtoken" type="password" autocomplete="off" spellcheck="false" aria-label="srtoken"
+             placeholder="srtoken (from phase 7: from a player on your network)">
+      <button type="submit" class="icon wide">run</button>
+      <span class="n" id="cn-smoke-status">About 22 GET requests to prod: the SR, then the edge with the SID it gives.</span>
+    </form>
+    <ul id="cn-smoke-alerts" class="cn-alerts"></ul>
+    <table class="cn-table" id="cn-smoke-table"></table>
+  </main>
+  <div id="cn-tip" class="cn-tip" role="tooltip" hidden></div>
+  <script src="canary.js"></script>
+</body>
+</html>

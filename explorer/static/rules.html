@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tiktok explorer · the matrix Oracle</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="rules">
+<header>
+  <a class="brand" href="/"><img src="/bedrock.png" alt="Bedrock" width="22" height="22">tiktok <span>explorer · the matrix Oracle</span></a>
+  <nav class="grow">
+    <a class="toggle" href="#decide">how it decides</a>
+    <a class="toggle" href="#rules">rules</a>
+    <a class="toggle" href="#predicates">predicates</a>
+    <a class="toggle" href="#facts">facts</a>
+    <a class="toggle" href="#axes">axes</a>
+    <a class="toggle" href="#run">how a run executes</a>
+  </nav>
+  <a class="toggle" href="/" title="Back to the Explorer">explorer</a>
+</header>
+<div id="doc">
+  <p id="err" class="err" hidden></p>
+  <p id="loading" class="quiet">reading the Oracle…</p>
+
+  <section id="decide">
+    <h2>How the Oracle decides</h2>
+    <p>A request crosses three hops in order: <b>Stream Router</b> → <b>edge</b> → <b>middle</b>. On each hop,
+      <b>exactly one rule holds</b> (a test checks it). If that rule decides (served, refused, accepted bypass), it
+      gives the expected answer. If it says <i>pass</i>, the next hop decides. On a DNS failover, the Stream Router
+      is down: the edge hop decides first.</p>
+    <p class="mono formula">expect(f) = the first rule r, hop by hop, with r.holds(f) ∧ r.outcome ≠ pass</p>
+    <p>A rule's <b>formula</b> is over the <a href="#facts">facts</a> and the <a href="#predicates">predicates</a>.
+      A test translates each formula and runs it against the rule's code on random facts: the text cannot drift
+      from the code. The <b>exact condition</b> under each rule lists, value by value, every case where it holds.
+      It is computed from the code too.</p>
+  </section>
+
+  <section id="rules"><h2>Rules</h2><div id="rule-list"></div></section>
+  <section id="predicates"><h2>Predicates</h2><div id="pred-list"></div>
+    <h3>Post-conditions (checked on every served manifest)</h3><div id="post-list"></div></section>
+  <section id="facts"><h2>Facts</h2>
+    <p>The Oracle reads facts, not Axis Values. A fact is set by an Axis, read from the base config, or fixed by the
+      engine. "deployed" Values give what the base runs.</p>
+    <table class="doc-table" id="fact-table"></table></section>
+  <section id="axes"><h2>Axes</h2>
+    <p>A Combination is one Value per Axis, written as a dotted vector of Value indexes (A0.A1.…). Index 0 is the
+      default.</p>
+    <div id="axis-list"></div></section>
+
+  <section id="run">
+    <h2>How a run executes (today)</h2>
+    <ol>
+      <li><b>The plan</b> (<code>matrix/engine.py plan()</code>) lists sessions: one base with its aspects.
+        Per base: deployed; <code>pools=protected</code> and <code>pools=twins_unused</code> when its protected
+        twin is configured; <code>sr_revision=main</code> (staging).
+        One aspect moves at a time.</li>
+      <li><b>The artefacts of a session are built once, on first use, and cached:</b>
+        <ul>
+          <li>the base bundle: <code>tiktok autoconfig</code>;</li>
+          <li>a derived bundle: <code>&lt;base&gt;+canary</code> (pools, <code>.local/canary/</code>), registered as
+            a profile;</li>
+          <li>a Stream Router binary: one <code>git archive</code> + <code>fastly compute build</code> per commit,
+            in <code>.local/sr/&lt;commit&gt;/</code>;</li>
+          <li>the bff-go minter, once per commit.</li>
+        </ul></li>
+      <li><b>One engine runs the whole run</b> (the Tracer of <code>tiktok trace</code> if it runs, else a private one). It selects the session's bundle: one profile switch per
+        session.</li>
+      <li><b>The other aspects travel with each trace</b> as store overrides: an SR config patch (sr_mode), SR
+        secrets (rotation), Fastly tables and CloudFront KVS (edge_switch, geo, rotation keys), the SR binary path.
+        The Tracer restarts the Stream Router only when its (patch, secrets, binary) changes, and a second falco only
+        when the Fastly overrides change. The Combinations are sorted by these Axes to keep the restarts few.</li>
+      <li><b>One trace runs both edges</b>: it gives the Verdicts of the two Combinations that differ only on
+        <code>edge</code>.</li>
+      <li><b>A host only the protected twin simulates:</b> the trace is run again on the twin's bundle at the end of
+        the session.</li>
+      <li><b>There is no parallelism today:</b> the traces run one after the other. The last full run
+        (2026-12-04): 326,272 traces in 8,444 s, 26 ms each.</li>
+    </ol>
+    <p>Pool weights are not an Axis: the rendezvous hash puts a viewer entirely on one side, so a 1/99 split is a
+      mix of the two sides <code>pools=protected</code> and <code>pools=twins_unused</code>, each traced once.</p>
+  </section>
+</div>
+<script src="/rules.js"></script>
+</body>
+</html>

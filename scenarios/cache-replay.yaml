@@ -1,0 +1,28 @@
+version: 1
+name: 'Two viewers — capture and compare the CloudFront cache key'
+steps:
+  - start: {}
+  - request:
+      path: /out/v1/6play/6play-6ter/cmaf_q2hyb21h/hls-short-hd.m3u8
+      query: {reviewer: one}
+  - assert:
+      equals: {outcome.cloudfront.status: 200}
+  - inspect:
+      edge: cloudfront
+      hop: cloudfront
+      part: cache
+      capture: {first_key: env.cache_key}
+      caption: 'Viewer 1 · Capture the CloudFront cache key'
+  - replay:
+      query: {reviewer: two}
+      delay: 1
+  - assert:
+      equals:
+        outcome.cloudfront.status: 200
+        outcome.cloudfront.served_by: cloudfront
+  - inspect:
+      edge: cloudfront
+      hop: cloudfront
+      part: cache
+      expect: {env.cache_key: '${first_key}'}
+      caption: 'Viewer 2 · Same cache key: predicted reuse, not a live cache HIT'
