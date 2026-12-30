@@ -63,14 +63,14 @@ Ouvrir ensuite http://127.0.0.1:7690. L'Explorer sert aussi `/matrix.html`, `/ca
 
 | Fichier | Rôle |
 |---|---|
-| `explorer/core.py` | `run` (une URL sur un setup), `compare` (A/B), `replay` (viewer 2), `vector`, `config` (la config déployée pour l'éditeur), `profiles` (bases, customs, choix). |
-| `explorer/whatif.py` | Setup → artefacts du moteur et overrides du Tracer. Recettes srtoken. Build du WASM d'un worktree. Version Fastly. `config_view`. |
-| `explorer/setups.py` | Les profils custom. |
-| `matrix/engine.py` | `BASES`, `base_info`, `bundle_for`, `Base(..., tracer=, bundle=)`, `overrides_for`, `entry_request`, `plan`. |
-| `matrix/axes.py` | Les axes v2. |
-| `ui/server.py` | `srtoken: "asis"`, `origin_fault`, `viewer2_ip` dans `/api/replay`, un pair source par alias. |
-| `ui/proxylegacy.py` | `VIEWER_ALIASES`, `alias_ready`. |
-| `autoconfig.py` | `protected_twin` : la paire protégée est téléchargée avec sa base. |
+| `tiktok/explorer/core.py` | `run` (une URL sur un setup), `compare` (A/B), `replay` (viewer 2), `vector`, `config` (la config déployée pour l'éditeur), `profiles` (bases, customs, choix). |
+| `tiktok/explorer/whatif.py` | Setup → artefacts du moteur et overrides du Tracer. Recettes srtoken. Build du WASM d'un worktree. Version Fastly. `config_view`. |
+| `tiktok/explorer/setups.py` | Les profils custom. |
+| `tiktok/matrix/engine.py` | `BASES`, `base_info`, `bundle_for`, `Base(..., tracer=, bundle=)`, `overrides_for`, `entry_request`, `plan`. |
+| `tiktok/matrix/axes.py` | Les axes v2. |
+| `tiktok/ui/server.py` | `srtoken: "asis"`, `origin_fault`, `viewer2_ip` dans `/api/replay`, un pair source par alias. |
+| `tiktok/ui/proxylegacy.py` | `VIEWER_ALIASES`, `alias_ready`. |
+| `tiktok/autoconfig.py` | `protected_twin` : la paire protégée est téléchargée avec sa base. |
 
 ## Limites connues
 
@@ -81,7 +81,7 @@ Ouvrir ensuite http://127.0.0.1:7690. L'Explorer sert aussi `/matrix.html`, `/ca
 - **Un enfant est rejoué avec son chemin seulement.** Fastly donne 502 sur `/csm/`. Origin Shield n'est pas
   simulé.
 - **`pools` et `config_from` ne se combinent pas** (un seul bundle dérivé par Base) : c'est marqué `shortcut` dans
-  `matrix/engine.py`.
+  `tiktok/matrix/engine.py`.
 
 ## Règles
 

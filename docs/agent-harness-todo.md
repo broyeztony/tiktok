@@ -7,9 +7,7 @@ from the inventory (`tiktok inventory refresh`), the matrix (`docs/matrix-plan.m
 violations, gap, "new run", "refresh deployed config").
 
 State of the branch: `feat/tiktok-matrix` in stream-router, nothing committed. Tests:
-`python3 -m unittest -q test_matrix_plan test_guardrails test_inventory test_catalog test_matrix_gap test_matrix_causes ui.test_matrix_api
-test_matrix_engine test_matrix_oracle test_matrix_diff test_autoconfig ui.test_server ui.test_delivery
-test_matrix_transplant ui.test_jobs`.
+`make test`.
 
 ## 1. Legacy edges — done 2026-11-06, one part left
 
@@ -32,7 +30,7 @@ redacted. Not yet: `run`, `sid`, `token`, `follow` (prose only).
 
 ## 3. `tiktok check --plan` — done 2026-11-06
 
-`tiktok check --plan=PLAN.json[,…]` (`terraform show -json`, or a `.tfplan` shown in its layer): `matrix/plan.py`
+`tiktok check --plan=PLAN.json[,…]` (`terraform show -json`, or a `.tfplan` shown in its layer): `tiktok/matrix/plan.py`
 applies the planned Fastly snippets (by name, subroutine and priority; dropped ones removed), dictionaries (as VCL
 tables) and CloudFront function code to a copy of each touched profile's bundle (`<profile>+plan`), then
 `matrix run` on the deployed and planned bundles (each touched base, `--aspects=pools=deployed`), the Verdict moves and the
@@ -47,7 +45,7 @@ associations, KVS keys, which Terraform does not manage), the Stream Router stor
 get/list/describe, terraform plan/show/init/workspace) pass, so no write with any Fastly key, prod included.
 `--json` output redacts every key value found in the bundles; the guardrails are printed in `tiktok` and in every
 `--json` result. Not covered: the inventory's `collect.py` (cdn-video `.knowledge`, reads only) and the direct
-`subprocess` calls of `catalog.py` / `matrix` (fixed read commands, gh, git, local builds).
+`subprocess` calls of `tiktok/catalog.py` / `matrix` (fixed read commands, gh, git, local builds).
 
 ## 5. Incident mode — done 2026-11-06
 
@@ -77,8 +75,8 @@ Not compared: the Stream Router store (the bundle records no version of it).
 
 ## 7. Knowledge served by the CLI — done 2026-11-09
 
-Decided 2026-11-06: what an agent must know is executable first (Oracle rules, `matrix/causes.py`, guardrails, profile
-limits, detections that refuse or explain: `matrix/plan.traps`, the `when` facts of `notes.py`), then atomic notes
+Decided 2026-11-06: what an agent must know is executable first (Oracle rules, `tiktok/matrix/causes.py`, guardrails, profile
+limits, detections that refuse or explain: `matrix/plan.traps`, the `when` facts of `tiktok/notes.py`), then atomic notes
 (`knowledge/notes.yaml`: id, kind must|gotcha|how|why, for, scope, when, ref) served by `tiktok notes --for=… --json`,
 the `notes` of a command's `--json` (only those a state triggered) and the hooks of both repos' `.claude/settings.json`
 (SessionStart: status + guide; PreToolUse Bash: must/gotcha notes, guardrail breaches denied). The costly mistakes are

@@ -15,7 +15,7 @@ profile is a base plus aspect values plus free overrides), the request is what t
 
 | # | Block | Axis | Values (index) |
 |---|---|---|---|
-| A0 | base | Base | the 20 deployments, tenant (m6web, rtlhu, rtlde, rtlb2b, rtlnl) × env (staging, prod) × type (live, vod): 0 m6web-staging-live · 1 m6web-staging-vod · 2 m6web-prod-live · … · 19 rtlnl-prod-vod (`matrix/axes.py`). rtlb2b prod and rtlhu staging live have a Stream Router and no edge: not applicable |
+| A0 | base | Base | the 20 deployments, tenant (m6web, rtlhu, rtlde, rtlb2b, rtlnl) × env (staging, prod) × type (live, vod): 0 m6web-staging-live · 1 m6web-staging-vod · 2 m6web-prod-live · … · 19 rtlnl-prod-vod (`tiktok/matrix/axes.py`). rtlb2b prod and rtlhu staging live have a Stream Router and no edge: not applicable |
 | A1 | aspect | Stream Router revision | 0 deployed · 1 origin/main |
 | A2 | aspect | Pools | 0 deployed · 1 protected (canary config, every pool on the protected twins: the 1 %) · 2 twins_unused (canary config, twins declared, pools unmoved: the 99 %) |
 | A3 | aspect | SR token mode | 0 deployed · 1 strict · 2 optional · 3 disabled |
@@ -37,7 +37,7 @@ Restarted on 2026-12-08 (older vectors do not parse):
 - The five srtoken Axes and the SID signature, exp and scope Axes become one fault Axis per token: one fault at a
   time. Two faults give the same refusal, and each check runs on its own (edge function: signature, then exp, then
   the bans), so their combinations add no case. `sid_placement=path` is removed: the SR issues the SID in the path,
-  so it was `as_issued`. `matrix/axes.py FAULTS` expands each Value into the token fields the Oracle reads.
+  so it was `as_issued`. `tiktok/matrix/axes.py FAULTS` expands each Value into the token fields the Oracle reads.
 - Last run before the change (2026-12-04): 326,272 traces, 40 % n.a., 88 distinct causes of failure.
 
 Material (base × manifest kind) comes from a frozen catalogue (`find-test-manifests` /
@@ -107,11 +107,11 @@ A **Matrix** screen next to the Explorer screen:
   v1 once eligible, the edges try v1 then v2); `[v2]` alone signed with the slot the next rotation drops and failed
   `edges_first`. Measured on Base 8 (m6web, rtlhu, rtlnl): `[v1, v2]` passes every phase but `none_eligible`
   (Cause `sid-fallback-unsynced-key`); Stream Router restarts once per phase), ✅ srtoken via bff-go (`fixtures/bff-go-minter/main.go` built with `go build -overlay` into a
-   `git archive` of the commit of the last successful deployment to `rtlmutu-staging`, `matrix/bffgo.py`;
+   `git archive` of the commit of the last successful deployment to `rtlmutu-staging`, `tiktok/matrix/bffgo.py`;
    `/api/trace` `bff_go`; a missing `exp`/`r_hash`, which bff-go never omits, stays on the Python minter);
    ✅ viewer IP and #101: behind `proxylegacy-sr.` the viewer is 192.0.2.10 / 2001:db8::10 (falco `client.ip`),
    distinct from the proxy's 127.0.0.1; direct entries stay 127.0.0.1 (IPv6 n.a.: a sudo loopback alias).
-   Base 5 runs the head of stream-router #101 (`matrix/revisions.py`: `git archive` + `fastly compute build`,
+   Base 5 runs the head of stream-router #101 (`tiktok/matrix/revisions.py`: `git archive` + `fastly compute build`,
    `overrides.stream_router_wasm`, its proxy VCL through `proxy_recv_source`, a test `proxy_token` on both
    sides). Each run writes `run-<date>.json` next to the TSV: revisions and counts.
    Speed: one persistent falco per proxylegacy viewer, Combinations grouped by session config
@@ -177,24 +177,24 @@ Decision (team, 2026-11-25): no Verdict is left unjudged (the *forbidden state* 
    in the VoD path) and rtlb2b has no prod edge.
    ⏳ Bases 2–4 (prod + #290 …): overlays of #290's Fastly snippets, edge function and KVS, and of the Stream Router
    config prod would get (team decision pending, see below).
-   ✅ Base 6 (prod + staging config, `matrix/transplant.py`): the prod bundle with every `tiktok matrix gap` item of
+   ✅ Base 6 (prod + staging config, `tiktok/matrix/transplant.py`): the prod bundle with every `tiktok matrix gap` item of
    a reference applied (Stream Router tokensConfig, sidConfigs and the SID per edge role; Fastly
    snippets by subroutine and priority, tables and ACLs; CloudFront function associations, path patterns, function
    code and KVS), registered as `<prod>+<reference>` in the Tracer. Kept from prod: hosts, pools, backends, origins,
    Lambda@Edge builds. Reference: m6web staging live (the only staging profile secured end to end), path customer
    swapped (6play -> rtlde). `tiktok matrix diff RUN0 RUN6 --base=0,6 --tenant=m6web,rtlde` then lists what prod
    configured like staging still does differently: an item the gap misses, or a prod particularity.
-   ✅ Bases 8 and 9 (`matrix/protected.py`): the canary Stream Router config
+   ✅ Bases 8 and 9 (`tiktok/matrix/protected.py`): the canary Stream Router config
    (`docs/rollout/plan-canary-protected-edges-videoland-prod.md`, the BFF minting srtokens) on both sides of the
    split. Config: a protected twin with SID `sid-protected` (HS256, `sid_key_bedrock_v1`/`v2`, 8 h) per nominal and
    legacy cdnHost; `tokensConfig` strict, one `bff-jwt ?srtoken` source (HS512, `front_auth_raw`). Base 8 (the
    1 %): the `<tenant>-prod-<type>-protected` profiles (protected-edge-* and protected-legacy-edge-* pairs,
-   `catalog.py`), every `hosts` and `legacyHosts` member on its twin. Base 9 (the 99 %): the nominal profiles, twins
+   `tiktok/catalog.py`), every `hosts` and `legacyHosts` member on its twin. Base 9 (the 99 %): the nominal profiles, twins
    declared, pools unmoved. The rendezvous hash puts a viewer fully on one side: any weight is a mix of the two.
    The SR signs SIDs with the key the protected edges hold and srtokens with a test key (its secret store cannot be
    read back). `edge_switch` on/off = plan phases 5/4; `sr_mode` the srtoken mode.
 4. ✅ `tiktok matrix diff [A.tsv [B.tsv]] [--base=X,Y]`: Verdict moves between two runs, or two Bases of one run,
-   matched on the vector without its Base (`matrix/diff.py`).
-5. ✅ Matrix screen (`explorer/static/matrix.html`, `ui/matrix_api.py`): runs, Verdicts per profile, violation clusters;
+   matched on the vector without its Base (`tiktok/matrix/diff.py`).
+5. ✅ Matrix screen (`tiktok/explorer/static/matrix.html`, `tiktok/ui/matrix_api.py`): runs, Verdicts per profile, violation clusters;
    *Open in Tracer* (`/#vector=…`, `POST /api/matrix/trace`) selects the profile, replays the Combination with its
    faults and store overrides, and shows its Verdict in the notes.

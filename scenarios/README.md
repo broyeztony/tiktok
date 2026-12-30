@@ -225,7 +225,5 @@ this also selects the managed runtime automatically.
 Regression tests (same environment, from this directory's parent):
 
 ```bash
-.local/scenario-venv/bin/python -m unittest discover -s . -p 'test_*.py'
-.local/scenario-venv/bin/python -m unittest discover -s ui -p 'test_*.py'
-node --test test_cf_engine.mjs
+make test PYTHON=.local/scenario-venv/bin/python
 ```

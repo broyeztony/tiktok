@@ -1,0 +1,6 @@
+# This harness runs from its checkout: `make install` installs the CLI symlink.
+# No wheel installation is required; the CLI uses repository scripts and .local/.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "--import-mode=importlib"

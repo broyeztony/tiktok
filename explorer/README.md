@@ -70,7 +70,7 @@ http://127.0.0.1:7690/rules.html (the "rules" link of the header) explains the m
 - **The Axes:** definition, the Values with their meaning, and how the Oracle reads each one.
 - **How a run executes today:** the sessions, the cached artefacts, one Tracer, the restarts.
 
-The data is computed from the Oracle code (`matrix/ruletable.py`, `/api/rules`). Two tests keep the text true: each
+The data is computed from the Oracle code (`tiktok/matrix/ruletable.py`, `/api/rules`). Two tests keep the text true: each
 formula, translated to Python, must give the same answer as its rule's code on random facts; the exact conditions
 must match the code too.
 
@@ -128,15 +128,15 @@ Expected result: the manifest is 302 on both sides, and the probe `yo.up · vide
 ## Tests
 
 ```
-.local/scenario-venv/bin/python -m unittest explorer.test_explorer
+.local/scenario-venv/bin/python -m unittest tests.explorer.test_explorer
 ```
 
 ## Files
 
-| File | Role |
+| File (under `tiktok/explorer/`) | Role |
 |---|---|
 | `topology.py` | Builds the graph of a profile from its bundle. |
-| `static/rules.*` | The Oracle rules page; its data is `matrix/ruletable.py`. |
+| `static/rules.*` | The Oracle rules page; its data is `tiktok/matrix/ruletable.py`. |
 | `verdict.py` | Reads a trace: the status, the deciding step, the path and the fidelity flags. |
 | `playback.py` | Picks the children worth tracing from a manifest body. |
 | `engines.py` | Runs private Tracer engines, one per configuration (`scenario.Session`). |

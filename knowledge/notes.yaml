@@ -751,10 +751,10 @@
   kind: how
   for: [tiktok trace, tiktok follow, tiktok matrix replay]
   text: |
-    tiktok follow only enters on sr-*. Trace a legacy entry on the Tracer as the matrix does (matrix/engine.py):
+    tiktok follow only enters on sr-*. Trace a legacy entry on the Tracer as the matrix does (tiktok/matrix/engine.py):
     POST /api/trace {"path", "origin": "real", "route": "direct", "headers": {"Host": "legacy-sr-…"}}, or
     "route": "proxylegacy" + "viewer_ip": "192.0.2.10" and no Host; .tier says legacy, .hosts the edges.
-  ref: tiktok:ui/server.py
+  ref: tiktok:tiktok/ui/server.py
 
 - id: tiktok-trace-vs-proxy
   kind: why
@@ -923,7 +923,7 @@
   text: |
     tiktok canary (screen /canary.html) reads the phase from the 3 controls, not from a note. CloudFront has no 403
     metric by default: its rate is the 4xx rate. Fastly stats arrive ~3 min late. A switch it cannot read is "?", never off.
-  ref: tiktok:ui/canary_api.py
+  ref: tiktok:tiktok/ui/canary_api.py
 
 - id: canary-probe-pollution
   kind: gotcha
@@ -932,7 +932,7 @@
     A probe without a SID on a protected edge is a 403: one a minute at 1 % on protected-edge-cf = +1.3 point, a false
     STOP. Probe on demand only (smoke test). Until 2026-11-27 16:07 UTC each sample probed: 2 req/min, 1 a 403, per
     protected edge (3 on a legacy one). Staging traffic: tiktok canary --load=20.
-  ref: tiktok:ui/canary_api.py
+  ref: tiktok:tiktok/ui/canary_api.py
 
 - id: canary-scanner-noise
   kind: gotcha
@@ -941,7 +941,7 @@
     Scanners (Wiz, /.env, /mcp, /swagger…) hit each new edge hostname: about 150 4xx per 2 h. At 1 % (260 requests in
     15 min) that was 63 % "4xx" on protected-edge-cf, a false STOP (2026-11-30, phase 4): CloudWatch and Fastly stats
     have no path. Judge on the viewer paths of the access logs: the Canary screen does it (15 min late).
-  ref: tiktok:ui/canary_api.py
+  ref: tiktok:tiktok/ui/canary_api.py
 
 - id: sr-seed-client-ip
   kind: gotcha
@@ -999,9 +999,9 @@
   for: [tiktok explore, tiktok matrix rules]
   text: |
     :7690/rules.html explains the Oracle: rules (formula over facts, checked against the code by a test), predicates,
-    facts, Axes with their Values (matrix/axes.py DOC). Data: matrix/ruletable.py, /api/rules, computed once per
+    facts, Axes with their Values (tiktok/matrix/axes.py DOC). Data: tiktok/matrix/ruletable.py, /api/rules, computed once per
     process: restart the Explorer after an Oracle change.
-  ref: tiktok:matrix/ruletable.py
+  ref: tiktok:tiktok/matrix/ruletable.py
 
 - id: explore-srtoken-asis
   kind: gotcha
@@ -1010,7 +1010,7 @@
     explore uses the URL's srtoken as given (--token asis, the default): no srtoken, none reaches the SR, and a
     strict SR answers 498. --token fresh|unknown_key|tampered|expired|other_ip|other_path mints one with the
     deployed bff-go, in place of the URL's. The matrix still mints one for every trace.
-  ref: tiktok:explorer/whatif.py
+  ref: tiktok:tiktok/explorer/whatif.py
 
 - id: explore-viewer2-alias
   kind: how
@@ -1019,7 +1019,7 @@
     Viewer 2 of a direct request comes from 127.0.2.2 or 127.0.2.3 (loopback aliases, another /24 than 127.0.0.1;
     sudo ifconfig lo0 alias 127.0.2.2 if missing): the SR hashes another IP, a SID tied to the IP is checked
     against it. The SR geolocation fixture puts both aliases where 127.0.0.1 is (FR, AS 3215).
-  ref: tiktok:ui/proxylegacy.py
+  ref: tiktok:tiktok/ui/proxylegacy.py
 
 - id: base-no-edge
   kind: gotcha
@@ -1028,7 +1028,7 @@
     rtlhu-staging-live, rtlb2b-prod-live and rtlb2b-prod-vod: the SR and the proxylegacy are deployed, but no edge
     (inventory 2026-12-04: no Fastly or CloudFront edge; edge-cf.live.rtlb2b.bedrock.tech has no DNS record).
     The base is listed, not runnable: the SR would redirect to a host that does not resolve.
-  ref: tiktok:catalog.py
+  ref: tiktok:tiktok/catalog.py
 - id: sr-strict-no-sources
   kind: gotcha
   for: [tiktok matrix run, tiktok explore]
@@ -1050,7 +1050,7 @@
   text: |
     Every <tenant>-nothing-<env> bucket behind a CloudFront default behavior answers any key with 404 NoSuchKey,
     not 403 (real GET on all 6, 2026-12-13); the stub origin answers the same. A 403 there comes from an edge function.
-  ref: tiktok:ui/server.py
+  ref: tiktok:tiktok/ui/server.py
 - id: edge-switch-absent-fail-closed
   kind: gotcha
   for: [tiktok matrix run, tiktok explore]
@@ -1122,7 +1122,7 @@
     A bundle keeps the SR config of its fetch; a store change (weights, tokensConfig) moves no Fastly version, so
     status --deployed compares the store items (2026-12-11: m6web prod live 95/5 -> 0/100). tiktok reconfig [--profile P]
     restarts the Explorer engines; restart a standalone Tracer (tiktok trace --start) yourself.
-  ref: tiktok:autoconfig.py#configure
+  ref: tiktok:tiktok/autoconfig.py#configure
 
 - id: videoland-android-yospace-athena
   kind: how
@@ -1150,7 +1150,7 @@
     To replay a real BFF srtoken (player IP bound), run Explorer.run with entry proxylegacy-sr, viewer_ip = the token
     geo.ip, token asis, and overrides stream_router cfg:live (the live value: bundles lag) + stream_router_secrets
     written by a script from stdin, never argv. The deployed SR build answers 498 to every refusal (2026-12-09).
-  ref: tiktok:explorer/core.py
+  ref: tiktok:tiktok/explorer/core.py
 
 - id: sr-strict-propagation
   kind: gotcha
@@ -1271,7 +1271,7 @@
   text: |
     The Fastly CLI reads FASTLY_API_TOKEN, not FASTLY_API_KEY: FASTLY_API_KEY="$FASTLY_API_KEY_PROD" fastly ... still
     uses the staging profile and answers "404 Record not found". Use FASTLY_API_TOKEN="$FASTLY_API_KEY_PROD" fastly ...
-  ref: tiktok:autoconfig.py
+  ref: tiktok:tiktok/autoconfig.py
 
 - id: m6web-prod-strict-incident-20261209
   kind: gotcha
@@ -1280,7 +1280,7 @@
     m6web prod live strict (2026-12-09 11:38 to 12-10 ~17:00 UTC) refused the srtoken of 9 % of the viewers (498): 87 % of
     the Hisense TVs on IPv6, 22 % of m6.fr on IPv4. IPv4 fails 3-4x IPv6 on every app: the geo.ip binding is the cause.
     The canary screen now shows the SR refusals per Origin (New Relic) and stops above 2 % of one app's viewers.
-  ref: tiktok:ui/canary_api.py
+  ref: tiktok:tiktok/ui/canary_api.py
 
 - id: cf-kvs-read-errors-are-misses
   kind: gotcha
@@ -1307,7 +1307,7 @@
     m6web prod live "no token" with Referer https://www.6play.fr/ and no Origin (~40 IPs per 2 h, 24 h to 2026-12-15): only
     hosting/VPN ASNs (Contabo, OVH, Cloudflare, TR), only 6play-m6 DASH hd. www.6play.fr is a 301 to m6.fr, so no page
     sends it: scripted restream with a forged Referer, not a Bedrock app. Strict 498 on them is intended.
-  ref: tiktok:ui/canary_api.py
+  ref: tiktok:tiktok/ui/canary_api.py
 
 - id: bff-geo-ip-from-login-token
   kind: why

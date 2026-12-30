@@ -9,7 +9,7 @@ SCENARIO_PY   := .local/scenario-venv/bin/python
 STREAM_ROUTER ?= $(HOME)/Documents/stream-router
 
 .DEFAULT_GOAL := help
-.PHONY: help e2e e2e-last e2e-all e2e-matrix e2e-plan e2e-snapshot e2e-minter e2e-follow e2e-ui e2e-ui-test e2e-setup e2e-clean install uninstall
+.PHONY: help test test-python test-js e2e e2e-last e2e-all e2e-matrix e2e-plan e2e-snapshot e2e-minter e2e-follow e2e-ui e2e-ui-test e2e-setup e2e-clean install uninstall
 
 help: ## List the available targets
 	@grep -hE '^[a-z][a-zA-Z0-9_-]*:.*?## ' $(MAKEFILE_LIST) \
@@ -52,18 +52,25 @@ e2e-setup: ## Install isolated Python dependencies and Chromium for YAML scenari
 	@echo "Scenario runtime ready. Run tiktok scenario normally; no venv activation needed."
 
 e2e-ui-test: ## Unit-test the debugger's trace recorder and the CloudFront engine (no servers needed)
-	@python3 ui/test_recorder.py
-	@python3 test_inventory.py && python3 test_matrix_oracle.py && python3 test_matrix_engine.py
-	@node --test test_cf_engine.mjs
+	@$(PYTHON) -m unittest tests.ui.test_recorder tests.test_inventory tests.test_matrix_oracle tests.test_matrix_engine
+	@node --test tests/javascript/test_cf_engine.mjs
+
+test: test-python test-js ## Run all Python and JavaScript unit tests
+
+test-python: ## Run the Python unit tests (companion checkouts required by some tests)
+	@$(PYTHON) -m unittest discover -s tests -t . -p 'test_*.py'
+
+test-js: ## Run the CloudFront engine and URL picker tests
+	@node --test tests/javascript/*.mjs
 
 e2e-clean: ## Delete the harness's local artifacts (fetched VCL, logs, SID fixture)
 	rm -rf .local
 
 install: ## Install the `tiktok` command into PREFIX (default ~/.local/bin)
-	@mkdir -p $(PREFIX)
-	@ln -sf $(CURDIR)/cli.py $(BIN)
+	@mkdir -p "$(PREFIX)"
+	@ln -sf "$(CURDIR)/cli.py" "$(BIN)"
 	@echo "installed $(BIN) -> $(CURDIR)/cli.py"
 	@command -v tiktok >/dev/null || echo "note: $(PREFIX) is not in your PATH"
 
 uninstall: ## Remove the installed `tiktok` command
-	@rm -f $(BIN) && echo "removed $(BIN)"
+	@rm -f "$(BIN)" && echo "removed $(BIN)"

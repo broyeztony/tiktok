@@ -19,6 +19,16 @@ From this repository's root, `make` lists every target; the harness ones (`e2e`,
 
 `tiktok` with no argument lists its commands; `tiktok help COMMAND` details one.
 
+## Project layout
+
+Application code lives in the `tiktok/` Python package, with dedicated `explorer/`,
+`ui/`, `matrix/`, `inventory/`, and `material/` subpackages. Python and JavaScript
+unit tests live in `tests/`. The Python scripts at their original paths are thin
+compatibility launchers; `make install`, `python3 cli.py`, and existing scripts
+continue to work. `python3 -m tiktok` also runs the CLI from the checkout.
+
+See [Development](docs/development.md) for the directory map, imports, and test commands.
+
 **For agents.** `--json` on `status`, `inventory show`, `autoconfig --list`, `trace --start`, `matrix
 run|replay|diff|gap|rules` prints one `{ok, result, warnings, guardrails}` object on stdout (the prose stays on
 stderr; `inventory show` gives JSON whenever stdout is not a terminal). Key values found in the bundles are
@@ -32,7 +42,7 @@ fact (`must`, `gotcha`, `how`, `why`), each for some commands, in a scope, optio
 `tiktok notes --for="terraform init" --cwd=<layer dir>` lists them, `tiktok notes show ID` details one, and every
 `--json` answer carries in `notes` those its state triggered. The `.claude/settings.json` hooks of stream-router and
 cdn-video add `status --deployed` and `guide` at session start, and the must/gotcha notes before each Bash command
-(a guardrail breach is denied). Checks: `python3 -m unittest test_notes`.
+(a guardrail breach is denied). Checks: `python3 -m unittest tests.test_notes`.
 The `guide`, `notes`, and hook commands work without the companion checkouts, so the repository's guidance can be
 consulted immediately after cloning. Other harness commands may require the checkouts and tools listed below.
 
@@ -282,8 +292,8 @@ CloudFront engine's unit tests.
 
 ## The combinatorial matrix
 
-`tiktok matrix run` sends Combinations of the pipeline's degrees of freedom (`matrix/axes.py`) through the
-running Tracer and judges each one with the Oracle (`matrix/oracle.py`, written from intent; `tiktok matrix
+`tiktok matrix run` sends Combinations of the pipeline's degrees of freedom (`tiktok/matrix/axes.py`) through the
+running Tracer and judges each one with the Oracle (`tiktok/matrix/oracle.py`, written from intent; `tiktok matrix
 rules` prints it). A Combination is a vector of frozen Value indices in four blocks: the base (one of the 20
 deployments, tenant x env x type, e.g. `m6web-prod-live`), the config aspects (`sr_revision`, `pools`,
 `config_from`, `sr_mode`, `edge_switch`, `geo`, `rotation`), the request (entry, manifest, srtoken and SID
@@ -317,12 +327,12 @@ still shows the legacy host dashed and judges `pass (SR only)`: `tiktok reconfig
 | Fastly edge | `falco simulate` | active VCL of service `C0E7JgTGJQN2wi7JCPJ9m2`, fetched with `fastly service vcl describe` into `.local/` |
 | CloudFront edge | `cf-simulate.js` | snapshot of distribution `E2L0J5VXW8OOLB`: cache behaviors, the `LIVE` function code and its key-value stores, fetched with `fixtures/fetch_cloudfront.py` into `fixtures/cloudfront/` |
 
-The suite is `e2e_test.py` (stdlib `unittest`). `run.sh` only prepares fixtures, starts and stops the servers,
+The suite is `tiktok/e2e_test.py` (stdlib `unittest`). `run.sh` only prepares fixtures, starts and stops the servers,
 and exports the environment; the suite can be pointed at already-running servers with the same variables.
-`cli.py` is a prompt-driven front over `run.sh`: it asks for the client address (plain 127.0.0.1 or a
+`tiktok/cli.py` is a prompt-driven front over `run.sh`: it asks for the client address (plain 127.0.0.1 or a
 sudo loopback alias), the path, the Fastly and CloudFront options, then lists every case with its
 `proves` sentence so you pick by number, group or "all". The menus hold no list of tests: they are
-derived from the declarations in `cases.py`, as are `--matrix` and `TEST_PLAN.md`. Settings are remembered in `.local/cli-settings.json`. Servers a kept-alive run leaves behind are recorded in `.local/servers.json`: the CLI stops them when you quit (however you quit), and offers to stop any it finds left over from an earlier session.
+derived from the declarations in `tiktok/cases.py`, as are `--matrix` and `TEST_PLAN.md`. Settings are remembered in `.local/cli-settings.json`. Servers a kept-alive run leaves behind are recorded in `.local/servers.json`: the CLI stops them when you quit (however you quit), and offers to stop any it finds left over from an earlier session.
 Each run also writes `.local/last-run.json` (one record per test: the case it declares, status, message,
 duration, and the run settings) which the CLI renders as a table and which any other front, such as a web
 page, can consume. The settings are chosen once per run and held constant — client address, path and
@@ -331,7 +341,7 @@ result header: a pass in trace mode and a pass in proxy mode are different claim
 
 ## Adding a case
 
-Cases are declared as metadata next to the test, in `cases.py`, which is the only place the taxonomy
+Cases are declared as metadata next to the test, in `tiktok/cases.py`, which is the only place the taxonomy
 lives. `TEST_PLAN.md` is generated from it (`make e2e-plan`) and cannot drift.
 
 ```python
@@ -356,7 +366,7 @@ def test_sr_srtoken_expired(self):
   for another channel) needs no forging and is minted. `omitted` means there is no token.
 - **`status`** is `covered` by default. `finding` marks a test that asserts what the system does *not*
   enforce: passing means "still true, still a finding", and a failure means someone tightened something
-  and you want to hear about it. `planned` entries live in the `REGISTRY` in `cases.py`, carry no test,
+  and you want to hear about it. `planned` entries live in the `REGISTRY` in `tiktok/cases.py`, carry no test,
   and write `proves` as the assertion they would make; the CLI lists them and explains them instead of
   running them.
 - `cases.py --check` enforces all of this (naming, duplicates, unjustified forgeries, tests with no

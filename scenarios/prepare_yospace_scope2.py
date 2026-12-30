@@ -10,7 +10,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE))
-from matrix import revisions  # noqa: E402
+from tiktok.matrix import revisions  # noqa: E402
 
 
 def sha(repo, ref):
